@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Graduações Internacionais de TI 100% On-line</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-text: #115e59;
+    --warn-bg: #fef2f2;
+    --warn-border: #fecaca;
+    --warn-text: #991b1b;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --amber-bg: #fef3c7;
+    --amber-text: #92400e;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-soft: #94a3b8;
+    --accent: #14b8a6;
+    --accent-soft: rgba(20, 184, 166, 0.16);
+    --accent-text: #5eead4;
+    --warn-bg: rgba(153, 27, 27, 0.22);
+    --warn-border: rgba(248, 113, 113, 0.35);
+    --warn-text: #fca5a5;
+    --ok-bg: rgba(22, 101, 52, 0.28);
+    --ok-text: #86efac;
+    --amber-bg: rgba(146, 64, 14, 0.28);
+    --amber-text: #fcd34d;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell { max-width: 1360px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-start; gap: 16px; margin-bottom: 20px;
+  }
+  .brand h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; }
+  .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .pill-toggle {
+    display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px; box-shadow: var(--shadow);
+  }
+  .pill-toggle button {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    cursor: pointer; transition: all 0.18s ease;
+  }
+  .pill-toggle button.active { background: var(--accent); color: #ffffff; }
+
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 12px; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; box-shadow: var(--shadow);
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+
+  .fx-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .fx-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .fx-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .fx-input-wrap {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 8px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .fx-input-wrap input {
+    width: 62px; border: none; background: transparent; color: var(--text);
+    font-size: 0.84rem; font-weight: 700; text-align: right; outline: none;
+  }
+  .fx-reset {
+    border: none; background: transparent; color: var(--accent); font-size: 0.78rem;
+    font-weight: 600; cursor: pointer; text-decoration: underline;
+  }
+
+  .tabs-nav {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 22px; border-bottom: 1px solid var(--border); scrollbar-width: thin;
+  }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--text-muted);
+    font-size: 0.85rem; font-weight: 600; padding: 9px 14px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface); color: var(--accent); border-color: var(--border); box-shadow: var(--shadow);
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .kpi-card .k-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .kpi-card .k-val { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .kpi-card .k-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  .kpi-card.accent .k-val { color: var(--accent); }
+
+  .section-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .section-head h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .section-head .sub { font-size: 0.8rem; color: var(--text-soft); }
+
+  .charts-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px; margin-bottom: 20px;
+  }
+
+  .alert-box {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    border-radius: var(--radius); padding: 14px 16px; font-size: 0.86rem; margin-bottom: 20px;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.73rem;
+    font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge-teal { background: var(--accent-soft); color: var(--accent-text); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+  .badge-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  thead th {
+    background: var(--surface-2); color: var(--text-muted); font-size: 0.74rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable:hover { color: var(--accent); }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .center { text-align: center; }
+
+  .link-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .link-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .filters-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .filters-row input, .filters-row select {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 11px; font-size: 0.82rem; outline: none;
+  }
+  .filters-row input { min-width: 240px; flex: 1; }
+  .filters-row input:focus, .filters-row select:focus { border-color: var(--accent); }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .course-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .course-card h3 { font-size: 0.96rem; font-weight: 700; }
+  .course-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .course-card p { font-size: 0.83rem; color: var(--text-muted); }
+
+  .inst-hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .inst-hero h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+  .inst-hero .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ext-link {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 600;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+  }
+  .ext-link:hover { opacity: 0.92; }
+
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .detail-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; }
+  .detail-item .d-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); margin-bottom: 5px; }
+  .detail-item .d-val { font-size: 0.84rem; color: var(--text); }
+
+  .chart-box { position: relative; }
+  .svg-tooltip {
+    position: fixed; pointer-events: none; background: #0f172a; color: #f8fafc;
+    padding: 8px 11px; border-radius: 8px; font-size: 0.78rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28); opacity: 0; transition: opacity 0.12s ease;
+    z-index: 999; max-width: 280px;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.78rem; color: var(--text-soft); }
+  @media (max-width: 680px) { .charts-grid { grid-template-columns: 1fr; } .brand h1 { font-size: 1.2rem; } }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Graduações Internacionais de TI 100% On-line</h1>
+      <p>Provas 100% remotas &bull; Identificação estudantil oficial &bull; Levantamento financeiro e requisitos para brasileiros (2026–2027)</p>
+    </div>
+    <div class="controls-bar">
+      <div class="pill-toggle" role="group" aria-label="Cenário financeiro">
+        <button id="btn-std" class="active" onclick="setScenario('std')">Cenário Padrão</button>
+        <button id="btn-opt" onclick="setScenario('opt')">Cenário Otimizado</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">Modo Escuro</button>
+    </div>
+  </header>
+
+  <section class="fx-bar" aria-label="Simulador de Câmbio">
+    <div class="fx-group">
+      <span class="fx-label">Simulador de Câmbio (Ref. <span id="fx-date-lbl"></span>)</span>
+      <label class="fx-input-wrap">USD R$ <input type="number" id="fx-USD" step="0.05" min="1" oninput="updateFX()" /></label>
+      <label class="fx-input-wrap">EUR R$ <input type="number" id="fx-EUR" step="0.05" min="1" oninput="updateFX()" /></label>
+      <label class="fx-input-wrap">GBP R$ <input type="number" id="fx-GBP" step="0.05" min="1" oninput="updateFX()" /></label>
+    </div>
+    <div class="fx-group">
+      <span id="scenario-desc" style="font-size:0.78rem;color:var(--text-muted);"></span>
+      <button class="fx-reset" onclick="resetFX()">Restaurar cotações</button>
+    </div>
+  </section>
+
+  <nav class="tabs-nav" id="tabs-nav" role="tablist"></nav>
+  <main id="tab-content"></main>
+
+  <footer>
+    Dados idênticos à planilha <strong>Comparativo_Graduacao_TI_Internacional_100_Online.xlsx</strong> &bull; Página 100% autônoma (HTML/CSS/JS puro, sem backend ou dependências externas).
+  </footer>
+</div>
+
+<div class="svg-tooltip" id="svg-tooltip"></div>
+
+<script>
+const DATA = {"fx_rates": {"USD": 5.95, "EUR": 6.5, "GBP": 7.78}, "fx_date": "20/11/2026", "institutions": [{"id": "uab", "short_name": "UAb Portugal", "name": "Universidade Aberta (UAb)", "country": "Portugal", "flag": "🇵🇹", "type": "Pública (Estado Português)", "language": "Português", "accreditation": "A3ES / Espaço Europeu (Bolonha - ECTS)", "url": "https://portal.uab.pt/", "currency": "EUR", "currency_symbol": "€", "period_label": "Semestre (30 ECTS)", "periods_per_year": 2, "duration_std": "3 anos (6 semestres / 180 ECTS)", "cost_period_orig": 348.5, "cost_annual_orig": 697.0, "extra_fees_orig": 100.0, "extra_fees_note": "Taxa de candidatura/matrícula inicial (~€ 50–€ 100) + seguro escolar anual (~€ 2–€ 15)", "cost_total_std_orig": 2191.0, "cost_total_opt_orig": 2191.0, "opt_scenario_note": "Valor já é de universidade pública (UAb não aplica taxa majorada de Estudante Internacional); parcelável em até 10x/ano (~€ 69,70/mês).", "exam_model": "100% on-line durante o curso via WISEflow com webcam e vigilância remota (fuso de Portugal Continental).", "student_id": "E-mail @estudante.uab.pt, Microsoft 365, Cartão do Estudante digital gratuito e certificado de matrícula via Portal netP@.", "transfer_policy": "Permite pedido de creditação de formação superior anterior ou experiência profissional (mediante análise curricular e emolumentos por ECTS).", "intakes": "1 entrada principal por ano (início em setembro/outubro; candidaturas entre março e maio).", "critical_alert": "ATENÇÃO NA ADMISSÃO: As provas DURANTE o curso são 100% on-line. Porém, para INGRESSO sem diploma superior prévio (Acesso Específico +21 anos ou Maiores de 23), há 1 prova escrita presencial de Matemática em maio (realizada em Portugal ou em centros parceiros no exterior/Brasil). Quem já tem graduação (Acesso Direto) ou faz Mudança de Par Instituição/Curso ingressa 100% sem prova presencial.", "admission": {"academic": "Acesso Direto (diploma superior prévio - sem prova) OU Acesso Específico (+21 anos + Ensino Médio com equivalência na DGE - exige prova de Matemática) OU Mudança de Par Instituição/Curso (transferência de faculdade).", "entrance_exam": "Não (se Acesso Direto ou Mudança de Curso). Sim — 1 prova presencial de Matemática (se Acesso Específico / Maiores de 23).", "english": "Não exigido (curso integralmente em Português).", "documents": "Diploma/histórico apostilado (Apostila de Haia). Para Acesso Específico com Ensino Médio brasileiro, é necessário solicitar equivalência formal à DGE (Portugal).", "app_fee": "~€ 50 a € 100 (conforme modalidade de candidatura).", "tech_req": "Computador com webcam, microfone e internet estável para a plataforma WISEflow."}, "financial_breakdown": [{"item": "Taxa de candidatura / matrícula inicial (estimada)", "orig": 100.0, "note": "Varia conforme modalidade de acesso; pagamento único inicial."}, {"item": "Propina por semestre (30 ECTS)", "orig": 348.5, "note": "Baseado na propina anual pública de € 697 (pode ser parcelada em até 10x/ano)."}, {"item": "Propina anual (60 ECTS)", "orig": 697.0, "note": "Valor fixado pelo Estado Português; UAb não aplica tarifa majorada a estrangeiros."}, {"item": "Total do curso (180 ECTS / 3 anos + taxas iniciais)", "orig": 2191.0, "note": "Menor custo total entre todas as instituições analisadas."}], "courses": [{"name": "Licenciatura em Engenharia Informática (LEI)", "degree": "Licenciatura (equiv. Bacharelado - 1º Ciclo Bolonha)", "credits": "180 ECTS", "duration": "3 anos (6 semestres)", "fit_score": 5, "focus": "Engenharia de Software, Sistemas Operacionais, Redes, Bancos de Dados, Algoritmos e Arquitetura.", "why_fits": "Forte base em sistemas distribuídos, computação, bancos de dados e desenvolvimento — complementa diretamente experiência sênior em SRE, Java/SQL/UNIX e arquitetura de aplicações, com diploma europeu em português."}, {"name": "Licenciatura em Matemática e Aplicações", "degree": "Licenciatura (1º Ciclo Bolonha)", "credits": "180 ECTS", "duration": "3 anos (6 semestres)", "fit_score": 3, "focus": "Matemática Computacional, Estatística, Modelagem e Fundamentos Quantitativos para Dados/IA.", "why_fits": "Opção secundária para aprofundamento teórico em estatística, otimização e fundamentos matemáticos de modelos de IA, embora menos voltada a engenharia de software e operações."}], "cost_period_brl": 2265.25, "cost_annual_brl": 4530.5, "cost_total_std_brl": 14241.5, "cost_total_opt_brl": 14241.5, "max_fit": 5}, {"id": "uopeople", "short_name": "UoPeople (EUA)", "name": "University of the People (UoPeople)", "country": "Estados Unidos", "flag": "🇺🇸", "type": "Privada sem fins lucrativos (100% Online)", "language": "Inglês", "accreditation": "WSCUC (Acreditação Regional nos EUA)", "url": "https://www.uopeople.edu/", "currency": "USD", "currency_symbol": "US$", "period_label": "Termo (9 semanas / 2 disciplinas)", "periods_per_year": 5, "duration_std": "2,5 a 4 anos (120 créditos / 40 disciplinas)", "cost_period_orig": 360.0, "cost_annual_orig": 1800.0, "extra_fees_orig": 280.0, "extra_fees_note": "US$ 60 inscrição + ~US$ 220 em taxas do ProctorU (~11 disciplinas com prova supervisionada a ~US$ 15–25 cada)", "cost_total_std_orig": 7480.0, "cost_total_opt_orig": 2590.0, "opt_scenario_note": "Transferindo até 90 créditos (30 disciplinas via Sophia Learning / Coursera / certificações ACE a US$ 17/disciplina na transferência + 10 disciplinas na UoPeople), o gasto direto na UoPeople cai para ~US$ 2.590 (além da assinatura das plataformas externas).", "exam_model": "100% on-line. Provas finais sem fiscal na maioria das matérias e via ProctorU (webcam + Guardian Browser) nas ~11 disciplinas supervisionadas.", "student_id": "E-mail @my.uopeople.edu, Microsoft Office 365 Education, carta oficial de matrícula (aceita no GitHub Education e carteira ISIC).", "transfer_policy": "Aceita transferência de até 90 créditos (75% do bacharelado), incluindo créditos ACE (Sophia, Coursera, Google, IBM) mediante taxa de US$ 17 por disciplina transferida.", "intakes": "5 entradas por ano (termos de 9 semanas: janeiro, abril, junho, setembro e novembro).", "critical_alert": "PONTO FORTE: Melhor custo-benefício entre diplomas americanos com acreditação regional (WSCUC) e ingresso 100% remoto sem vestibular/SAT. O modelo é fortemente baseado em estudo autônomo, fóruns e avaliação por pares (peer assessment).", "admission": {"academic": "Ensino Médio completo (idade mínima 16 anos) e aprovação inicial no ciclo UoPeople Foundations.", "entrance_exam": "Não exige SAT, ACT ou vestibular presencial.", "english": "TOEFL iBT ≥ 61, IELTS ≥ 6.0, Duolingo ≥ 95, PTE ≥ 44 ou CEFR B2 (alternativa: cursar ENGL 0101 on-line na própria UoPeople).", "documents": "Cópia colorida do diploma/histórico do Ensino Médio (com tradução certificada para o inglês se em português).", "app_fee": "US$ 60 (pagamento único, não reembolsável).", "tech_req": "Computador com webcam e navegador Guardian Browser (ProctorU) para os exames supervisionados."}, "financial_breakdown": [{"item": "Taxa de inscrição (Application Fee)", "orig": 60.0, "note": "Pagamento único na candidatura."}, {"item": "Taxa de avaliação por disciplina (Assessment Fee)", "orig": 180.0, "note": "Modelo tuition-free: paga-se apenas por disciplina cursada (pay as you go)."}, {"item": "Custo estimado por termo (2 disciplinas / 9 semanas)", "orig": 360.0, "note": "5 termos por ano; ritmo padrão de 2 disciplinas/termo = 10 disciplinas/ano."}, {"item": "Custo anual estimado (10 disciplinas / 30 créditos)", "orig": 1800.0, "note": "Conclui o bacharelado de 120 créditos em 4 anos (ou 2,5 anos com 3–4 cursos/termo)."}, {"item": "Taxas de supervisão remota ProctorU (estimativa total BSCS)", "orig": 220.0, "note": "~11 disciplinas obrigatórias com prova monitorada (~US$ 20/exame)."}, {"item": "Total Associate ASCS (20 disciplinas + inscrição + ProctorU)", "orig": 3760.0, "note": "US$ 3.660 de taxas base + ~US$ 100 de ProctorU (5 provas supervisionadas)."}, {"item": "Total BSCS Padrão (40 disciplinas + inscrição + ProctorU)", "orig": 7480.0, "note": "Sem transferência de créditos (US$ 7.260 base + ~US$ 220 ProctorU)."}, {"item": "Total BSCS Otimizado (90 créditos transferidos + 10 na UoPeople)", "orig": 2590.0, "note": "US$ 510 de transferência (30×$17) + 10 cursos ($1.800) + $60 + ProctorU (não inclui custo de plataformas externas)."}], "courses": [{"name": "Bachelor of Science in Computer Science (BSCS)", "degree": "Bachelor of Science (Bacharelado EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "2,5 a 4 anos", "fit_score": 5, "focus": "Java, Python, Estruturas de Dados, Sistemas Operacionais, Bancos de Dados, Redes, Engenharia de Software e IA/ML.", "why_fits": "Custo imbatível para um bacharelado americano regionalmente acreditado (WSCUC), com trilha direta em Java, UNIX/SO, SQL e desenvolvimento, além de altíssima aceleração via transferência de créditos."}, {"name": "Associate of Science in Computer Science (ASCS)", "degree": "Associate Degree (Tecnólogo/Intermediário EUA)", "credits": "60 créditos (20 disciplinas)", "duration": "1,5 a 2 anos", "fit_score": 4, "cost_std_override": 3760.0, "cost_opt_override": 1315.0, "focus": "Fundamentos de Programação, Arquitetura de Computadores, Bancos de Dados e Sistemas.", "why_fits": "Alternativa mais rápida (US$ 3.760 total padrão; ~US$ 1.315 transferindo 45 créditos) para obter titulação americana intermediária e, se desejar, continuar para o BSCS aproveitando 100% dos créditos."}], "cost_period_brl": 2142.0, "cost_annual_brl": 10710.0, "cost_total_std_brl": 44506.0, "cost_total_opt_brl": 15410.5, "max_fit": 5}, {"id": "iu", "short_name": "IU Alemanha", "name": "IU International University of Applied Sciences", "country": "Alemanha", "flag": "🇩🇪", "type": "Privada reconhecida pelo Estado Alemão", "language": "Inglês (ou Alemão)", "accreditation": "Conselho Alemão de Acreditação / FIBAA / ZFU (180 ECTS)", "url": "https://www.iu.org/", "currency": "EUR", "currency_symbol": "€", "period_label": "Mês (Plano 48m Part-time I)", "periods_per_year": 12, "duration_std": "36, 48 ou 72 meses (180 ECTS + 12m extensão grátis)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "extra_fees_orig": 699.0, "extra_fees_note": "Taxa única de graduação de € 699 (sem taxa de candidatura; inclui materiais digitais, LinkedIn Learning e Office 365)", "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "opt_scenario_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30.", "exam_model": "Provas 100% on-line agendáveis 24/7 com monitoramento remoto (online proctoring), sem datas fixas rígidas.", "student_id": "E-mail @iu-study.org, IU Student ID Card (Campus Card digital), Microsoft Office, LinkedIn Learning e biblioteca digital.", "transfer_policy": "Reconhece estudos superiores prévios e certificações/experiência comprovada com desconto direto de € 30 por ECTS creditado.", "intakes": "Início flexível em qualquer dia do ano (Comfort Start), com 1 mês de teste gratuito (trial).", "critical_alert": "ATENÇÃO NA ADMISSÃO (ANABIN): Para universidades alemãs, o Ensino Médio brasileiro isolado normalmente não equivale ao Abitur. Porém, a IU permite ingresso para profissionais com 3+ anos de experiência comprovada em TI (ou 1 ano de graduação/vestibular no Brasil) + avaliação/curso inicial on-line. Solicite sempre a bolsa internacional (Online Scholarship) antes de assinar o contrato.", "admission": {"academic": "Ensino Médio brasileiro + (a) 3+ anos de experiência profissional comprovada na área (rota ideal para seniores) OU (b) ENEM/vestibular + 1 ano de faculdade no Brasil.", "entrance_exam": "Não há vestibular presencial. Se ingressar via rota de experiência profissional, faz prova/módulo de qualificação 100% on-line.", "english": "Nível B2: IELTS Academic ≥ 6.0, TOEFL iBT ≥ 80, Duolingo ≥ 95 ou Cambridge B2 First (≥ 169) — ou curso/teste Speexx gratuito da IU.", "documents": "Histórico/diploma do Ensino Médio e comprovantes de experiência profissional (carteira/carta da empresa) traduzidos para inglês ou alemão.", "app_fee": "€ 0 (candidatura gratuita + 1 mês de período de teste sem custo).", "tech_req": "Windows 10+ ou macOS 11+, webcam, microfone e internet estável para provas 24/7."}, "financial_breakdown": [{"item": "Taxa de inscrição (Application Fee)", "orig": 0.0, "note": "Gratuita, com 1 mês de teste grátis antes da cobrança."}, {"item": "Mensalidade Padrão Online (modelo 48m; ref. 72m/36m)", "orig": 313.81, "note": "Referência tabela europeia 48m (~€ 249–259/mês em 72m; ~€ 314/mês em 48m; ~€ 418/mês em 36m)."}, {"item": "Anuidade Padrão Online (12 meses no plano 48m)", "orig": 3765.75, "note": "Inclui plataforma myCampus, assistente de IA Syntea, e-books e LinkedIn Learning."}, {"item": "Taxa única de graduação (Graduation Fee)", "orig": 699.0, "note": "Cobrada uma única vez na conclusão do bacharelado."}, {"item": "Total Padrão Online (sem bolsa regional)", "orig": 15762.0, "note": "€ 15.063 de mensalidades + € 699 de taxa de graduação."}, {"item": "Total Estimado com Bolsa Internacional Brasil (~60% off)", "orig": 6200.0, "note": "Valor típico após aplicação das bolsas regionais de 50%–67% para alunos on-line fora da UE (~€ 115/mês em 48m)."}], "courses": [{"name": "B.Sc. in Cloud Computing", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Arquitetura Cloud, DevOps/SRE, Containers, Observabilidade, Segurança em Nuvem e Automação.", "why_fits": "Alinhamento máximo com transição para Google Cloud Observability, OpenTelemetry, Grafana, Docker e liderança de equipes SRE."}, {"name": "B.Sc. in Software Development", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Desenvolvimento Full-Stack, Engenharia de Software, DevSecOps, AWS Labs, Arquitetura e Testes.", "why_fits": "Currículo moderno e prático focado em engenharia de produto, desenvolvimento de aplicações desktop/web e pipelines DevOps/SRE."}, {"name": "B.Sc. in Computer Science", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Algoritmos, Arquitetura de Sistemas, SO, SQL/Data Marts, Criptografia, IT Service Management e IA.", "why_fits": "Base clássica de Ciência da Computação com módulos explícitos de IT Service Management, SQL e eletivas em Cloud e IA."}, {"name": "B.Sc. in Applied Artificial Intelligence", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 4, "focus": "Machine Learning, Deep Learning, NLP, Computer Vision, Edge AI e Deploy de Modelos.", "why_fits": "Ótima sinergia com projetos locais de IA (Ollama, agentes, automação n8n) e visão empreendedora de SaaS com IA."}, {"name": "B.Sc. in Cyber Security", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 4, "focus": "Segurança de Sistemas, Redes, Cloud Security, Criptografia e Governança/Compliance.", "why_fits": "Forte aderência ao setor financeiro/bancário (compliance, segurança operacional e resiliência de aplicações críticas)."}], "cost_period_brl": 2039.77, "cost_annual_brl": 24477.38, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "max_fit": 5}, {"id": "ou", "short_name": "Open University (UK)", "name": "The Open University (OU)", "country": "Reino Unido", "flag": "🇬🇧", "type": "Pública Britânica (Royal Charter)", "language": "Inglês", "accreditation": "QAA / Royal Charter (Reino Unido) + BCS (em rotas de TI)", "url": "https://www.open.ac.uk/international-students/", "currency": "GBP", "currency_symbol": "£", "period_label": "Ano Part-time (60 créditos)", "periods_per_year": 1, "duration_std": "3 anos (full-time) ou 6 anos (part-time) / 360 créditos UK", "cost_period_orig": 4420.0, "cost_annual_orig": 8840.0, "extra_fees_orig": 0.0, "extra_fees_note": "Sem taxa de inscrição; valor do módulo já inclui materiais didáticos, tutoria e todas as provas remotas.", "cost_total_std_orig": 26520.0, "cost_total_opt_orig": 26520.0, "opt_scenario_note": "Pagamento pay-as-you-go por módulo (módulo de 30 créditos = £ 2.210; 60 créditos = £ 4.420). Possível abater até 240 créditos se tiver estudos universitários anteriores aprovados via Credit Transfer.", "exam_model": "100% on-line via Remote Exams e Online Invigilated Exams (Meazure Learning / ProctorU). Exige Windows ou macOS durante a prova.", "student_id": "E-mail acadêmico @ou.ac.uk, Microsoft Office 365 Education (apps desktop + 1 TB OneDrive) e elegibilidade direta na UNiDAYS.", "transfer_policy": "Aceita transferência de créditos universitários prévios (Credit Transfer) para os Stages 1 e 2 (até 240 créditos em alguns cursos).", "intakes": "2 entradas por ano para a maioria dos módulos de TI: outubro e fevereiro/abril.", "critical_alert": "DOIS CUIDADOS IMPORTANTES: (1) No BSc Computing & IT (Q62), escolha a rota Software ou Broad — EVITE a rota 'Communications & Networking', pois ela exige comparecimento a 1 day school presencial no Reino Unido. (2) As provas monitoradas remotamente exigem Windows ou macOS (Linux não é suportado pelo software de proctoring).", "admission": {"academic": "ACESSO ABERTO (Open Entry): Não exige diploma de Ensino Médio, vestibular, ENEM ou histórico escolar prévio para iniciar o Stage 1.", "entrance_exam": "Não exige nenhuma prova de ingresso.", "english": "Não exige envio obrigatório de TOEFL/IELTS na graduação, mas recomenda fortemente domínio equivalente a IELTS 6.0 / B2+ para escrita acadêmica.", "documents": "Documento de identificação oficial (passaporte/RG) e comprovação de residência fora do Reino Unido; apenas histórico universitário se solicitar Credit Transfer.", "app_fee": "£ 0 (sem taxa de candidatura).", "tech_req": "Computador com Windows ou macOS (Linux não suportado no ProctorU/Meazure), webcam e banda larga."}, "financial_breakdown": [{"item": "Taxa de inscrição (Application Fee)", "orig": 0.0, "note": "Inscrição gratuita diretamente no portal internacional."}, {"item": "Módulo de 30 créditos (Tarifa Non-UK / Brasil 2026–27)", "orig": 2210.0, "note": "Pagamento por módulo no momento da matrícula (pay as you go)."}, {"item": "Ano Part-time (60 créditos / ritmo de 6 anos)", "orig": 4420.0, "note": "Tarifa oficial Non-UK / Rest of World 2026–27 (válida até jul/2027)."}, {"item": "Ano Full-time (120 créditos / ritmo de 3 anos)", "orig": 8840.0, "note": "Equivalente a 2 módulos de 60 créditos ou 4 módulos de 30 créditos/ano."}, {"item": "Total Honours Degree (360 créditos)", "orig": 26520.0, "note": "Inclui tutoria, plataforma, materiais e exames remotos (sujeito a reajuste anual inflacionário)."}], "courses": [{"name": "BSc (Hons) Computing and IT — Software Route (Q62)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK (180 ECTS equiv.)", "duration": "3 anos (full-time) ou 6 anos (part-time)", "fit_score": 5, "focus": "Java Orientado a Objetos (M250), Algoritmos (M269), Web/Mobile/Cloud (TM352), Engenharia de Software (TM354) e Gestão de TI.", "why_fits": "Grade extremamente sólida em Java, estruturas de dados, Cloud e engenharia de software, de uma das universidades EAD mais prestigiadas do mundo, sem barreiras burocráticas de ingresso."}, {"name": "BSc (Hons) Computing and IT — Broad Route (Q62)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 5, "focus": "Trilha customizável combinando Software, Cloud, Gestão de Dados/SQL (TM351), Machine Learning/IA (TM358) e Planejamento de Sistemas.", "why_fits": "Permite montar o currículo ideal mesclando arquitetura de software, dados, nuvem e IA — mantendo 100% dos módulos remotos (evitando os módulos presenciais de redes CCNA)."}, {"name": "BSc (Hons) Cyber Security (R60)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 4, "focus": "Segurança de Redes e Sistemas, Pentest, Gestão de Riscos, Criptografia e Resposta a Incidentes.", "why_fits": "Forte reputação no mercado financeiro europeu e global; prepara para papéis híbridos de SecOps/SRE e governança de tecnologia."}, {"name": "BSc (Hons) Data Science (R38)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 4, "focus": "Estatística Aplicada, Python, Bancos de Dados, Machine Learning e Ciência de Dados em Escala.", "why_fits": "Excelente base analítica para observabilidade orientada a dados (AIOps), métricas de confiabilidade e projetos de IA."}], "cost_period_brl": 34387.6, "cost_annual_brl": 68775.2, "cost_total_std_brl": 206325.6, "cost_total_opt_brl": 206325.6, "max_fit": 5}, {"id": "snhu", "short_name": "SNHU (EUA)", "name": "Southern New Hampshire University (SNHU Online)", "country": "Estados Unidos", "flag": "🇺🇸", "type": "Privada sem fins lucrativos", "language": "Inglês", "accreditation": "NECHE (New England Commission of Higher Education - Regional EUA)", "url": "https://www.snhu.edu/online-degrees/technology-engineering", "currency": "USD", "currency_symbol": "US$", "period_label": "Termo (8 semanas / 2 disciplinas)", "periods_per_year": 6, "duration_std": "4 anos (120 créditos / 40 disciplinas; ~1 ano se transferir 90 cr.)", "cost_period_orig": 2124.0, "cost_annual_orig": 10620.0, "extra_fees_orig": 100.0, "extra_fees_note": "Sem taxa de inscrição; taxa única de colação (Conferral Fee) de US$ 100 + eventuais livros digitais por disciplina.", "cost_total_std_orig": 42580.0, "cost_total_opt_orig": 10720.0, "opt_scenario_note": "GRANDE DIFERENCIAL: Aceita transferência de até 90 créditos (certificações técnicas como AWS, CompTIA, Google + plataformas ACE como Sophia Learning). Cursando apenas os 30 créditos mínimos na SNHU, o custo cai de US$ 42.580 para US$ 10.720 (e o prazo cai para ~1 ano)!", "exam_model": "100% on-line assíncrono na plataforma Brightspace (D2L), baseado em projetos aplicados, laboratórios práticos e entregas semanais (sem provas presenciais).", "student_id": "E-mail institucional @snhu.edu e comprovação oficial de matrícula de universidade regionalmente acreditada nos EUA.", "transfer_policy": "Até 90 créditos transferíveis (75% do curso), incluindo certificações profissionais de TI e créditos ACE/Sophia/Study.com.", "intakes": "6 entradas por ano (termos de 8 semanas: janeiro, março, maio, julho, setembro e outubro).", "critical_alert": "ESTRATÉGIA RECOMENDADA: O preço cheio (US$ 42.580) é intermediário, mas a combinação de (1) avaliação por projetos sem proctoring invasivo + (2) aproveitamento de certificações técnicas e até 90 créditos externos torna a SNHU uma das opções mais rápidas e pragmáticas para quem já tem experiência sênior em TI.", "admission": {"academic": "Ensino Médio completo (diploma/histórico ou formulário de atestação oficial). Para transferir créditos universitários estrangeiros, exige avaliação course-by-course via agência NACES/AICE (SNHU tem convênio gratuito com a WES em certos casos).", "entrance_exam": "Não exige SAT, ACT ou vestibular.", "english": "TOEFL iBT ≥ 79 (ou ≥ 4.5 na nova escala pós-Jan/2026), IELTS ≥ 6.0 (mín. 5.5 por banda), Duolingo ≥ 110 (ou 105 com ENG099i) ou PTE ≥ 50.", "documents": "Passaporte/ID, comprovação de conclusão do Ensino Médio e relatório oficial de proficiência em inglês enviado pela banca (código ETS 3649).", "app_fee": "US$ 0 (sem taxa de inscrição para graduação on-line).", "tech_req": "PC Windows 11 64-bit recomendado (16–32 GB RAM, SSD 512GB+) para laboratórios virtuais e IDEs."}, "financial_breakdown": [{"item": "Taxa de inscrição (Application Fee)", "orig": 0.0, "note": "Gratuita para graduação on-line."}, {"item": "Por crédito (Undergraduate Online 2026–27)", "orig": 354.0, "note": "Disciplinas padrão possuem 3 créditos = US$ 1.062 por disciplina."}, {"item": "Por termo de 8 semanas (2 disciplinas / 6 créditos)", "orig": 2124.0, "note": "Ritmo meio período (1 disciplina/termo) = US$ 1.062/termo."}, {"item": "Custo anual padrão (30 créditos / 10 disciplinas)", "orig": 10620.0, "note": "Com 6 termos/ano de 2 disciplinas (36 cr./ano) = US$ 12.744/ano."}, {"item": "Taxa de colação (Conferral Fee)", "orig": 100.0, "note": "Taxa única paga ao solicitar a emissão do diploma."}, {"item": "Total Padrão (120 créditos sem transferência)", "orig": 42580.0, "note": "US$ 42.480 de mensalidades + US$ 100 de colação (materiais à parte)."}, {"item": "Total Otimizado (90 créditos transferidos + 30 na SNHU)", "orig": 10720.0, "note": "Apenas 10 disciplinas obrigatórias na SNHU (US$ 10.620 + US$ 100), sem contar custos de certificações/Sophia."}], "courses": [{"name": "B.S. in Computer Science (Conc. Software Engineering ou Data Analysis)", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 5, "focus": "SDLC Ágil, Segurança de Software, QA/Automação, Cliente/Servidor, Bancos de Dados, C++/Java/Python e Sistemas Operacionais.", "why_fits": "Foco 100% prático em engenharia de software, testes automatizados e arquitetura de sistemas, avaliado por projetos reais em vez de provas decorativas."}, {"name": "B.S. in Information Technologies (Conc. Cybersecurity ou Business Management)", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 5, "focus": "IT Operations & Systems Planning, Cloud (Computing as a Service), Redes, Segurança de Sistemas e Estratégia de TI.", "why_fits": "Encaixe cirúrgico para Tech Lead de Application Support/SRE e visão de gestão/negócios, com disciplinas dedicadas a operações de TI e planejamento arquitetural."}, {"name": "B.S. in Cybersecurity", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 4, "focus": "Segurança de SO, Segurança de Aplicações Web, Redes Seguras, Criptografia e Defesa Cibernética.", "why_fits": "Muito relevante para ambientes bancários altamente regulados e arquitetura segura de serviços distribuídos."}, {"name": "B.S. in Data Analytics", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 4, "focus": "SQL Avançado, Modelagem Analítica, Visualização de Dados, Python/R e Gestão de Projetos de Dados.", "why_fits": "Complementa trabalho com telemetria/observabilidade em larga escala (Grafana/OTel) e tomada de decisão baseada em dados."}], "cost_period_brl": 12637.8, "cost_annual_brl": 63189.0, "cost_total_std_brl": 253351.0, "cost_total_opt_brl": 63784.0, "max_fit": 5}, {"id": "asu", "short_name": "ASU Online (EUA)", "name": "Arizona State University (ASU Online)", "country": "Estados Unidos", "flag": "🇺🇸", "type": "Pública Americana (Tier 1 Research University)", "language": "Inglês", "accreditation": "HLC (Regional EUA) + ABET (Engenharia de Software / CS)", "url": "https://asuonline.asu.edu/", "currency": "USD", "currency_symbol": "US$", "period_label": "Semestre (15 créditos + taxas)", "periods_per_year": 2, "duration_std": "4 anos (8 semestres / 120 créditos / ~41 disciplinas)", "cost_period_orig": 9100.0, "cost_annual_orig": 18200.0, "extra_fees_orig": 3285.0, "extra_fees_note": "US$ 85 inscrição internacional + ~US$ 400/semestre em taxas da Fulton Schools of Engineering e tecnologia (~US$ 3.200 no curso).", "cost_total_std_orig": 72885.0, "cost_total_opt_orig": 48485.0, "opt_scenario_note": "Via Earned Admission (Universal Learner Courses a US$ 425 por curso de 3 créditos) ou transferência de créditos universitários prévios (até 64 créditos de faculdades comunitárias/equivalentes), é possível reduzir significativamente o valor total.", "exam_model": "100% on-line (política oficial da ASU Online); exames monitorados remotamente via Respondus LockDown Browser / Monitor quando aplicável.", "student_id": "E-mail @asu.edu (Google Workspace), portal My ASU e carteira estudantil oficial Sun Card (para alunos regularmente matriculados na graduação).", "transfer_policy": "Aceita créditos transferidos de instituições acreditadas e cursos do programa ASU Earned Admission (ULC).", "intakes": "6 datas de início por ano (sessões A e B de 7,5 semanas em Fall, Spring e Summer).", "critical_alert": "PRESTÍGIO vs. INVESTIMENTO: É a instituição de maior renome acadêmico global da lista (mesmo diploma do campus físico, acreditação ABET em Engenharia de Software), mas também a de maior investimento total (~R$ 433 mil sem transferências). O programa Earned Admission é uma excelente porta de entrada caso o histórico do Ensino Médio não atinja o GPA mínimo de Engenharia.", "admission": {"academic": "Ensino Médio completo com competências em Matemática e Ciências (GPA mínimo equivalente ~3.00 para Engenharia/CS na Fulton Schools) OU aprovação via ASU Earned Admission (completar 12–24 créditos on-line com GPA ≥ 2.75–3.00).", "entrance_exam": "Não exige SAT/ACT para admissão geral (opcional).", "english": "Engenharia/CS: TOEFL iBT ≥ 79 (ou ≥ 4.0 na nova escala pós-Jan/2026), IELTS Academic ≥ 6.5, Duolingo ≥ 105 ou PTE ≥ 60.", "documents": "Histórico e diploma do Ensino Médio com tradução oficial para o inglês, pontuação de proficiência em inglês e taxa de candidatura. Sem necessidade de visto/I-20.", "app_fee": "US$ 85 (taxa de candidatura internacional).", "tech_req": "Computador Windows ou macOS com webcam para Respondus LockDown Browser e ambiente de desenvolvimento."}, "financial_breakdown": [{"item": "Taxa de inscrição internacional (Application Fee)", "orig": 85.0, "note": "Pagamento único na candidatura."}, {"item": "Por crédito (ASU Online Undergraduate 2026–27)", "orig": 580.0, "note": "US$ 1.740 por disciplina de 3 créditos (mesma tarifa para residentes e internacionais on-line)."}, {"item": "Por semestre (15 créditos + ~US$ 400 taxas Fulton)", "orig": 9100.0, "note": "Inclui US$ 8.700 de tuition + ~US$ 400 de program/technology fees por semestre."}, {"item": "Custo anual estimado (30 créditos / 2 semestres)", "orig": 18200.0, "note": "Ritmo full-time para conclusão em 4 anos."}, {"item": "Total Padrão (120 créditos + taxas de programa + inscrição)", "orig": 72885.0, "note": "US$ 69.600 (tuition) + ~US$ 3.200 (taxas) + US$ 85 (inscrição)."}, {"item": "Total Otimizado (com ~60 créditos via ULC / transferência)", "orig": 48485.0, "note": "Estimativa combinando créditos iniciais mais baratos (~US$ 425/curso ULC) + metade final na ASU."}], "courses": [{"name": "B.S. in Software Engineering (ABET Accredited)", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (~41 disciplinas)", "duration": "4 anos (sessões de 7,5 semanas)", "fit_score": 5, "focus": "Arquitetura de Software, Sistemas Distribuídos, Engenharia de Qualidade, Processos Ágeis, C++/Java e Projeto Capstone.", "why_fits": "Um dos melhores currículos on-line de Engenharia de Software dos EUA, acreditado pela ABET, com foco forte em design arquitetural, confiabilidade e sistemas em escala."}, {"name": "B.S. in Information Technology (Trilhas: Cloud/Networking ou Cybersecurity)", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (~40 disciplinas)", "duration": "4 anos", "fit_score": 5, "focus": "Administração de Sistemas UNIX/Linux, Infraestrutura Corporativa, Bancos de Dados, Redes, Cloud e Segurança.", "why_fits": "Espelha diretamente a atuação de Senior Analyst / Tech Lead em infraestrutura crítica, sistemas UNIX, bancos de dados e operação em nuvem."}, {"name": "B.S. in Computer Science", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (41 disciplinas)", "duration": "4 anos", "fit_score": 5, "focus": "Algoritmos Avançados, Sistemas Operacionais, Inteligência Artificial, Machine Learning, Compiladores e Arquitetura.", "why_fits": "Formação rigorosa de alto peso curricular para liderança de engenharia, cargos globais e base sólida em sistemas e IA."}, {"name": "B.S. in Computer Information Systems", "degree": "Bachelor of Science (EUA - W. P. Carey Business)", "credits": "120 créditos", "duration": "4 anos", "fit_score": 4, "focus": "Sistemas de Informação Corporativos, Arquitetura de Dados, Governança de TI e Estratégia Empresarial.", "why_fits": "Excelente ponte entre tecnologia corporativa, gestão executiva e estruturação de negócios digitais/SaaS."}], "cost_period_brl": 54145.0, "cost_annual_brl": 108290.0, "cost_total_std_brl": 433665.75, "cost_total_opt_brl": 288485.75, "max_fit": 5}], "all_courses": [{"inst_id": "uab", "institution": "UAb Portugal", "country": "Portugal", "language": "Português", "currency": "EUR", "currency_symbol": "€", "course_name": "Licenciatura em Engenharia Informática (LEI)", "degree": "Licenciatura (equiv. Bacharelado - 1º Ciclo Bolonha)", "credits": "180 ECTS", "duration": "3 anos (6 semestres)", "fit_score": 5, "focus": "Engenharia de Software, Sistemas Operacionais, Redes, Bancos de Dados, Algoritmos e Arquitetura.", "why_fits": "Forte base em sistemas distribuídos, computação, bancos de dados e desenvolvimento — complementa diretamente experiência sênior em SRE, Java/SQL/UNIX e arquitetura de aplicações, com diploma europeu em português.", "period_label": "Semestre (30 ECTS)", "cost_period_orig": 348.5, "cost_annual_orig": 697.0, "cost_total_std_orig": 2191.0, "cost_total_opt_orig": 2191.0, "cost_total_std_brl": 14241.5, "cost_total_opt_brl": 14241.5, "opt_note": "Valor já é de universidade pública (UAb não aplica taxa majorada de Estudante Internacional); parcelável em até 10x/ano (~€ 69,70/mês)."}, {"inst_id": "uab", "institution": "UAb Portugal", "country": "Portugal", "language": "Português", "currency": "EUR", "currency_symbol": "€", "course_name": "Licenciatura em Matemática e Aplicações", "degree": "Licenciatura (1º Ciclo Bolonha)", "credits": "180 ECTS", "duration": "3 anos (6 semestres)", "fit_score": 3, "focus": "Matemática Computacional, Estatística, Modelagem e Fundamentos Quantitativos para Dados/IA.", "why_fits": "Opção secundária para aprofundamento teórico em estatística, otimização e fundamentos matemáticos de modelos de IA, embora menos voltada a engenharia de software e operações.", "period_label": "Semestre (30 ECTS)", "cost_period_orig": 348.5, "cost_annual_orig": 697.0, "cost_total_std_orig": 2191.0, "cost_total_opt_orig": 2191.0, "cost_total_std_brl": 14241.5, "cost_total_opt_brl": 14241.5, "opt_note": "Valor já é de universidade pública (UAb não aplica taxa majorada de Estudante Internacional); parcelável em até 10x/ano (~€ 69,70/mês)."}, {"inst_id": "uopeople", "institution": "UoPeople (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "Bachelor of Science in Computer Science (BSCS)", "degree": "Bachelor of Science (Bacharelado EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "2,5 a 4 anos", "fit_score": 5, "focus": "Java, Python, Estruturas de Dados, Sistemas Operacionais, Bancos de Dados, Redes, Engenharia de Software e IA/ML.", "why_fits": "Custo imbatível para um bacharelado americano regionalmente acreditado (WSCUC), com trilha direta em Java, UNIX/SO, SQL e desenvolvimento, além de altíssima aceleração via transferência de créditos.", "period_label": "Termo (9 semanas / 2 disciplinas)", "cost_period_orig": 360.0, "cost_annual_orig": 1800.0, "cost_total_std_orig": 7480.0, "cost_total_opt_orig": 2590.0, "cost_total_std_brl": 44506.0, "cost_total_opt_brl": 15410.5, "opt_note": "Transferindo até 90 créditos (30 disciplinas via Sophia Learning / Coursera / certificações ACE a US$ 17/disciplina na transferência + 10 disciplinas na UoPeople), o gasto direto na UoPeople cai para ~US$ 2.590 (além da assinatura das plataformas externas)."}, {"inst_id": "uopeople", "institution": "UoPeople (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "Associate of Science in Computer Science (ASCS)", "degree": "Associate Degree (Tecnólogo/Intermediário EUA)", "credits": "60 créditos (20 disciplinas)", "duration": "1,5 a 2 anos", "fit_score": 4, "focus": "Fundamentos de Programação, Arquitetura de Computadores, Bancos de Dados e Sistemas.", "why_fits": "Alternativa mais rápida (US$ 3.760 total padrão; ~US$ 1.315 transferindo 45 créditos) para obter titulação americana intermediária e, se desejar, continuar para o BSCS aproveitando 100% dos créditos.", "period_label": "Termo (9 semanas / 2 disciplinas)", "cost_period_orig": 360.0, "cost_annual_orig": 1800.0, "cost_total_std_orig": 3760.0, "cost_total_opt_orig": 1315.0, "cost_total_std_brl": 22372.0, "cost_total_opt_brl": 7824.25, "opt_note": "Transferindo até 90 créditos (30 disciplinas via Sophia Learning / Coursera / certificações ACE a US$ 17/disciplina na transferência + 10 disciplinas na UoPeople), o gasto direto na UoPeople cai para ~US$ 2.590 (além da assinatura das plataformas externas)."}, {"inst_id": "iu", "institution": "IU Alemanha", "country": "Alemanha", "language": "Inglês (ou Alemão)", "currency": "EUR", "currency_symbol": "€", "course_name": "B.Sc. in Cloud Computing", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Arquitetura Cloud, DevOps/SRE, Containers, Observabilidade, Segurança em Nuvem e Automação.", "why_fits": "Alinhamento máximo com transição para Google Cloud Observability, OpenTelemetry, Grafana, Docker e liderança de equipes SRE.", "period_label": "Mês (Plano 48m Part-time I)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "opt_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30."}, {"inst_id": "iu", "institution": "IU Alemanha", "country": "Alemanha", "language": "Inglês (ou Alemão)", "currency": "EUR", "currency_symbol": "€", "course_name": "B.Sc. in Software Development", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Desenvolvimento Full-Stack, Engenharia de Software, DevSecOps, AWS Labs, Arquitetura e Testes.", "why_fits": "Currículo moderno e prático focado em engenharia de produto, desenvolvimento de aplicações desktop/web e pipelines DevOps/SRE.", "period_label": "Mês (Plano 48m Part-time I)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "opt_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30."}, {"inst_id": "iu", "institution": "IU Alemanha", "country": "Alemanha", "language": "Inglês (ou Alemão)", "currency": "EUR", "currency_symbol": "€", "course_name": "B.Sc. in Computer Science", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 5, "focus": "Algoritmos, Arquitetura de Sistemas, SO, SQL/Data Marts, Criptografia, IT Service Management e IA.", "why_fits": "Base clássica de Ciência da Computação com módulos explícitos de IT Service Management, SQL e eletivas em Cloud e IA.", "period_label": "Mês (Plano 48m Part-time I)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "opt_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30."}, {"inst_id": "iu", "institution": "IU Alemanha", "country": "Alemanha", "language": "Inglês (ou Alemão)", "currency": "EUR", "currency_symbol": "€", "course_name": "B.Sc. in Applied Artificial Intelligence", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 4, "focus": "Machine Learning, Deep Learning, NLP, Computer Vision, Edge AI e Deploy de Modelos.", "why_fits": "Ótima sinergia com projetos locais de IA (Ollama, agentes, automação n8n) e visão empreendedora de SaaS com IA.", "period_label": "Mês (Plano 48m Part-time I)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "opt_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30."}, {"inst_id": "iu", "institution": "IU Alemanha", "country": "Alemanha", "language": "Inglês (ou Alemão)", "currency": "EUR", "currency_symbol": "€", "course_name": "B.Sc. in Cyber Security", "degree": "Bachelor of Science (180 ECTS - Alemanha)", "credits": "180 ECTS", "duration": "36, 48 ou 72 meses", "fit_score": 4, "focus": "Segurança de Sistemas, Redes, Cloud Security, Criptografia e Governança/Compliance.", "why_fits": "Forte aderência ao setor financeiro/bancário (compliance, segurança operacional e resiliência de aplicações críticas).", "period_label": "Mês (Plano 48m Part-time I)", "cost_period_orig": 313.81, "cost_annual_orig": 3765.75, "cost_total_std_orig": 15762.0, "cost_total_opt_orig": 6200.0, "cost_total_std_brl": 102453.0, "cost_total_opt_brl": 40300.0, "opt_note": "A IU oferece bolsas regionais frequentes (50% a 67% de desconto) para alunos on-line residentes no Brasil, reduzindo o total para ~€ 5.500–€ 6.500; além disso, cada ECTS reconhecido por experiência/certificações desconta € 30."}, {"inst_id": "ou", "institution": "Open University (UK)", "country": "Reino Unido", "language": "Inglês", "currency": "GBP", "currency_symbol": "£", "course_name": "BSc (Hons) Computing and IT — Software Route (Q62)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK (180 ECTS equiv.)", "duration": "3 anos (full-time) ou 6 anos (part-time)", "fit_score": 5, "focus": "Java Orientado a Objetos (M250), Algoritmos (M269), Web/Mobile/Cloud (TM352), Engenharia de Software (TM354) e Gestão de TI.", "why_fits": "Grade extremamente sólida em Java, estruturas de dados, Cloud e engenharia de software, de uma das universidades EAD mais prestigiadas do mundo, sem barreiras burocráticas de ingresso.", "period_label": "Ano Part-time (60 créditos)", "cost_period_orig": 4420.0, "cost_annual_orig": 8840.0, "cost_total_std_orig": 26520.0, "cost_total_opt_orig": 26520.0, "cost_total_std_brl": 206325.6, "cost_total_opt_brl": 206325.6, "opt_note": "Pagamento pay-as-you-go por módulo (módulo de 30 créditos = £ 2.210; 60 créditos = £ 4.420). Possível abater até 240 créditos se tiver estudos universitários anteriores aprovados via Credit Transfer."}, {"inst_id": "ou", "institution": "Open University (UK)", "country": "Reino Unido", "language": "Inglês", "currency": "GBP", "currency_symbol": "£", "course_name": "BSc (Hons) Computing and IT — Broad Route (Q62)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 5, "focus": "Trilha customizável combinando Software, Cloud, Gestão de Dados/SQL (TM351), Machine Learning/IA (TM358) e Planejamento de Sistemas.", "why_fits": "Permite montar o currículo ideal mesclando arquitetura de software, dados, nuvem e IA — mantendo 100% dos módulos remotos (evitando os módulos presenciais de redes CCNA).", "period_label": "Ano Part-time (60 créditos)", "cost_period_orig": 4420.0, "cost_annual_orig": 8840.0, "cost_total_std_orig": 26520.0, "cost_total_opt_orig": 26520.0, "cost_total_std_brl": 206325.6, "cost_total_opt_brl": 206325.6, "opt_note": "Pagamento pay-as-you-go por módulo (módulo de 30 créditos = £ 2.210; 60 créditos = £ 4.420). Possível abater até 240 créditos se tiver estudos universitários anteriores aprovados via Credit Transfer."}, {"inst_id": "ou", "institution": "Open University (UK)", "country": "Reino Unido", "language": "Inglês", "currency": "GBP", "currency_symbol": "£", "course_name": "BSc (Hons) Cyber Security (R60)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 4, "focus": "Segurança de Redes e Sistemas, Pentest, Gestão de Riscos, Criptografia e Resposta a Incidentes.", "why_fits": "Forte reputação no mercado financeiro europeu e global; prepara para papéis híbridos de SecOps/SRE e governança de tecnologia.", "period_label": "Ano Part-time (60 créditos)", "cost_period_orig": 4420.0, "cost_annual_orig": 8840.0, "cost_total_std_orig": 26520.0, "cost_total_opt_orig": 26520.0, "cost_total_std_brl": 206325.6, "cost_total_opt_brl": 206325.6, "opt_note": "Pagamento pay-as-you-go por módulo (módulo de 30 créditos = £ 2.210; 60 créditos = £ 4.420). Possível abater até 240 créditos se tiver estudos universitários anteriores aprovados via Credit Transfer."}, {"inst_id": "ou", "institution": "Open University (UK)", "country": "Reino Unido", "language": "Inglês", "currency": "GBP", "currency_symbol": "£", "course_name": "BSc (Hons) Data Science (R38)", "degree": "BSc Honours (360 créditos UK)", "credits": "360 créditos UK", "duration": "3 a 6 anos", "fit_score": 4, "focus": "Estatística Aplicada, Python, Bancos de Dados, Machine Learning e Ciência de Dados em Escala.", "why_fits": "Excelente base analítica para observabilidade orientada a dados (AIOps), métricas de confiabilidade e projetos de IA.", "period_label": "Ano Part-time (60 créditos)", "cost_period_orig": 4420.0, "cost_annual_orig": 8840.0, "cost_total_std_orig": 26520.0, "cost_total_opt_orig": 26520.0, "cost_total_std_brl": 206325.6, "cost_total_opt_brl": 206325.6, "opt_note": "Pagamento pay-as-you-go por módulo (módulo de 30 créditos = £ 2.210; 60 créditos = £ 4.420). Possível abater até 240 créditos se tiver estudos universitários anteriores aprovados via Credit Transfer."}, {"inst_id": "snhu", "institution": "SNHU (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Computer Science (Conc. Software Engineering ou Data Analysis)", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 5, "focus": "SDLC Ágil, Segurança de Software, QA/Automação, Cliente/Servidor, Bancos de Dados, C++/Java/Python e Sistemas Operacionais.", "why_fits": "Foco 100% prático em engenharia de software, testes automatizados e arquitetura de sistemas, avaliado por projetos reais em vez de provas decorativas.", "period_label": "Termo (8 semanas / 2 disciplinas)", "cost_period_orig": 2124.0, "cost_annual_orig": 10620.0, "cost_total_std_orig": 42580.0, "cost_total_opt_orig": 10720.0, "cost_total_std_brl": 253351.0, "cost_total_opt_brl": 63784.0, "opt_note": "GRANDE DIFERENCIAL: Aceita transferência de até 90 créditos (certificações técnicas como AWS, CompTIA, Google + plataformas ACE como Sophia Learning). Cursando apenas os 30 créditos mínimos na SNHU, o custo cai de US$ 42.580 para US$ 10.720 (e o prazo cai para ~1 ano)!"}, {"inst_id": "snhu", "institution": "SNHU (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Information Technologies (Conc. Cybersecurity ou Business Management)", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 5, "focus": "IT Operations & Systems Planning, Cloud (Computing as a Service), Redes, Segurança de Sistemas e Estratégia de TI.", "why_fits": "Encaixe cirúrgico para Tech Lead de Application Support/SRE e visão de gestão/negócios, com disciplinas dedicadas a operações de TI e planejamento arquitetural.", "period_label": "Termo (8 semanas / 2 disciplinas)", "cost_period_orig": 2124.0, "cost_annual_orig": 10620.0, "cost_total_std_orig": 42580.0, "cost_total_opt_orig": 10720.0, "cost_total_std_brl": 253351.0, "cost_total_opt_brl": 63784.0, "opt_note": "GRANDE DIFERENCIAL: Aceita transferência de até 90 créditos (certificações técnicas como AWS, CompTIA, Google + plataformas ACE como Sophia Learning). Cursando apenas os 30 créditos mínimos na SNHU, o custo cai de US$ 42.580 para US$ 10.720 (e o prazo cai para ~1 ano)!"}, {"inst_id": "snhu", "institution": "SNHU (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Cybersecurity", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 4, "focus": "Segurança de SO, Segurança de Aplicações Web, Redes Seguras, Criptografia e Defesa Cibernética.", "why_fits": "Muito relevante para ambientes bancários altamente regulados e arquitetura segura de serviços distribuídos.", "period_label": "Termo (8 semanas / 2 disciplinas)", "cost_period_orig": 2124.0, "cost_annual_orig": 10620.0, "cost_total_std_orig": 42580.0, "cost_total_opt_orig": 10720.0, "cost_total_std_brl": 253351.0, "cost_total_opt_brl": 63784.0, "opt_note": "GRANDE DIFERENCIAL: Aceita transferência de até 90 créditos (certificações técnicas como AWS, CompTIA, Google + plataformas ACE como Sophia Learning). Cursando apenas os 30 créditos mínimos na SNHU, o custo cai de US$ 42.580 para US$ 10.720 (e o prazo cai para ~1 ano)!"}, {"inst_id": "snhu", "institution": "SNHU (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Data Analytics", "degree": "Bachelor of Science (EUA)", "credits": "120 créditos (40 disciplinas)", "duration": "4 anos (ou ~1 ano com 90 cr. transferidos)", "fit_score": 4, "focus": "SQL Avançado, Modelagem Analítica, Visualização de Dados, Python/R e Gestão de Projetos de Dados.", "why_fits": "Complementa trabalho com telemetria/observabilidade em larga escala (Grafana/OTel) e tomada de decisão baseada em dados.", "period_label": "Termo (8 semanas / 2 disciplinas)", "cost_period_orig": 2124.0, "cost_annual_orig": 10620.0, "cost_total_std_orig": 42580.0, "cost_total_opt_orig": 10720.0, "cost_total_std_brl": 253351.0, "cost_total_opt_brl": 63784.0, "opt_note": "GRANDE DIFERENCIAL: Aceita transferência de até 90 créditos (certificações técnicas como AWS, CompTIA, Google + plataformas ACE como Sophia Learning). Cursando apenas os 30 créditos mínimos na SNHU, o custo cai de US$ 42.580 para US$ 10.720 (e o prazo cai para ~1 ano)!"}, {"inst_id": "asu", "institution": "ASU Online (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Software Engineering (ABET Accredited)", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (~41 disciplinas)", "duration": "4 anos (sessões de 7,5 semanas)", "fit_score": 5, "focus": "Arquitetura de Software, Sistemas Distribuídos, Engenharia de Qualidade, Processos Ágeis, C++/Java e Projeto Capstone.", "why_fits": "Um dos melhores currículos on-line de Engenharia de Software dos EUA, acreditado pela ABET, com foco forte em design arquitetural, confiabilidade e sistemas em escala.", "period_label": "Semestre (15 créditos + taxas)", "cost_period_orig": 9100.0, "cost_annual_orig": 18200.0, "cost_total_std_orig": 72885.0, "cost_total_opt_orig": 48485.0, "cost_total_std_brl": 433665.75, "cost_total_opt_brl": 288485.75, "opt_note": "Via Earned Admission (Universal Learner Courses a US$ 425 por curso de 3 créditos) ou transferência de créditos universitários prévios (até 64 créditos de faculdades comunitárias/equivalentes), é possível reduzir significativamente o valor total."}, {"inst_id": "asu", "institution": "ASU Online (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Information Technology (Trilhas: Cloud/Networking ou Cybersecurity)", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (~40 disciplinas)", "duration": "4 anos", "fit_score": 5, "focus": "Administração de Sistemas UNIX/Linux, Infraestrutura Corporativa, Bancos de Dados, Redes, Cloud e Segurança.", "why_fits": "Espelha diretamente a atuação de Senior Analyst / Tech Lead em infraestrutura crítica, sistemas UNIX, bancos de dados e operação em nuvem.", "period_label": "Semestre (15 créditos + taxas)", "cost_period_orig": 9100.0, "cost_annual_orig": 18200.0, "cost_total_std_orig": 72885.0, "cost_total_opt_orig": 48485.0, "cost_total_std_brl": 433665.75, "cost_total_opt_brl": 288485.75, "opt_note": "Via Earned Admission (Universal Learner Courses a US$ 425 por curso de 3 créditos) ou transferência de créditos universitários prévios (até 64 créditos de faculdades comunitárias/equivalentes), é possível reduzir significativamente o valor total."}, {"inst_id": "asu", "institution": "ASU Online (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Computer Science", "degree": "Bachelor of Science (EUA - Fulton Engineering)", "credits": "120 créditos (41 disciplinas)", "duration": "4 anos", "fit_score": 5, "focus": "Algoritmos Avançados, Sistemas Operacionais, Inteligência Artificial, Machine Learning, Compiladores e Arquitetura.", "why_fits": "Formação rigorosa de alto peso curricular para liderança de engenharia, cargos globais e base sólida em sistemas e IA.", "period_label": "Semestre (15 créditos + taxas)", "cost_period_orig": 9100.0, "cost_annual_orig": 18200.0, "cost_total_std_orig": 72885.0, "cost_total_opt_orig": 48485.0, "cost_total_std_brl": 433665.75, "cost_total_opt_brl": 288485.75, "opt_note": "Via Earned Admission (Universal Learner Courses a US$ 425 por curso de 3 créditos) ou transferência de créditos universitários prévios (até 64 créditos de faculdades comunitárias/equivalentes), é possível reduzir significativamente o valor total."}, {"inst_id": "asu", "institution": "ASU Online (EUA)", "country": "Estados Unidos", "language": "Inglês", "currency": "USD", "currency_symbol": "US$", "course_name": "B.S. in Computer Information Systems", "degree": "Bachelor of Science (EUA - W. P. Carey Business)", "credits": "120 créditos", "duration": "4 anos", "fit_score": 4, "focus": "Sistemas de Informação Corporativos, Arquitetura de Dados, Governança de TI e Estratégia Empresarial.", "why_fits": "Excelente ponte entre tecnologia corporativa, gestão executiva e estruturação de negócios digitais/SaaS.", "period_label": "Semestre (15 créditos + taxas)", "cost_period_orig": 9100.0, "cost_annual_orig": 18200.0, "cost_total_std_orig": 72885.0, "cost_total_opt_orig": 48485.0, "cost_total_std_brl": 433665.75, "cost_total_opt_brl": 288485.75, "opt_note": "Via Earned Admission (Universal Learner Courses a US$ 425 por curso de 3 créditos) ou transferência de créditos universitários prévios (até 64 créditos de faculdades comunitárias/equivalentes), é possível reduzir significativamente o valor total."}]};
+
+const STATE = {
+  activeTab: "summary",
+  scenario: "std",
+  fx: { ...DATA.fx_rates },
+  sortCol: "total_brl",
+  sortDir: "asc",
+  courseSearch: "",
+  courseInst: "all",
+  courseFit: "all"
+};
+
+function fmtBRL(v) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(v);
+}
+function fmtOrig(v, sym) {
+  return sym + " " + new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(v);
+}
+function toBRL(amount, currency) { return amount * STATE.fx[currency]; }
+function getTotalOrig(inst) { return STATE.scenario === "std" ? inst.cost_total_std_orig : inst.cost_total_opt_orig; }
+function getTotalBRL(inst) { return toBRL(getTotalOrig(inst), inst.currency); }
+
+function init() {
+  document.getElementById("fx-date-lbl").textContent = DATA.fx_date;
+  ["USD", "EUR", "GBP"].forEach(c => {
+    document.getElementById("fx-" + c).value = STATE.fx[c].toFixed(2);
+  });
+  renderTabs();
+  updateScenarioDesc();
+  renderActiveTab();
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "Modo Claro" : "Modo Escuro";
+  renderActiveTab();
+}
+
+function setScenario(sc) {
+  STATE.scenario = sc;
+  document.getElementById("btn-std").classList.toggle("active", sc === "std");
+  document.getElementById("btn-opt").classList.toggle("active", sc === "opt");
+  updateScenarioDesc();
+  renderActiveTab();
+}
+
+function updateScenarioDesc() {
+  document.getElementById("scenario-desc").textContent = STATE.scenario === "std"
+    ? "Exibindo custo integral sem transferência de créditos ou bolsas regionais."
+    : "Exibindo custo otimizado (transferência de créditos na SNHU/UoPeople/ASU e bolsa ~60% na IU).";
+}
+
+function updateFX() {
+  ["USD", "EUR", "GBP"].forEach(c => {
+    const val = parseFloat(document.getElementById("fx-" + c).value);
+    if (!isNaN(val) && val > 0) STATE.fx[c] = val;
+  });
+  renderActiveTab();
+}
+
+function resetFX() {
+  STATE.fx = { ...DATA.fx_rates };
+  ["USD", "EUR", "GBP"].forEach(c => {
+    document.getElementById("fx-" + c).value = STATE.fx[c].toFixed(2);
+  });
+  renderActiveTab();
+}
+
+function selectTab(tabId) {
+  STATE.activeTab = tabId;
+  renderTabs();
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderTabs() {
+  const nav = document.getElementById("tabs-nav");
+  let html = `<button class="tab-btn ${STATE.activeTab === "summary" ? "active" : ""}" onclick="selectTab('summary')">📊 Sumário & Comparativo</button>`;
+  DATA.institutions.forEach(inst => {
+    html += `<button class="tab-btn ${STATE.activeTab === inst.id ? "active" : ""}" onclick="selectTab('${inst.id}')">${inst.flag} ${inst.short_name}</button>`;
+  });
+  nav.innerHTML = html;
+}
+
+function renderActiveTab() {
+  const container = document.getElementById("tab-content");
+  if (STATE.activeTab === "summary") {
+    container.innerHTML = buildSummaryHTML();
+    renderFilteredCoursesOnly();
+    drawTotalCostChart();
+    drawAnnualCostChart();
+  } else {
+    const inst = DATA.institutions.find(i => i.id === STATE.activeTab);
+    container.innerHTML = buildInstitutionHTML(inst);
+  }
+}
+
+function fitBadge(score) {
+  if (score === 5) return `<span class="badge badge-ok">★ 5/5 Altíssima</span>`;
+  if (score === 4) return `<span class="badge badge-teal">★ 4/5 Alta</span>`;
+  return `<span class="badge badge-amber">★ ${score}/5 Média</span>`;
+}
+
+function sortSummary(col) {
+  if (STATE.sortCol === col) {
+    STATE.sortDir = STATE.sortDir === "asc" ? "desc" : "asc";
+  } else {
+    STATE.sortCol = col;
+    STATE.sortDir = "asc";
+  }
+  renderActiveTab();
+}
+
+function onCourseFilterChange() {
+  const sEl = document.getElementById("course-search-input");
+  const iEl = document.getElementById("course-inst-select");
+  const fEl = document.getElementById("course-fit-select");
+  if (sEl) STATE.courseSearch = sEl.value;
+  if (iEl) STATE.courseInst = iEl.value;
+  if (fEl) STATE.courseFit = fEl.value;
+  renderFilteredCoursesOnly();
+}
+
+function renderFilteredCoursesOnly() {
+  const tbody = document.getElementById("courses-tbody");
+  const countEl = document.getElementById("courses-count");
+  if (!tbody) return;
+  const q = STATE.courseSearch.trim().toLowerCase();
+  const filtered = DATA.all_courses.filter(c => {
+    const matchText = !q || c.course_name.toLowerCase().includes(q) || c.focus.toLowerCase().includes(q) || c.why_fits.toLowerCase().includes(q) || c.institution.toLowerCase().includes(q);
+    const matchInst = STATE.courseInst === "all" || c.inst_id === STATE.courseInst;
+    const matchFit = STATE.courseFit === "all" || c.fit_score >= parseInt(STATE.courseFit, 10);
+    return matchText && matchInst && matchFit;
+  });
+  if (countEl) countEl.textContent = `${filtered.length} de ${DATA.all_courses.length}`;
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="center" style="padding:20px;color:var(--text-soft)">Nenhum curso encontrado para esse filtro.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(c => {
+    const totOrig = STATE.scenario === "std" ? c.cost_total_std_orig : c.cost_total_opt_orig;
+    const totBRL = toBRL(totOrig, c.currency);
+    return `
+      <tr>
+        <td><strong>${c.institution}</strong><br><span style="font-size:0.73rem;color:var(--text-soft)">${c.country} &bull; ${c.language}</span></td>
+        <td><strong>${c.course_name}</strong><br><span style="font-size:0.74rem;color:var(--text-soft)">${c.degree}</span></td>
+        <td>${c.credits}<br><span style="font-size:0.73rem;color:var(--text-soft)">${c.duration}</span></td>
+        <td class="center">${fitBadge(c.fit_score)}</td>
+        <td class="num"><strong>${fmtBRL(totBRL)}</strong><br><span style="font-size:0.73rem;color:var(--text-soft)">${fmtOrig(totOrig, c.currency_symbol)}</span></td>
+        <td style="font-size:0.8rem;color:var(--text-muted)"><strong>Foco:</strong> ${c.focus}<br><strong>Perfil:</strong> ${c.why_fits}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function buildSummaryHTML() {
+  const insts = [...DATA.institutions];
+  const minInst = insts.reduce((a, b) => getTotalBRL(a) < getTotalBRL(b) ? a : b);
+  const maxInst = insts.reduce((a, b) => getTotalBRL(a) > getTotalBRL(b) ? a : b);
+  const avgBRL = insts.reduce((s, i) => s + getTotalBRL(i), 0) / insts.length;
+  const fit5Count = DATA.all_courses.filter(c => c.fit_score === 5).length;
+
+  insts.sort((a, b) => {
+    let va, vb;
+    if (STATE.sortCol === "name") { va = a.short_name; vb = b.short_name; }
+    else if (STATE.sortCol === "annual_brl") { va = toBRL(a.cost_annual_orig, a.currency); vb = toBRL(b.cost_annual_orig, b.currency); }
+    else if (STATE.sortCol === "courses") { va = a.courses.length; vb = b.courses.length; }
+    else { va = getTotalBRL(a); vb = getTotalBRL(b); }
+    if (typeof va === "string") return STATE.sortDir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+    return STATE.sortDir === "asc" ? va - vb : vb - va;
+  });
+
+  const rowsHTML = insts.map(inst => {
+    const stdBRL = toBRL(inst.cost_total_std_orig, inst.currency);
+    const optBRL = toBRL(inst.cost_total_opt_orig, inst.currency);
+    const annBRL = toBRL(inst.cost_annual_orig, inst.currency);
+    const hasExamAlert = inst.admission.entrance_exam.includes("Sim");
+    return `
+      <tr>
+        <td><strong>${inst.flag} ${inst.short_name}</strong><br><span style="font-size:0.75rem;color:var(--text-soft)">${inst.type}</span></td>
+        <td>${inst.language}</td>
+        <td class="center"><span class="badge badge-neutral">${inst.courses.length} cursos</span></td>
+        <td>${inst.duration_std}</td>
+        <td class="num">${fmtOrig(inst.cost_period_orig, inst.currency_symbol)}<br><span style="font-size:0.72rem;color:var(--text-soft)">${inst.period_label}</span></td>
+        <td class="num"><strong>${fmtBRL(annBRL)}</strong><br><span style="font-size:0.72rem;color:var(--text-soft)">${fmtOrig(inst.cost_annual_orig, inst.currency_symbol)}/ano</span></td>
+        <td class="num"><strong>${fmtBRL(stdBRL)}</strong><br><span style="font-size:0.72rem;color:var(--text-soft)">${fmtOrig(inst.cost_total_std_orig, inst.currency_symbol)}</span></td>
+        <td class="num"><strong style="color:var(--accent)">${fmtBRL(optBRL)}</strong><br><span style="font-size:0.72rem;color:var(--text-soft)">${fmtOrig(inst.cost_total_opt_orig, inst.currency_symbol)}</span></td>
+        <td class="center">${hasExamAlert ? '<span class="badge badge-warn">Atenção*</span>' : '<span class="badge badge-ok">100% Remoto</span>'}</td>
+        <td class="center"><button class="link-btn" onclick="selectTab('${inst.id}')">Detalhes →</button></td>
+      </tr>
+    `;
+  }).join("");
+
+  const admRowsHTML = DATA.institutions.map(inst => {
+    const a = inst.admission;
+    const isAlert = a.entrance_exam.includes("Sim");
+    return `
+      <tr>
+        <td><strong>${inst.flag} ${inst.short_name}</strong></td>
+        <td>${a.academic}</td>
+        <td>${isAlert ? `<span class="badge badge-warn">${a.entrance_exam}</span>` : `<span class="badge badge-ok">${a.entrance_exam}</span>`}</td>
+        <td>${a.english}</td>
+        <td>${a.app_fee}</td>
+        <td>${inst.transfer_policy}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const instOpts = DATA.institutions.map(i => `<option value="${i.id}" ${STATE.courseInst === i.id ? "selected" : ""}>${i.short_name}</option>`).join("");
+  const escapedSearch = STATE.courseSearch.replace(/"/g, "&quot;");
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="k-label">Instituições Elegíveis</div>
+        <div class="k-val">${DATA.institutions.length}</div>
+        <div class="k-sub">100% provas on-line + ID estudantil</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">Cursos de TI Mapeados</div>
+        <div class="k-val">${DATA.all_courses.length}</div>
+        <div class="k-sub">${fit5Count} cursos com aderência máxima (5/5)</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="k-label">Menor Investimento (${STATE.scenario === "std" ? "Padrão" : "Otimizado"})</div>
+        <div class="k-val">${fmtBRL(getTotalBRL(minInst))}</div>
+        <div class="k-sub">${minInst.flag} ${minInst.short_name} (${fmtOrig(getTotalOrig(minInst), minInst.currency_symbol)})</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">Média Geral (${STATE.scenario === "std" ? "Padrão" : "Otimizado"})</div>
+        <div class="k-val">${fmtBRL(avgBRL)}</div>
+        <div class="k-sub">Teto: ${fmtBRL(getTotalBRL(maxInst))} (${maxInst.short_name})</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="section-card chart-box">
+        <div class="section-head">
+          <div>
+            <h2>Investimento Total por Instituição (R$)</h2>
+            <div class="sub">Comparativo Padrão vs. Otimizado (passe o mouse ou clique na barra)</div>
+          </div>
+        </div>
+        <div id="chart-total"></div>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:#334155"></span>Total Padrão (sem transferência/bolsa)</span>
+          <span><span class="legend-dot" style="background:#0f766e"></span>Total Otimizado (transferência/bolsa)</span>
+        </div>
+      </div>
+
+      <div class="section-card chart-box">
+        <div class="section-head">
+          <div>
+            <h2>Desembolso Anual Estimado (R$/ano)</h2>
+            <div class="sub">Ritmo padrão de estudo em cada instituição</div>
+          </div>
+        </div>
+        <div id="chart-annual"></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Comparativo Geral de Custos & Estrutura</h2>
+          <div class="sub">Clique nos cabeçalhos com ↕ para ordenar &bull; *UAb exige 1 prova presencial de ingresso apenas para quem não tem graduação prévia.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortSummary('name')">Instituição ↕</th>
+              <th>Idioma</th>
+              <th class="sortable center" onclick="sortSummary('courses')">Cursos TI ↕</th>
+              <th>Duração / Créditos</th>
+              <th class="num">Por Período</th>
+              <th class="sortable num" onclick="sortSummary('annual_brl')">Custo Anual (R$) ↕</th>
+              <th class="sortable num" onclick="sortSummary('total_brl')">Total Padrão (R$) ↕</th>
+              <th class="num">Total Otimizado (R$)</th>
+              <th class="center">Ingresso</th>
+              <th class="center">Aba</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHTML}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo Unificado de Cursos de TI (<span id="courses-count"></span>)</h2>
+          <div class="sub">Filtre por instituição, aderência ou tecnologia de interesse (ex.: Cloud, Java, SQL, IA, Cybersecurity)</div>
+        </div>
+      </div>
+      <div class="filters-row">
+        <input id="course-search-input" type="text" placeholder="Buscar por curso, tecnologia ou foco (ex: Cloud, Java, IA, SRE)..." value="${escapedSearch}" oninput="onCourseFilterChange()" />
+        <select id="course-inst-select" onchange="onCourseFilterChange()">
+          <option value="all">Todas as instituições</option>
+          ${instOpts}
+        </select>
+        <select id="course-fit-select" onchange="onCourseFilterChange()">
+          <option value="all" ${STATE.courseFit==="all"?"selected":""}>Todas as aderências</option>
+          <option value="5" ${STATE.courseFit==="5"?"selected":""}>Apenas 5/5 (Altíssima)</option>
+          <option value="4" ${STATE.courseFit==="4"?"selected":""}>4/5 ou superior</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Instituição</th>
+              <th>Curso</th>
+              <th>Créditos / Prazo</th>
+              <th class="center">Aderência</th>
+              <th class="num">Total (${STATE.scenario === "std" ? "Padrão" : "Otimizado"})</th>
+              <th>Foco Técnico & Encaixe no Perfil</th>
+            </tr>
+          </thead>
+          <tbody id="courses-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Requisitos de Admissão para Brasileiros — Visão Lado a Lado</h2>
+          <div class="sub">Critérios acadêmicos, exames de inglês, taxas iniciais e aproveitamento de créditos</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Instituição</th>
+              <th>Escolaridade / Critério</th>
+              <th>Prova Presencial de Ingresso?</th>
+              <th>Proficiência em Inglês</th>
+              <th>Taxa Inscrição</th>
+              <th>Transferência de Créditos</th>
+            </tr>
+          </thead>
+          <tbody>${admRowsHTML}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildInstitutionHTML(inst) {
+  const periodBRL = toBRL(inst.cost_period_orig, inst.currency);
+  const annualBRL = toBRL(inst.cost_annual_orig, inst.currency);
+  const stdBRL = toBRL(inst.cost_total_std_orig, inst.currency);
+  const optBRL = toBRL(inst.cost_total_opt_orig, inst.currency);
+  const savingsBRL = stdBRL - optBRL;
+
+  const coursesHTML = inst.courses.map(c => `
+    <div class="course-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <h3>${c.name}</h3>
+        ${fitBadge(c.fit_score)}
+      </div>
+      <div class="course-meta">
+        <span class="badge badge-neutral">${c.degree}</span>
+        <span class="badge badge-neutral">${c.credits}</span>
+        <span class="badge badge-neutral">${c.duration}</span>
+      </div>
+      <p><strong>Foco técnico:</strong> ${c.focus}</p>
+      <p><strong>Aderência ao perfil:</strong> ${c.why_fits}</p>
+    </div>
+  `).join("");
+
+  const finRowsHTML = inst.financial_breakdown.map(f => {
+    const brl = toBRL(f.orig, inst.currency);
+    const isTot = f.item.toLowerCase().includes("total");
+    return `
+      <tr style="${isTot ? 'background:var(--accent-soft);font-weight:700;' : ''}">
+        <td>${f.item}</td>
+        <td class="num">${fmtOrig(f.orig, inst.currency_symbol)}</td>
+        <td class="num">${fmtBRL(brl)}</td>
+        <td style="font-size:0.8rem;color:var(--text-muted)">${f.note}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const a = inst.admission;
+  return `
+    <div class="inst-hero">
+      <div>
+        <h2>${inst.flag} ${inst.name}</h2>
+        <div class="meta-badges">
+          <span class="badge badge-neutral">${inst.country}</span>
+          <span class="badge badge-neutral">${inst.type}</span>
+          <span class="badge badge-teal">Idioma: ${inst.language}</span>
+          <span class="badge badge-ok">${inst.accreditation}</span>
+        </div>
+      </div>
+      <a class="ext-link" href="${inst.url}" target="_blank" rel="noopener">Portal Oficial ↗</a>
+    </div>
+
+    <div class="alert-box">
+      <strong>Ponto de Atenção & Estratégia:</strong> ${inst.critical_alert}
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="k-label">Por Período (${inst.period_label})</div>
+        <div class="k-val">${fmtBRL(periodBRL)}</div>
+        <div class="k-sub">${fmtOrig(inst.cost_period_orig, inst.currency_symbol)}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">Investimento Anual Estimado</div>
+        <div class="k-val">${fmtBRL(annualBRL)}</div>
+        <div class="k-sub">${fmtOrig(inst.cost_annual_orig, inst.currency_symbol)} / ano</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">Total Padrão do Curso</div>
+        <div class="k-val">${fmtBRL(stdBRL)}</div>
+        <div class="k-sub">${fmtOrig(inst.cost_total_std_orig, inst.currency_symbol)} (${inst.duration_std})</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="k-label">Total Otimizado</div>
+        <div class="k-val">${fmtBRL(optBRL)}</div>
+        <div class="k-sub">${savingsBRL > 0 ? "Economia potencial de " + fmtBRL(savingsBRL) : "Tarifa já otimizada/pública"}</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Cursos de TI Recomendados (${inst.courses.length})</h2>
+          <div class="sub">Selecionados conforme aderência técnica em engenharia de software, sistemas, cloud, dados e liderança</div>
+        </div>
+      </div>
+      <div class="course-grid">${coursesHTML}</div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Detalhamento Financeiro por Período e Total</h2>
+          <div class="sub">Moeda original: ${inst.currency} (${inst.currency_symbol}) &bull; Conversão dinâmica em tempo real pelo simulador acima</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente / Período</th>
+              <th class="num">Valor (${inst.currency})</th>
+              <th class="num">Valor Estimado (R$)</th>
+              <th>Detalhes e Regras</th>
+            </tr>
+          </thead>
+          <tbody>${finRowsHTML}</tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;font-size:0.82rem;color:var(--text-muted)"><strong>Otimização / Transferência:</strong> ${inst.opt_scenario_note}</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h2>Requisitos de Admissão para Brasileiros, Provas & Identificação</h2>
+          <div class="sub">Checklist operacional completo para matrícula a partir do Brasil</div>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="d-lbl">Escolaridade & Critério Acadêmico</div><div class="d-val">${a.academic}</div></div>
+        <div class="detail-item"><div class="d-lbl">Prova Presencial de Ingresso?</div><div class="d-val">${a.entrance_exam}</div></div>
+        <div class="detail-item"><div class="d-lbl">Proficiência em Inglês</div><div class="d-val">${a.english}</div></div>
+        <div class="detail-item"><div class="d-lbl">Documentação & Tradução</div><div class="d-val">${a.documents}</div></div>
+        <div class="detail-item"><div class="d-lbl">Taxa de Candidatura</div><div class="d-val">${a.app_fee}</div></div>
+        <div class="detail-item"><div class="d-lbl">Calendário de Entradas (Intakes)</div><div class="d-val">${inst.intakes}</div></div>
+        <div class="detail-item"><div class="d-lbl">Transferência de Créditos</div><div class="d-val">${inst.transfer_policy}</div></div>
+        <div class="detail-item"><div class="d-lbl">Provas Durante o Curso (100% On-line)</div><div class="d-val">${inst.exam_model}</div></div>
+        <div class="detail-item"><div class="d-lbl">Requisitos Técnicos (SO / Hardware)</div><div class="d-val">${a.tech_req}</div></div>
+        <div class="detail-item"><div class="d-lbl">Identificação Estudantil & Benefícios</div><div class="d-val">${inst.student_id}</div></div>
+      </div>
+    </div>
+  `;
+}
+
+const tipEl = document.getElementById("svg-tooltip");
+function showTipFromData(evt) {
+  const encoded = evt.currentTarget.getAttribute("data-tip");
+  if (!encoded) return;
+  tipEl.innerHTML = decodeURIComponent(encoded);
+  tipEl.style.opacity = "1";
+  tipEl.style.left = Math.min(window.innerWidth - 290, evt.clientX + 14) + "px";
+  tipEl.style.top = (evt.clientY - 12) + "px";
+}
+function hideTip() { tipEl.style.opacity = "0"; }
+
+function bindSvgTooltips(containerEl) {
+  containerEl.querySelectorAll("[data-tip]").forEach(node => {
+    node.addEventListener("mousemove", showTipFromData);
+    node.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function drawTotalCostChart() {
+  const el = document.getElementById("chart-total");
+  if (!el) return;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const textCol = isDark ? "#cbd5e1" : "#334155";
+  const gridCol = isDark ? "#1f2937" : "#e2e8f0";
+
+  const items = [...DATA.institutions].sort((a, b) => toBRL(a.cost_total_std_orig, a.currency) - toBRL(b.cost_total_std_orig, b.currency));
+  const maxVal = Math.max(...items.map(i => toBRL(i.cost_total_std_orig, i.currency))) * 1.15;
+
+  const w = 520, rowH = 48, padL = 132, padR = 78, padT = 10, padB = 24;
+  const h = padT + items.length * rowH + padB;
+  const plotW = w - padL - padR;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;overflow:visible;">`;
+  for (let g = 0; g <= 4; g++) {
+    const gx = padL + (plotW * g / 4);
+    const gv = (maxVal * g / 4);
+    svg += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${h - padB}" stroke="${gridCol}" stroke-dasharray="3,3" />`;
+    svg += `<text x="${gx}" y="${h - 6}" text-anchor="middle" font-size="10" fill="${textCol}">${Math.round(gv/1000)}k</text>`;
+  }
+
+  items.forEach((inst, idx) => {
+    const y = padT + idx * rowH;
+    const stdBRL = toBRL(inst.cost_total_std_orig, inst.currency);
+    const optBRL = toBRL(inst.cost_total_opt_orig, inst.currency);
+    const wStd = Math.max(4, (stdBRL / maxVal) * plotW);
+    const wOpt = Math.max(4, (optBRL / maxVal) * plotW);
+
+    const tipStd = encodeURIComponent(`<strong>${inst.short_name} (Padrão)</strong><br>${fmtBRL(stdBRL)} (${fmtOrig(inst.cost_total_std_orig, inst.currency_symbol)})`);
+    const tipOpt = encodeURIComponent(`<strong>${inst.short_name} (Otimizado)</strong><br>${fmtBRL(optBRL)} (${fmtOrig(inst.cost_total_opt_orig, inst.currency_symbol)})`);
+
+    svg += `<text x="${padL - 8}" y="${y + 22}" text-anchor="end" font-size="11.5" font-weight="600" fill="${textCol}">${inst.short_name}</text>`;
+    svg += `<rect x="${padL}" y="${y + 5}" width="${wStd}" height="14" rx="4" fill="#334155" style="cursor:pointer" data-tip="${tipStd}" onclick="selectTab('${inst.id}')" />`;
+    svg += `<text x="${padL + wStd + 6}" y="${y + 16}" font-size="10" font-weight="600" fill="${textCol}">${fmtBRL(stdBRL)}</text>`;
+    svg += `<rect x="${padL}" y="${y + 22}" width="${wOpt}" height="14" rx="4" fill="#0f766e" style="cursor:pointer" data-tip="${tipOpt}" onclick="selectTab('${inst.id}')" />`;
+    svg += `<text x="${padL + wOpt + 6}" y="${y + 33}" font-size="10" font-weight="600" fill="#0f766e">${fmtBRL(optBRL)}</text>`;
+  });
+
+  svg += `</svg>`;
+  el.innerHTML = svg;
+  bindSvgTooltips(el);
+}
+
+function drawAnnualCostChart() {
+  const el = document.getElementById("chart-annual");
+  if (!el) return;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const textCol = isDark ? "#cbd5e1" : "#334155";
+  const gridCol = isDark ? "#1f2937" : "#e2e8f0";
+
+  const items = [...DATA.institutions].sort((a, b) => toBRL(a.cost_annual_orig, a.currency) - toBRL(b.cost_annual_orig, b.currency));
+  const maxVal = Math.max(...items.map(i => toBRL(i.cost_annual_orig, i.currency))) * 1.15;
+
+  const w = 520, h = 290, padL = 54, padR = 16, padT = 24, padB = 54;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const barW = Math.min(44, (plotW / items.length) * 0.56);
+  const step = plotW / items.length;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;overflow:visible;">`;
+  for (let g = 0; g <= 4; g++) {
+    const gy = padT + plotH - (plotH * g / 4);
+    const gv = (maxVal * g / 4);
+    svg += `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${gridCol}" stroke-dasharray="3,3" />`;
+    svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="10" fill="${textCol}">${Math.round(gv/1000)}k</text>`;
+  }
+
+  items.forEach((inst, idx) => {
+    const annBRL = toBRL(inst.cost_annual_orig, inst.currency);
+    const bh = Math.max(4, (annBRL / maxVal) * plotH);
+    const x = padL + idx * step + (step - barW) / 2;
+    const y = padT + plotH - bh;
+    const tip = encodeURIComponent(`<strong>${inst.short_name}</strong><br>Anual: ${fmtBRL(annBRL)} (${fmtOrig(inst.cost_annual_orig, inst.currency_symbol)})<br>Por período: ${fmtOrig(inst.cost_period_orig, inst.currency_symbol)}`);
+
+    svg += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="5" fill="#0f766e" opacity="0.9" style="cursor:pointer" data-tip="${tip}" onclick="selectTab('${inst.id}')" />`;
+    svg += `<text x="${x + barW/2}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="${textCol}">${Math.round(annBRL/1000)}k</text>`;
+    const shortLbl = inst.short_name.replace(" (EUA)", "").replace(" (UK)", "").replace(" Portugal", "").replace(" Alemanha", "");
+    svg += `<text x="${x + barW/2}" y="${h - padB + 18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${textCol}">${shortLbl}</text>`;
+    svg += `<text x="${x + barW/2}" y="${h - padB + 32}" text-anchor="middle" font-size="9.5" fill="${textCol}" opacity="0.7">${inst.country}</text>`;
+  });
+
+  svg += `</svg>`;
+  el.innerHTML = svg;
+  bindSvgTooltips(el);
+}
+
+init();
+</script>
+</body>
+</html>
