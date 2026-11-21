@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planejamento Curricular LEI (UAb Portugal) — 2027/2028</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-text: #115e59;
+    --blue-bg: #dbeafe;
+    --blue-text: #1e40af;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --amber-bg: #fef3c7;
+    --amber-text: #92400e;
+    --warn-bg: #fef2f2;
+    --warn-border: #fecaca;
+    --warn-text: #991b1b;
+    --purple-bg: #f3e8ff;
+    --purple-text: #6b21a8;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-soft: #94a3b8;
+    --accent: #14b8a6;
+    --accent-soft: rgba(20, 184, 166, 0.16);
+    --accent-text: #5eead4;
+    --blue-bg: rgba(30, 64, 175, 0.30);
+    --blue-text: #93c5fd;
+    --ok-bg: rgba(22, 101, 52, 0.30);
+    --ok-text: #86efac;
+    --amber-bg: rgba(146, 64, 14, 0.30);
+    --amber-text: #fcd34d;
+    --warn-bg: rgba(153, 27, 27, 0.24);
+    --warn-border: rgba(248, 113, 113, 0.35);
+    --warn-text: #fca5a5;
+    --purple-bg: rgba(107, 33, 168, 0.30);
+    --purple-text: #d8b4fe;
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell { max-width: 1380px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* Header */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-start; gap: 16px; margin-bottom: 18px;
+  }
+  .brand h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.87rem; color: var(--text-muted); margin-top: 4px; }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 13px; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; box-shadow: var(--shadow); transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+  /* Control Bar */
+  .ctrl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .ctrl-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .pill-toggle {
+    display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px;
+  }
+  .pill-toggle button {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+  }
+  .pill-toggle button.active { background: var(--accent); color: #fff; }
+  .input-chip {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 9px;
+    font-size: 0.8rem; font-weight: 600;
+  }
+  .input-chip input {
+    width: 58px; border: none; background: transparent; color: var(--text);
+    font-size: 0.82rem; font-weight: 700; text-align: right; outline: none;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 22px; border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid transparent; background: transparent;
+    color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+    padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface); color: var(--accent); border-color: var(--border); box-shadow: var(--shadow);
+  }
+
+  /* KPIs & Cards */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 14px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .kpi .k-lbl { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .kpi .k-val { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 5px; }
+  .kpi .k-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  .kpi.accent .k-val { color: var(--accent); }
+  .kpi.warn { border-color: var(--warn-border); background: var(--warn-bg); }
+  .kpi.warn .k-val { color: var(--warn-text); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 10px; margin-bottom: 16px;
+  }
+  .card-head h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .card-head .sub { font-size: 0.8rem; color: var(--text-soft); }
+
+  .callout {
+    border-radius: var(--radius); padding: 14px 16px; font-size: 0.85rem; margin-bottom: 18px;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .callout.teal { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem;
+    font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .b-teal { background: var(--accent-soft); color: var(--accent-text); }
+  .b-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .b-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-text); }
+  .b-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .b-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Progress */
+  .progress-track { width: 100%; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+  .progress-fill.over { background: #dc2626; }
+
+  /* Grid Layouts */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  thead th {
+    background: var(--surface-2); color: var(--text-muted); font-size: 0.72rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .center { text-align: center; }
+
+  /* Action Selector Buttons inside table */
+  .act-seg {
+    display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 2px; gap: 2px;
+  }
+  .act-seg button {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 0.72rem; font-weight: 600; padding: 4px 8px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+  }
+  .act-seg button.active-s1 { background: #1d4ed8; color: #fff; }
+  .act-seg button.active-course { background: #475569; color: #fff; }
+  .act-seg button.active-credit { background: var(--accent); color: #fff; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filters select, .filters input {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 11px; font-size: 0.82rem; outline: none;
+  }
+  .filters input { min-width: 230px; flex: 1; }
+
+  /* Semester Cards */
+  .sem-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sem-card.s2 { border-top-color: #2563eb; }
+  .sem-card.empty { border-top-color: #94a3b8; opacity: 0.7; }
+  .sem-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sem-head h3 { font-size: 0.96rem; font-weight: 700; }
+  .sem-uc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 11px; font-size: 0.81rem;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .sem-uc .u-meta { font-size: 0.72rem; color: var(--text-soft); margin-top: 2px; }
+
+  /* Portfolio Cards */
+  .port-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 15px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .port-card h3 { font-size: 0.94rem; font-weight: 700; }
+  .port-card p { font-size: 0.81rem; color: var(--text-muted); }
+
+  /* Check rows */
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check-row {
+    display: flex; align-items: flex-start; gap: 11px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+  }
+  .check-row.done { opacity: 0.62; }
+  .check-row.done .c-title { text-decoration: line-through; }
+  .check-row input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+  .c-title { font-size: 0.88rem; font-weight: 700; }
+  .c-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  .insight-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 16px;
+  }
+  .insight-box h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; color: var(--accent); }
+  .insight-box p { font-size: 0.82rem; color: var(--text-muted); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.77rem; color: var(--text-soft); }
+  @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .brand h1 { font-size: 1.2rem; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>🎓 Planejamento Curricular — Engenharia Informática (UAb Portugal)</h1>
+      <p>Grade completa de 180 ECTS &bull; Matriz anti-conflito para o 1.º Semestre 2027/28 &bull; Otimizador de Creditação por Experiência Profissional (teto 60 ECTS)</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="resetDefaults()">Restaurar Plano Recomendado</button>
+      <button class="btn" id="theme-btn" onclick="toggleTheme()">Modo Escuro</button>
+    </div>
+  </header>
+
+  <section class="ctrl-bar">
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">Ritmo Semestral</span>
+      <div class="pill-toggle">
+        <button id="cap-18" onclick="setCap(18)">18 ECTS (Leve)</button>
+        <button id="cap-24" class="active" onclick="setCap(24)">24 ECTS (Executivo)</button>
+        <button id="cap-30" onclick="setCap(30)">30 ECTS (Máximo / 2 anos)</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">Propina</span>
+      <div class="pill-toggle">
+        <button id="prop-pub" class="active" onclick="setProp('pub')">Pública (€ 697/ano)</button>
+        <button id="prop-ext" onclick="setProp('ext')">Exterior (€ 1.200/ano)</button>
+      </div>
+      <label class="input-chip">EUR R$ <input type="number" id="fx-eur" step="0.05" min="1" value="6.50" oninput="updateFX()" /></label>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs-nav"></nav>
+  <main id="view"></main>
+
+  <footer>
+    Dashboard 100% offline-first (HTML/CSS/JS puro, sem backend) &bull; Suas customizações na grade e no checklist são salvas automaticamente no navegador.
+    <br>Nota: Confirme as fichas de UC e a lista de Opcionais do 3.º ano no <em>Guia dos Cursos UAb 2027/2028</em> no ato da matrícula.
+  </footer>
+</div>
+
+<script>
+const RAW = {"ucs": [{"code": "21002", "name": "Álgebra Linear I", "year": 1, "sem": 1, "ects": 6, "area": "Matemática", "type": "Obrigatória", "default_action": "s1", "exp_fit": "Baixa", "uc_topics": "Sistemas lineares, matrizes, determinantes, espaços vetoriais, transformações lineares e valores próprios.", "evidence_hint": "Base matemática pura. Não tentar creditar por experiência — puxar imediatamente no 1.º semestre.", "docs_hint": "Cursar regularmente."}, {"code": "21006", "name": "Análise Infinitesimal", "year": 1, "sem": 1, "ects": 6, "area": "Matemática", "type": "Obrigatória", "default_action": "s1", "exp_fit": "Baixa", "uc_topics": "Funções reais, limites, continuidade, cálculo diferencial e integral, séries numéricas.", "evidence_hint": "Cálculo universitário clássico. Zero conflito com o pedido de creditação profissional.", "docs_hint": "Cursar regularmente."}, {"code": "21036", "name": "Elementos de Física", "year": 1, "sem": 1, "ects": 6, "area": "Física", "type": "Obrigatória", "default_action": "s1", "exp_fit": "Baixa", "uc_topics": "Mecânica clássica, eletricidade, magnetismo e fundamentos físicos para engenharia.", "evidence_hint": "Ciências básicas de engenharia. Compõe o bloco seguro do 1.º semestre.", "docs_hint": "Cursar regularmente."}, {"code": "21174", "name": "Sistemas Computacionais", "year": 1, "sem": 1, "ects": 4, "area": "Informática", "type": "Obrigatória", "default_action": "s1", "exp_fit": "Muito Alta", "uc_topics": "Organização de computadores, linha de comando, ambientes UNIX/Linux e operação básica de sistemas.", "evidence_hint": "ROI: vale 4 ECTS. Como a taxa de creditação é fixa (€ 35/UC), vale mais guardar o teto de 60 ECTS para UCs de 6 ECTS e cursar esta facilmente no 1.º semestre (nota alta garantida).", "docs_hint": "Cursar no 1.º sem (baixo esforço + eleva a média final)."}, {"code": "21176", "name": "Ética e Práticas de Engenharia", "year": 1, "sem": 1, "ects": 2, "area": "Engenharia", "type": "Obrigatória", "default_action": "s1", "exp_fit": "Muito Alta", "uc_topics": "Deontologia profissional, privacidade, governança, responsabilidade técnica e trabalho em equipas.", "evidence_hint": "ROI: vale 2 ECTS (propina pública ~€ 23,22 < taxa de creditação de € 35). Não vale creditar! Cursar no 1.º sem fecha 24 ECTS com esforço mínimo.", "docs_hint": "Cursar no 1.º sem (mais barato que creditar + nota alta)."}, {"code": "21173", "name": "Introdução à Programação", "year": 1, "sem": 1, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Lógica de programação, tipos de dados, controlo de fluxo, modularização, algoritmos básicos e depuração.", "evidence_hint": "20 anos de atuação em TI com programação e scripting (Java, SQL, Python, Bash/PowerShell) e 18 anos de debugging de sistemas críticos.", "docs_hint": "CNIS + CTPS Digital + Carta RH detalhando atuação com código/automação + Portefólio."}, {"code": "21082", "name": "Matemática Finita", "year": 1, "sem": 2, "ects": 6, "area": "Matemática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Lógica proposicional, teoria de conjuntos, combinatória, relações, indução matemática e teoria de grafos.", "evidence_hint": "Matemática discreta formal. Cursar no 2.º semestre.", "docs_hint": "Cursar regularmente."}, {"code": "21038", "name": "Elementos de Probabilidades e Estatística", "year": 1, "sem": 2, "ects": 6, "area": "Matemática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Probabilidades, variáveis aleatórias, distribuições, inferência estatística, intervalos de confiança e testes de hipóteses.", "evidence_hint": "Base formal excelente para métricas SRE/SLO e ciência de dados/IA. Cursar no 2.º semestre.", "docs_hint": "Cursar regularmente."}, {"code": "21105", "name": "Sistemas Digitais", "year": 1, "sem": 2, "ects": 6, "area": "Hardware/Eng.", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Álgebra de Boole, circuitos combinatórios e sequenciais, máquinas de estados e síntese digital.", "evidence_hint": "Conteúdo acadêmico de eletrônica digital. Cursar regularmente.", "docs_hint": "Cursar regularmente."}, {"code": "21010", "name": "Arquitetura de Computadores", "year": 1, "sem": 2, "ects": 6, "area": "Hardware/Eng.", "type": "Obrigatória", "default_action": "course", "exp_fit": "Média", "uc_topics": "Arquitetura de processadores, conjunto de instruções (Assembly), hierarquia de memória, cache, pipeline e I/O.", "evidence_hint": "Envolve Assembly/baixo nível; mais seguro cursar regularmente.", "docs_hint": "Cursar regularmente."}, {"code": "21178", "name": "Laboratório de Programação", "year": 1, "sem": 2, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Desenvolvimento prático de programas estruturados, testes, depuração avançada, ficheiros e boas práticas.", "evidence_hint": "18 anos de system debugging em produção, desenvolvimento de utilitários/automações e engenharia prática de aplicações.", "docs_hint": "Portefólio com casos anonimizados de debugging/ferramentas + Repositórios GitHub + Carta RH."}, {"code": "21072", "name": "Investigação Operacional", "year": 2, "sem": 1, "ects": 6, "area": "Matemática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Programação linear, método simplex, dualidade, otimização em redes e teoria de filas.", "evidence_hint": "Ótima opção para ADIANTAR no 1.º semestre (2027/28) se quiser fechar 30 ECTS completos sem conflito com a creditação.", "docs_hint": "Cursar regularmente."}, {"code": "21046", "name": "Estruturas de Dados e Algoritmos Fundamentais", "year": 2, "sem": 1, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Alta", "uc_topics": "Complexidade assintótica, listas, pilhas, filas, árvores, tabelas de dispersão, grafos e ordenação/pesquisa.", "evidence_hint": "Ótima opção para ADIANTAR no 1.º sem (ritmo 30 ECTS) ou manter como RESERVA (backup) para creditação caso o júri não conceda alguma outra UC.", "docs_hint": "Cursar ou manter como backup do portefólio."}, {"code": "21053", "name": "Fundamentos de Bases de Dados", "year": 2, "sem": 1, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Modelo entidade-relacionamento, modelo relacional, normalização, SQL (DDL/DML), integridade e transações.", "evidence_hint": "20 anos de atuação com SQL, bancos relacionais corporativos, PostgreSQL e SQLite em produção e sistemas próprios.", "docs_hint": "Carta do empregador citando SQL/BD + Portefólio com modelagem, otimização de queries e arquitetura de dados."}, {"code": "21093", "name": "Programação por Objectos", "year": 2, "sem": 1, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Encapsulamento, herança, polimorfismo, interfaces, exceções, coleções e padrões de desenho em Java.", "evidence_hint": "Alinhamento direto: a UC usa Java e espelha sua experiência sênior em aplicações Java corporativas e arquitetura orientada a objetos.", "docs_hint": "Carta do empregador citando Java + Portefólio detalhando arquitetura OO e debugging de JVMs."}, {"code": "21106", "name": "Sistemas em Rede", "year": 2, "sem": 1, "ects": 6, "area": "Sistemas/Redes", "type": "Obrigatória", "default_action": "course", "exp_fit": "Alta", "uc_topics": "Arquitetura TCP/IP, camadas de rede e transporte, roteamento, DNS, HTTP/SSL, sockets e monitorização.", "evidence_hint": "BACKUP FORTE (1.º sem): Mantida para cursar (esforço leve pela prática com Nginx/SSL/Cloudflare/SRE) para preservar o equilíbrio 30/30 de paridade. Pode trocar por outra de 1.º sem no seletor.", "docs_hint": "Cursar regularmente ou usar como backup no portefólio."}, {"code": "21020", "name": "Computação Gráfica", "year": 2, "sem": 2, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Transformações geométricas 2D/3D, pipeline gráfico, renderização, iluminação e WebGL/OpenGL.", "evidence_hint": "Conteúdo gráfico/matemático específico (depende de Álgebra Linear). Cursar regularmente.", "docs_hint": "Cursar regularmente."}, {"code": "21070", "name": "Introdução à Inteligência Artificial", "year": 2, "sem": 2, "ects": 6, "area": "IA/Dados", "type": "Obrigatória", "default_action": "course", "exp_fit": "Média", "uc_topics": "Pesquisa heurística, satisfação de restrições, representação do conhecimento, lógica, agentes e introdução a ML.", "evidence_hint": "Forte base teórica/algorítmica clássica de IA — excelente complemento acadêmico aos projetos práticos com LLMs e agentes.", "docs_hint": "Cursar regularmente."}, {"code": "21078", "name": "Linguagens de Programação", "year": 2, "sem": 2, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Alta", "uc_topics": "Paradigmas (imperativo, funcional, lógico, OO), sistemas de tipos, semântica, gestão de memória e runtime.", "evidence_hint": "Experiência multi-linguagem consolidada (Java, JavaScript/TypeScript, Python, SQL, Bash/PowerShell) e análise de runtime/memória — fecha o equilíbrio de 30 ECTS no 2.º sem.", "docs_hint": "Portefólio comparando paradigmas, gestão de memória e arquiteturas multi-stack em projetos reais."}, {"code": "21111", "name": "Sistemas Operativos", "year": 2, "sem": 2, "ects": 6, "area": "Sistemas/Redes", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Processos e threads, escalonamento, sincronização, memória virtual, sistemas de ficheiros, concorrência e shell UNIX.", "evidence_hint": "20 anos operando e depurando ambientes UNIX/Linux em produção, análise de contenção de CPU/memória/I/O, daemons e containers.", "docs_hint": "Carta do empregador citando UNIX/Linux + Portefólio de troubleshooting de SO e containers."}, {"code": "21179", "name": "Laboratório de Desenvolvimento de Software", "year": 2, "sem": 2, "ects": 6, "area": "Eng. Software", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Ciclo de vida de software, engenharia de requisitos, arquitetura, Git, testes automatizados e entrega contínua.", "evidence_hint": "Desenvolvimento completo de aplicações (Node.js, React, Electron, SQLite, PostgreSQL, workflows multi-tenant) e liderança técnica de entregas.", "docs_hint": "Portefólio documentando arquitetura de software, repositórios GitHub e processos de engenharia + Carta RH."}, {"code": "21018", "name": "Compilação", "year": 3, "sem": 1, "ects": 6, "area": "Informática", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Análise léxica, sintática e semântica, árvores de sintaxe, geração e otimização de código intermediário.", "evidence_hint": "Teoria clássica de compiladores. Cursar regularmente.", "docs_hint": "Cursar regularmente."}, {"code": "21079", "name": "Linguagens e Computação", "year": 3, "sem": 1, "ects": 6, "area": "Teoria Comp.", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Autómatos finitos, expressões regulares, gramáticas livres de contexto, máquinas de Turing e decidibilidade.", "evidence_hint": "Altamente teórica; excelente opção para adiantar caso precise completar carga em semestres ímpares.", "docs_hint": "Cursar regularmente."}, {"code": "21062", "name": "Gestão de Projetos Informáticos", "year": 3, "sem": 1, "ects": 6, "area": "Gestão/Eng.", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Planeamento, estimativas, gestão de riscos, qualidade, metodologias ágeis/tradicionais e coordenação de equipas.", "evidence_hint": "Tech Lead coordenando 25 profissionais (5 FTEs + 20 L1/L2 em fusos EST) e liderando projeto estratégico de migração de observabilidade.", "docs_hint": "Carta do empregador confirmando papel de Tech Lead, gestão de equipa e projetos + Portefólio."}, {"code": "21104", "name": "Sistemas Distribuídos", "year": 3, "sem": 1, "ects": 6, "area": "Sistemas/Redes", "type": "Obrigatória", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Arquiteturas distribuídas, comunicação remota, consistência, tolerância a falhas, escalabilidade e serviços cloud.", "evidence_hint": "SME em monitorização crítica (ITRS Geneos) liderando transição para OpenTelemetry, Grafana e Google Cloud Observability + arquiteturas multi-tenant.", "docs_hint": "Carta do empregador destacando SRE/sistemas distribuídos/cloud + Portefólio arquitetural."}, {"code": "OPC-1", "name": "Opcional I — 1.º Sem (ex.: Segurança em Redes / Prog. Web)", "year": 3, "sem": 1, "ects": 6, "area": "Optativa", "type": "Opcional", "default_action": "course", "exp_fit": "Alta", "uc_topics": "Disciplina eletiva do catálogo oficial da LEI no 1.º semestre (confirmar oferta exata no Guia 2027/28).", "evidence_hint": "Boa opção para cursar em área de interesse ou usar como reserva na creditação.", "docs_hint": "Confirmar lista de opcionais no Guia dos Cursos 2027/28."}, {"code": "21180", "name": "Projeto de Engenharia Informática", "year": 3, "sem": 2, "ects": 12, "area": "Capstone", "type": "Obrigatória", "default_action": "course", "exp_fit": "Baixa", "uc_topics": "Projeto integrador final de licenciatura (12 ECTS): especificação, arquitetura, implementação, validação e relatório.", "evidence_hint": "Capstone obrigatório de encerramento (não incluir em creditação profissional). Ótima oportunidade para evoluir um produto autoral/open-source.", "docs_hint": "Cursar no último semestre do curso."}, {"code": "OPC-2", "name": "Opcional II — 2.º Sem (ex.: Gestão de Redes / Infra & Cloud)", "year": 3, "sem": 2, "ects": 6, "area": "Optativa", "type": "Opcional", "default_action": "credit", "exp_fit": "Muito Alta", "uc_topics": "Eletiva técnica de 2.º semestre voltada a gestão de sistemas, redes, observabilidade ou computação em nuvem.", "evidence_hint": "Estratégica para completar 30 ECTS creditados no 2.º sem (destravando conclusão em 2 anos!). Baseada em 20 anos de operação, SRE, Nginx/Docker e Google Cloud.", "docs_hint": "Confirmar o código exato da UC opcional de 2.º sem no Guia 2027/28 ao protocolar o pedido."}, {"code": "OPC-3", "name": "Opcional III — 2.º Sem (ex.: Aprendizagem Automática / Dados)", "year": 3, "sem": 2, "ects": 6, "area": "Optativa", "type": "Opcional", "default_action": "course", "exp_fit": "Média", "uc_topics": "Eletiva voltada a Ciência de Dados, Machine Learning ou Sistemas de Apoio à Decisão.", "evidence_hint": "Complemento acadêmico direto para projetos de IA local/multimodal e automação.", "docs_hint": "Cursar regularmente."}, {"code": "OPC-4", "name": "Opcional IV — 2.º Sem (ex.: Interação Pessoa-Máquina / Multimédia)", "year": 3, "sem": 2, "ects": 6, "area": "Optativa", "type": "Opcional", "default_action": "course", "exp_fit": "Média", "uc_topics": "Eletiva focada em UX/UI, engenharia de interfaces ou sistemas multimédia.", "evidence_hint": "Complemento prático para desenvolvimento de produtos digitais e aplicações desktop/web.", "docs_hint": "Cursar regularmente."}], "portfolio_steps": [{"id": "p1", "title": "Baixar as Fichas de UC oficiais da LEI (Guia dos Cursos UAb 2027/28)", "desc": "Confirmar códigos exatos e objetivos de aprendizagem das 10 UCs-alvo (especialmente a Opcional II de 2.º semestre) para espelhar os tópicos no seu texto."}, {"id": "p2", "title": "Emitir Extrato CNIS (Meu INSS) + PDF da CTPS Digital", "desc": "Prova oficial governamental dos 20 anos de carreira em TI (substitui a declaração da Segurança Social portuguesa)."}, {"id": "p3", "title": "Solicitar Cartas de Experiência aos Empregadores (RH / Liderança)", "desc": "Em papel timbrado, assinadas, detalhando cargos, datas e responsabilidades técnicas: Java, SQL, UNIX, Debugging, SRE, ITRS Geneos, OpenTelemetry/Grafana/GCP e gestão de 25 profissionais."}, {"id": "p4", "title": "Montar CV Europass alinhado às competências técnicas", "desc": "Criar em europass.europa.eu/pt destacando linha do tempo, liderança técnica, arquitetura distribuída e certificações."}, {"id": "p5", "title": "Redigir o Portefólio Reflexivo (1 capítulo por UC-alvo)", "desc": "Para cada uma das 10 UCs (60 ECTS), criar uma seção objetiva ligando: Objetivos da UC → Projetos/Casos Reais (anonimizados se bancários) → Evidência Anexa (Carta, GitHub, Arquitetura, Certificação)."}, {"id": "p6", "title": "Reunir evidências técnicas complementares", "desc": "Prints de arquitetura anonimizados, repositórios open-source/pessoais (Node/React/Electron/SQLite, Docker/Nginx/n8n), certificados e guias técnicos autorais."}, {"id": "p7", "title": "Protocolar on-line (Out–Nov/2027) + pagar € 30 + enviar físicos a Lisboa", "desc": "Submeter após efetivar a matrícula no 1.º semestre e remeter originais/autenticados para Rua Almirante Barroso, 38, 1000-013 Lisboa."}]};
+const STORAGE_KEY = "uab_lei_planner_bruno_v1";
+
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch (e) { return {}; }
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      actions: STATE.actions,
+      pChecked: STATE.pChecked,
+      cap: STATE.cap,
+      propMode: STATE.propMode,
+      eur: STATE.eur
+    }));
+  } catch (e) {}
+}
+
+function defaultActions() {
+  const map = {};
+  RAW.ucs.forEach(u => { map[u.code] = u.default_action; });
+  return map;
+}
+
+const saved = loadSaved();
+const STATE = {
+  tab: "exec",
+  cap: saved.cap || 24,
+  propMode: saved.propMode || "pub",
+  eur: saved.eur || 6.50,
+  apostilaBRL: 164.14,
+  courierBRL: 220.00,
+  actions: saved.actions && Object.keys(saved.actions).length === RAW.ucs.length ? saved.actions : defaultActions(),
+  pChecked: saved.pChecked || {},
+  fYear: "all",
+  fSem: "all",
+  fAct: "all",
+  fSearch: ""
+};
+
+function fmtBRL(v) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(v);
+}
+function fmtEUR(v) {
+  return "€ " + new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+}
+function getPropAnual() { return STATE.propMode === "pub" ? 697.0 : 1200.0; }
+function getPerEcts() { return getPropAnual() / 60.0; }
+
+function init() {
+  document.getElementById("fx-eur").value = STATE.eur.toFixed(2);
+  syncButtons();
+  renderTabs();
+  render();
+}
+
+function syncButtons() {
+  [18, 24, 30].forEach(c => document.getElementById("cap-" + c).classList.toggle("active", STATE.cap === c));
+  document.getElementById("prop-pub").classList.toggle("active", STATE.propMode === "pub");
+  document.getElementById("prop-ext").classList.toggle("active", STATE.propMode === "ext");
+}
+
+function setCap(c) { STATE.cap = c; syncButtons(); saveState(); render(); }
+function setProp(m) { STATE.propMode = m; syncButtons(); saveState(); render(); }
+function updateFX() {
+  const v = parseFloat(document.getElementById("fx-eur").value);
+  if (!isNaN(v) && v > 0) { STATE.eur = v; saveState(); render(); }
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "Modo Claro" : "Modo Escuro";
+  render();
+}
+function resetDefaults() {
+  if (!confirm("Restaurar a distribuição recomendada (10 UCs de 6 ECTS equilibradas 30/30)?")) return;
+  STATE.actions = defaultActions();
+  STATE.cap = 24;
+  syncButtons();
+  saveState();
+  render();
+}
+function selectTab(t) {
+  STATE.tab = t;
+  renderTabs();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function setAction(code, act) {
+  const uc = RAW.ucs.find(u => u.code === code);
+  if (act === "s1" && uc.sem !== 1) {
+    alert("Esta UC só é oferecida no 2.º semestre (Mar–Jul) pela UAb. Escolha 'Cursar' ou 'Creditar'.");
+    return;
+  }
+  STATE.actions[code] = act;
+  saveState();
+  render();
+}
+function togglePCheck(id) {
+  STATE.pChecked[id] = !STATE.pChecked[id];
+  saveState();
+  render();
+}
+
+// Core Planning Engine (respects UAb 1st/2nd semester offering parity!)
+function computeMetrics(customActions, capOverride) {
+  const acts = customActions || STATE.actions;
+  const cap = capOverride || STATE.cap;
+
+  const creditUCs = RAW.ucs.filter(u => acts[u.code] === "credit");
+  const s1PriorityUCs = RAW.ucs.filter(u => acts[u.code] === "s1");
+  const takeUCs = RAW.ucs.filter(u => acts[u.code] !== "credit");
+
+  const credEcts = creditUCs.reduce((s, u) => s + u.ects, 0);
+  const credS1 = creditUCs.filter(u => u.sem === 1).reduce((s, u) => s + u.ects, 0);
+  const credS2 = creditUCs.filter(u => u.sem === 2).reduce((s, u) => s + u.ects, 0);
+  const s1Ects = s1PriorityUCs.reduce((s, u) => s + u.ects, 0);
+  const takeEcts = takeUCs.reduce((s, u) => s + u.ects, 0);
+  const takeS1 = takeUCs.filter(u => u.sem === 1).reduce((s, u) => s + u.ects, 0);
+  const takeS2 = takeUCs.filter(u => u.sem === 2).reduce((s, u) => s + u.ects, 0);
+
+  // Schedule simulation
+  const s1Pool = takeUCs.filter(u => u.sem === 1).sort((a, b) => {
+    const pa = acts[a.code] === "s1" ? 0 : 1;
+    const pb = acts[b.code] === "s1" ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return a.year - b.year || a.code.localeCompare(b.code);
+  });
+  const s2Pool = takeUCs.filter(u => u.sem === 2 && u.code !== "21180").sort((a, b) => a.year - b.year || a.code.localeCompare(b.code));
+  const proj = takeUCs.find(u => u.code === "21180");
+  if (proj) s2Pool.push(proj);
+
+  const terms = [];
+  let yStart = 2027, sem = 1, guard = 0;
+  while ((s1Pool.length || s2Pool.length) && guard < 16) {
+    guard++;
+    const pool = sem === 1 ? s1Pool : s2Pool;
+    const chosen = [];
+    let used = 0;
+    let i = 0;
+    while (i < pool.length) {
+      const cand = pool[i];
+      const poolSum = pool.reduce((s, x) => s + x.ects, 0);
+      if (cand.code === "21180" && pool.length > 1 && poolSum > cap) {
+        i++;
+        continue;
+      }
+      if (used + cand.ects <= cap) {
+        chosen.push(pool.splice(i, 1)[0]);
+        used += cand.ects;
+      } else {
+        i++;
+      }
+    }
+    if (chosen.length === 0 && pool.length > 0) {
+      const forced = pool.splice(0, 1)[0];
+      chosen.push(forced);
+      used = forced.ects;
+    }
+    const label = `${yStart}/${String(yStart + 1).slice(-2)} — ${sem}.º Sem`;
+    const period = sem === 1 ? `Out/${yStart}–Fev/${yStart + 1}` : `Mar–Jul/${yStart + 1}`;
+    if (chosen.length > 0 || s1Pool.length > 0 || s2Pool.length > 0) {
+      terms.push({ label, period, sem, ects: used, ucs: chosen });
+    }
+    if (sem === 1) sem = 2; else { sem = 1; yStart++; }
+  }
+
+  const nYears = Math.max(1, Math.ceil(terms.length / 2));
+  const perEcts = getPerEcts();
+  const tuitionRemEUR = takeEcts * perEcts;
+  const credFeesEUR = creditUCs.length > 0 ? (30 + creditUCs.length * 35) : 0;
+  const fixedEUR = 40 + 80 + (2 * nYears);
+  const totalEUR = fixedEUR + tuitionRemEUR + credFeesEUR;
+  const totalBRL = totalEUR * STATE.eur + STATE.apostilaBRL + (creditUCs.length > 0 ? STATE.courierBRL : 0);
+
+  // Baseline (No Crediting, 3 years)
+  const baseEUR = 40 + 80 + 6 + (180 * perEcts);
+  const baseBRL = baseEUR * STATE.eur + STATE.apostilaBRL;
+  const netSaveEUR = baseEUR - totalEUR;
+  const netSaveBRL = baseBRL - totalBRL;
+
+  return {
+    creditUCs, s1PriorityUCs, takeUCs,
+    credEcts, credS1, credS2, s1Ects, takeEcts, takeS1, takeS2,
+    terms, nYears, gradLabel: terms.length ? terms[terms.length - 1].period.split("–")[1] || terms[terms.length - 1].period : "—",
+    tuitionRemEUR, credFeesEUR, fixedEUR, totalEUR, totalBRL,
+    baseEUR, baseBRL, netSaveEUR, netSaveBRL
+  };
+}
+
+function renderTabs() {
+  const tabs = [
+    { id: "exec", label: "📊 Visão Executiva & 1.º Sem" },
+    { id: "grid", label: "🗺️ Grade 180 ECTS (Interativa)" },
+    { id: "roadmap", label: "📅 Mapa Semestre a Semestre" },
+    { id: "portfolio", label: "💼 Matriz do Portefólio (Creditação)" },
+    { id: "fin", label: "💶 Impacto Financeiro & ROI" }
+  ];
+  document.getElementById("tabs-nav").innerHTML = tabs.map(t =>
+    `<button class="tab-btn ${STATE.tab === t.id ? "active" : ""}" onclick="selectTab('${t.id}')">${t.label}</button>`
+  ).join("");
+}
+
+function render() {
+  const el = document.getElementById("view");
+  if (STATE.tab === "exec") el.innerHTML = viewExec();
+  else if (STATE.tab === "grid") el.innerHTML = viewGrid();
+  else if (STATE.tab === "roadmap") el.innerHTML = viewRoadmap();
+  else if (STATE.tab === "portfolio") el.innerHTML = viewPortfolio();
+  else el.innerHTML = viewFin();
+}
+
+function viewExec() {
+  const m = computeMetrics();
+  const mNoCred = computeMetrics(Object.fromEntries(RAW.ucs.map(u => [u.code, "course"])), 30);
+  const mFast = computeMetrics(STATE.actions, 30);
+  const mExec = computeMetrics(STATE.actions, 24);
+  const mLight = computeMetrics(STATE.actions, 18);
+
+  const overCap = m.credEcts > 60;
+  const imbalanced = Math.abs(m.credS1 - m.credS2) > 12;
+  const s1Term = m.terms[0] || { ects: 0, ucs: [] };
+
+  const scenRows = [
+    { name: "Sem Creditação (30 ECTS/sem)", m: mNoCred, note: "Percurso padrão de 3 anos cursando todas as 30 UCs." },
+    { name: "Com Creditação — Ritmo Máximo (30 ECTS/sem)", m: mFast, note: "Melhor prazo: conclui 1 ano antes se equilibrar 30/30 entre semestres." },
+    { name: "Com Creditação — Ritmo Executivo (24 ECTS/sem)", m: mExec, note: "Equilíbrio ideal trabalhando full-time: carga 20% menor por semestre." },
+    { name: "Com Creditação — Ritmo Leve (18 ECTS/sem)", m: mLight, note: "Apenas 3 UCs por semestre, máxima folga semanal." }
+  ];
+
+  const maxSem = Math.max(...scenRows.map(r => r.m.terms.length), 6);
+  const svgBars = scenRows.map((r, i) => {
+    const y = 14 + i * 44;
+    const bw = Math.max(24, (r.m.terms.length / maxSem) * 280);
+    const col = i === 1 ? "#0f766e" : (i === 2 ? "#2563eb" : "#475569");
+    return `
+      <text x="0" y="${y + 13}" font-size="11" font-weight="600" fill="currentColor">${r.name.split("(")[0].trim()}</text>
+      <rect x="245" y="${y}" width="${bw}" height="20" rx="5" fill="${col}" />
+      <text x="${252 + bw}" y="${y + 14}" font-size="11" font-weight="700" fill="currentColor">${r.m.terms.length} sem (${r.m.gradLabel})</text>
+    `;
+  }).join("");
+
+  return `
+    ${overCap ? `<div class="callout warn"><strong>⚠️ Limite Legal Ultrapassado (${m.credEcts} / 60 ECTS):</strong> O regulamento da UAb limita a creditação por experiência profissional a 1/3 do curso (60 ECTS). Desmarque ${m.credEcts - 60} ECTS na aba "Grade 180 ECTS".</div>` : ""}
+    ${!overCap && imbalanced ? `<div class="callout warn"><strong>⚠️ Desequilíbrio de Paridade (${m.credS1} ECTS no 1.º Sem vs. ${m.credS2} ECTS no 2.º Sem):</strong> Como cada UC só abre no seu semestre de oferta, desequilibrar muito a creditação pode gerar semestres vazios. Tente manter próximo de 30/30.</div>` : ""}
+
+    <div class="kpi-grid">
+      <div class="kpi ${overCap ? "warn" : "accent"}">
+        <div class="k-lbl">Reservado p/ Creditação (Teto 60)</div>
+        <div class="k-val">${m.credEcts} ECTS</div>
+        <div class="progress-track"><div class="progress-fill ${overCap ? "over" : ""}" style="width:${Math.min(100, (m.credEcts/60)*100)}%"></div></div>
+        <div class="k-sub">${m.creditUCs.length} UCs (S1: ${m.credS1} | S2: ${m.credS2} ECTS)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Restante a Cursar na UAb</div>
+        <div class="k-val">${m.takeEcts} ECTS</div>
+        <div class="k-sub">${m.takeUCs.length} UCs (S1: ${m.takeS1} | S2: ${m.takeS2} ECTS)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Formatura (Ritmo ${STATE.cap} ECTS/sem)</div>
+        <div class="k-val">${m.gradLabel}</div>
+        <div class="k-sub">${m.terms.length} semestres (${(m.terms.length/2).toFixed(1)} anos)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="k-lbl">Custo Total Líquido Estimado</div>
+        <div class="k-val">${fmtBRL(m.totalBRL)}</div>
+        <div class="k-sub">${fmtEUR(m.totalEUR)} | Economia: ${m.netSaveBRL >= 0 ? "+" : ""}${fmtBRL(m.netSaveBRL)}</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="insight-box">
+        <h3>1. Descoberta de ROI: Não Credite UCs de 2 ou 4 ECTS</h3>
+        <p>A taxa da UAb é fixa (<strong>€ 35 por UC</strong> deferida). Creditar <em>Ética</em> (2 ECTS = € 23,22 de propina pública) gera prejuízo financeiro, e <em>Sistemas Computacionais</em> (4 ECTS) desperdiça o limite de 60 ECTS. Concentrando a creditação em <strong>10 UCs de 6 ECTS</strong>, você economiza € 35 extras em taxas e cursa essas duas facilmente no 1.º semestre para impulsionar sua média.</p>
+      </div>
+      <div class="insight-box">
+        <h3>2. Equilíbrio de Paridade (30 ECTS S1 + 30 ECTS S2)</h3>
+        <p>Na UAb, disciplinas de 1.º semestre só abrem em Out–Fev e as de 2.º semestre em Mar–Jul. Equilibrando o portefólio em <strong>5 UCs ímpares + 5 UCs pares</strong>, restam exatamente 60 ECTS em cada paridade — destravando formatura em <strong>2,0 anos (Jul/2029)</strong> a 30 ECTS/sem, sem nenhum semestre vazio!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Plano Imediato — 1.º Semestre 2027/2028 (Out/2027 – Fev/2028)</h2>
+          <div class="sub">Alocação automática para o ritmo selecionado (<strong>${STATE.cap} ECTS</strong>) &bull; 100% livre de conflito com seu pedido de creditação</div>
+        </div>
+        <span class="badge b-blue">${s1Term.ects} ECTS / ${s1Term.ucs.length} UCs</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Unidade Curricular</th><th class="center">Ano Origem</th><th class="center">ECTS</th><th>Por que puxar logo no 1.º Semestre</th></tr></thead>
+          <tbody>
+            ${s1Term.ucs.map(u => `
+              <tr>
+                <td><code>${u.code}</code></td>
+                <td><strong>${u.name}</strong></td>
+                <td class="center">${u.year}.º Ano</td>
+                <td class="center"><span class="badge b-neutral">${u.ects} ECTS</span></td>
+                <td style="color:var(--text-muted)">${u.evidence_hint}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Comparativo de Cenários de Formatura</h2>
+          <div class="sub">Impacto direto da creditação de ${m.credEcts} ECTS e do ritmo semestral escolhido</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;margin-bottom:14px;">
+        <svg viewBox="0 0 680 190" width="100%" style="max-width:740px;display:block;color:var(--text);">${svgBars}</svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cenário</th><th class="center">ECTS Cursar</th><th class="center">Semestres</th><th class="center">Conclusão</th><th class="num">Total Estimado</th><th>Perfil Indicado</th></tr></thead>
+          <tbody>
+            ${scenRows.map(r => `
+              <tr>
+                <td><strong>${r.name}</strong></td>
+                <td class="center">${r.m.takeEcts} ECTS</td>
+                <td class="center"><span class="badge b-neutral">${r.m.terms.length} sem</span></td>
+                <td class="center"><span class="badge b-teal">${r.m.gradLabel}</span></td>
+                <td class="num"><strong>${fmtBRL(r.m.totalBRL)}</strong></td>
+                <td style="color:var(--text-muted)">${r.note}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewGrid() {
+  const m = computeMetrics();
+  const q = STATE.fSearch.trim().toLowerCase();
+  const filtered = RAW.ucs.filter(u => {
+    const act = STATE.actions[u.code];
+    const okY = STATE.fYear === "all" || String(u.year) === STATE.fYear;
+    const okS = STATE.fSem === "all" || String(u.sem) === STATE.fSem;
+    const okA = STATE.fAct === "all" || act === STATE.fAct;
+    const okQ = !q || u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q) || u.area.toLowerCase().includes(q) || u.uc_topics.toLowerCase().includes(q);
+    return okY && okS && okA && okQ;
+  });
+
+  const rows = filtered.map(u => {
+    const act = STATE.actions[u.code];
+    const fitBadge = u.exp_fit === "Muito Alta" ? "b-ok" : (u.exp_fit === "Alta" ? "b-teal" : (u.exp_fit === "Média" ? "b-amber" : "b-neutral"));
+    return `
+      <tr>
+        <td><code>${u.code}</code></td>
+        <td><strong>${u.name}</strong><br><span style="font-size:0.74rem;color:var(--text-soft)">${u.uc_topics}</span></td>
+        <td class="center">${u.year}.º Ano<br><span class="badge ${u.sem===1 ? "b-teal" : "b-blue"}">${u.sem}.º Sem</span></td>
+        <td class="center"><strong>${u.ects}</strong></td>
+        <td class="center"><span class="badge ${fitBadge}">${u.exp_fit}</span></td>
+        <td>
+          <div class="act-seg">
+            <button class="${act==="s1" ? "active-s1" : ""}" onclick="setAction('${u.code}','s1')" ${u.sem!==1 ? 'style="opacity:0.35" title="Só abre no 2.º Sem"' : ''}>1.º Sem</button>
+            <button class="${act==="course" ? "active-course" : ""}" onclick="setAction('${u.code}','course')">Cursar</button>
+            <button class="${act==="credit" ? "active-credit" : ""}" onclick="setAction('${u.code}','credit')">Creditar</button>
+          </div>
+        </td>
+        <td style="font-size:0.78rem;color:var(--text-muted)">${u.evidence_hint}</td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="callout ${m.credEcts > 60 ? "warn" : "teal"}">
+      <strong>Status da sua seleção atual:</strong>
+      Creditação = <strong>${m.credEcts} / 60 ECTS</strong> (${m.creditUCs.length} UCs: ${m.credS1} ECTS S1 + ${m.credS2} ECTS S2) &bull;
+      Prioridade 1.º Sem = <strong>${m.s1Ects} ECTS</strong> &bull;
+      Total a Cursar = <strong>${m.takeEcts} ECTS</strong>.
+      ${m.credEcts > 60 ? " <strong>Reduza " + (m.credEcts - 60) + " ECTS para respeitar o teto legal de 1/3!</strong>" : " Dentro do limite legal!"}
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Grade Curricular Completa — 30 UCs / 180 ECTS (Simulador Interativo)</h2>
+          <div class="sub">Clique nos botões de ação em qualquer linha para customizar o que vai cursar no 1.º Sem, cursar depois ou pedir na Creditação</div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="text" placeholder="Buscar por disciplina, código ou tópico (ex: Java, SQL, UNIX, IA)..." value="${STATE.fSearch.replace(/"/g,'&quot;')}" oninput="STATE.fSearch=this.value; render();" />
+        <select onchange="STATE.fYear=this.value; render();">
+          <option value="all" ${STATE.fYear==="all"?"selected":""}>Todos os anos</option>
+          <option value="1" ${STATE.fYear==="1"?"selected":""}>1.º Ano (60 ECTS)</option>
+          <option value="2" ${STATE.fYear==="2"?"selected":""}>2.º Ano (60 ECTS)</option>
+          <option value="3" ${STATE.fYear==="3"?"selected":""}>3.º Ano (60 ECTS)</option>
+        </select>
+        <select onchange="STATE.fSem=this.value; render();">
+          <option value="all" ${STATE.fSem==="all"?"selected":""}>Ambos os semestres</option>
+          <option value="1" ${STATE.fSem==="1"?"selected":""}>1.º Semestre (Out–Fev)</option>
+          <option value="2" ${STATE.fSem==="2"?"selected":""}>2.º Semestre (Mar–Jul)</option>
+        </select>
+        <select onchange="STATE.fAct=this.value; render();">
+          <option value="all" ${STATE.fAct==="all"?"selected":""}>Todas as ações</option>
+          <option value="s1" ${STATE.fAct==="s1"?"selected":""}>Prioridade 1.º Sem</option>
+          <option value="course" ${STATE.fAct==="course"?"selected":""}>Cursar (Futuro)</option>
+          <option value="credit" ${STATE.fAct==="credit"?"selected":""}>Reservado p/ Creditação</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cód.</th><th>Unidade Curricular & Ementa Resumida</th><th class="center">Oferta</th>
+              <th class="center">ECTS</th><th class="center">Aderência Exp.</th><th>Decisão</th><th>Análise Estratégica</th>
+            </tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="7" class="center" style="padding:18px;color:var(--text-soft)">Nenhuma UC encontrada.</td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewRoadmap() {
+  const m = computeMetrics();
+  const cards = m.terms.map((t, idx) => `
+    <div class="sem-card ${t.sem===2 ? "s2" : ""} ${t.ects===0 ? "empty" : ""}">
+      <div class="sem-head">
+        <div>
+          <h3>${t.label}</h3>
+          <div style="font-size:0.76rem;color:var(--text-soft)">${t.period} ${idx===0 ? "• Entrada Oficial" : (idx===m.terms.length-1 ? "• Formatura!" : "")}</div>
+        </div>
+        <span class="badge ${t.ects===0 ? "b-warn" : (t.sem===1 ? "b-teal" : "b-blue")}">${t.ects} ECTS</span>
+      </div>
+      ${t.ucs.length === 0
+        ? `<div style="font-size:0.8rem;color:var(--warn-text);padding:8px 0;">Semestre sem UCs disponíveis nesta paridade (equilibre S1/S2 na Grade para eliminar lacunas).</div>`
+        : t.ucs.map(u => `
+          <div class="sem-uc">
+            <div>
+              <strong>${u.name}</strong>
+              <div class="u-meta">${u.code} &bull; ${u.year}.º Ano &bull; ${u.area}</div>
+            </div>
+            <span class="badge b-neutral">${u.ects} ECTS</span>
+          </div>
+        `).join("")
+      }
+    </div>
+  `).join("");
+
+  return `
+    <div class="callout teal">
+      <strong>Alocação Inteligente com Paridade de Semestre:</strong> O algoritmo respeita a regra oficial da UAb (UCs de 1.º semestre só entram em Out–Fev; UCs de 2.º semestre só entram em Mar–Jul) e posiciona o <strong>Projeto de Engenharia Informática (12 ECTS)</strong> no semestre final. Altere o ritmo no topo (<strong>18 / 24 / 30 ECTS</strong>) para ver a grade se reorganizar instantaneamente.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Mapa Semestre a Semestre — Ritmo ${STATE.cap} ECTS/semestre</h2>
+          <div class="sub">${m.takeEcts} ECTS distribuídos em ${m.terms.length} semestres &bull; Conclusão estimada: <strong>${m.gradLabel}</strong></div>
+        </div>
+        <span class="badge b-ok">${m.credEcts} ECTS já eliminados por creditação</span>
+      </div>
+      <div class="grid-3">${cards}</div>
+    </div>
+  `;
+}
+
+function viewPortfolio() {
+  const m = computeMetrics();
+  const doneCount = RAW.portfolio_steps.filter(s => STATE.pChecked[s.id]).length;
+  const pct = Math.round((doneCount / RAW.portfolio_steps.length) * 100);
+
+  const ucCards = m.creditUCs.map(u => `
+    <div class="port-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <h3>${u.code} — ${u.name}</h3>
+        <span class="badge ${u.sem===1 ? "b-teal" : "b-blue"}">${u.ects} ECTS • ${u.sem}.º Sem</span>
+      </div>
+      <p><strong>Tópicos da UC na UAb:</strong> ${u.uc_topics}</p>
+      <p><strong>Como comprovar com seu histórico:</strong> ${u.evidence_hint}</p>
+      <p><strong>Documentos probatórios:</strong> ${u.docs_hint}</p>
+    </div>
+  `).join("");
+
+  const stepRows = RAW.portfolio_steps.map(s => {
+    const checked = !!STATE.pChecked[s.id];
+    return `
+      <div class="check-row ${checked ? "done" : ""}">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePCheck('${s.id}')" />
+        <div>
+          <div class="c-title">${s.title}</div>
+          <div class="c-desc">${s.desc}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="callout warn">
+      <strong>Regras de Ouro do Portefólio UAb (Aviso n.º 20494/2021):</strong>
+      (1) Limite legal de <strong>1/3 do curso (60 ECTS)</strong>;
+      (2) Atribuição de <strong>0,5 a 3 ECTS por ano</strong> de experiência relevante (com 20 anos de TI, você cobre com folga o teto de 60 ECTS);
+      (3) Disciplinas creditadas por experiência <strong>não recebem nota numérica</strong> (constam como aprovadas sem impactar a média final);
+      (4) Envio físico obrigatório dos autenticados para Lisboa após protocolar on-line.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>UCs Reservadas para o Seu Portefólio (${m.creditUCs.length} UCs = ${m.credEcts} ECTS)</h2>
+          <div class="sub">Equilíbrio atual: ${m.credS1} ECTS de 1.º semestre + ${m.credS2} ECTS de 2.º semestre &bull; Taxa UAb estimada: ${fmtEUR(m.credFeesEUR)}</div>
+        </div>
+        <button class="btn" onclick="selectTab('grid')">Editar Seleção na Grade →</button>
+      </div>
+      <div class="grid-2">${ucCards || '<p style="color:var(--text-soft)">Nenhuma UC marcada para creditação no momento.</p>'}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Checklist de Montagem do Dossiê (${doneCount}/${RAW.portfolio_steps.length} — ${pct}%)</h2>
+          <div class="sub">Passo a passo prático para montar um dossiê à prova de questionamentos do júri científico</div>
+        </div>
+      </div>
+      <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="check-list">${stepRows}</div>
+    </div>
+  `;
+}
+
+function viewFin() {
+  const m = computeMetrics();
+  const perEcts = getPerEcts();
+  const uc6Tuition = 6 * perEcts;
+  const uc4Tuition = 4 * perEcts;
+  const uc2Tuition = 2 * perEcts;
+
+  const rows = [
+    { item: "Taxa de Candidatura (Mudança de Par)", eur: 40, brlExtra: 0, note: "Pagamento único em Mai–Jun/2027" },
+    { item: "Taxa de Matrícula (1.º Ciclo)", eur: 80, brlExtra: 0, note: "Pagamento único na matrícula em Jul–Ago/2027" },
+    { item: `Seguro Escolar (${m.nYears} ano(s) × € 2)`, eur: 2 * m.nYears, brlExtra: 0, note: "Obrigatório por ano letivo inscrito" },
+    { item: "Apostila de Haia (Declaração de Matrícula — Cartório SP)", eur: 0, brlExtra: STATE.apostilaBRL, note: "Tabela SP 2026 (1 documento)" },
+    { item: `Propinas das UCs a Cursar (${m.takeEcts} ECTS × ${fmtEUR(perEcts)})`, eur: m.tuitionRemEUR, brlExtra: 0, note: `Cenário ${STATE.propMode==="pub" ? "Pública (€ 697/ano)" : "Exterior (€ 1.200/ano)"}` },
+    { item: "Creditação Profissional — Abertura do Processo", eur: m.creditUCs.length ? 30 : 0, brlExtra: 0, note: "Taxa única após matrícula (Out–Nov/2027)" },
+    { item: `Creditação Profissional — Emolumento (${m.creditUCs.length} UCs × € 35)`, eur: m.creditUCs.length * 35, brlExtra: 0, note: "Cobrado apenas pelas UCs deferidas" },
+    { item: "Envio Físico de Autenticados para Lisboa (EMS / Courier)", eur: 0, brlExtra: m.creditUCs.length ? STATE.courierBRL : 0, note: "Estimativa Brasil → Rua Almirante Barroso, 38" }
+  ];
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-lbl">Curso Completo SEM Creditação</div>
+        <div class="k-val">${fmtBRL(m.baseBRL)}</div>
+        <div class="k-sub">${fmtEUR(m.baseEUR)} + Apostila (180 ECTS / 3 anos)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="k-lbl">Curso Completo COM Plano Atual</div>
+        <div class="k-val">${fmtBRL(m.totalBRL)}</div>
+        <div class="k-sub">${fmtEUR(m.totalEUR)} + Apostila + Correio</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Economia Líquida (Já c/ Taxas e Correio)</div>
+        <div class="k-val" style="color:${m.netSaveBRL >= 0 ? 'var(--accent)' : 'var(--warn-text)'}">${m.netSaveBRL >= 0 ? "+" : ""}${fmtBRL(m.netSaveBRL)}</div>
+        <div class="k-sub">Além de eliminar ${m.credEcts} ECTS de provas e trabalhos</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Regra Matemática de ROI por Tamanho de UC (Cenário ${STATE.propMode==="pub" ? "Pública" : "Exterior"})</h2>
+          <div class="sub">Por que priorizar exclusivamente UCs de 6 ECTS no pedido de creditação</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Peso da UC</th><th class="num">Propina p/ Cursar</th><th class="num">Taxa p/ Creditar</th><th class="num">Saldo por UC</th><th>Recomendação</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>UC de 6 ECTS</strong> (ex.: POO, BD, SO, Sist. Distribuídos)</td>
+              <td class="num">${fmtEUR(uc6Tuition)}</td>
+              <td class="num">€ 35,00</td>
+              <td class="num"><strong style="color:var(--accent)">+${fmtEUR(uc6Tuition - 35)}</strong></td>
+              <td><span class="badge b-ok">Alvo Principal (ROI Máximo)</span></td>
+            </tr>
+            <tr>
+              <td><strong>UC de 4 ECTS</strong> (Sistemas Computacionais)</td>
+              <td class="num">${fmtEUR(uc4Tuition)}</td>
+              <td class="num">€ 35,00</td>
+              <td class="num">+${fmtEUR(uc4Tuition - 35)}</td>
+              <td><span class="badge b-amber">Melhor cursar (ganho baixo e consome cota)</span></td>
+            </tr>
+            <tr>
+              <td><strong>UC de 2 ECTS</strong> (Ética e Práticas de Engenharia)</td>
+              <td class="num">${fmtEUR(uc2Tuition)}</td>
+              <td class="num">€ 35,00</td>
+              <td class="num"><strong style="color:${uc2Tuition - 35 < 0 ? 'var(--warn-text)' : 'var(--accent)'}">${uc2Tuition - 35 >= 0 ? "+" : ""}${fmtEUR(uc2Tuition - 35)}</strong></td>
+              <td><span class="badge b-warn">Não creditar (cursar facilmente no 1.º Sem)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Detalhamento Orçamentário Completo</h2>
+          <div class="sub">Câmbio atual: € 1 = R$ ${STATE.eur.toFixed(2)} &bull; Recalculado dinamicamente conforme suas escolhas</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th class="num">Valor (€)</th><th class="num">Estimativa (R$)</th><th>Observações</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><strong>${r.item}</strong></td>
+                <td class="num">${r.eur > 0 ? fmtEUR(r.eur) : "—"}</td>
+                <td class="num"><strong>${fmtBRL(r.eur * STATE.eur + r.brlExtra)}</strong></td>
+                <td style="color:var(--text-muted)">${r.note}</td>
+              </tr>
+            `).join("")}
+            <tr style="background:var(--accent-soft);font-weight:700;">
+              <td>TOTAL GERAL ESTIMADO DO PLANO</td>
+              <td class="num">${fmtEUR(m.totalEUR)}</td>
+              <td class="num">${fmtBRL(m.totalBRL)}</td>
+              <td>Inclui todas as taxas UAb, propinas restantes, apostila e envio físico</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>
