@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plano de Ingresso UAb Portugal — Mudança de Par 2027/2028</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-text: #115e59;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --warn-bg: #fef2f2;
+    --warn-border: #fecaca;
+    --warn-text: #991b1b;
+    --amber-bg: #fef3c7;
+    --amber-text: #92400e;
+    --blue-bg: #dbeafe;
+    --blue-text: #1e40af;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-soft: #94a3b8;
+    --accent: #14b8a6;
+    --accent-soft: rgba(20, 184, 166, 0.16);
+    --accent-text: #5eead4;
+    --ok-bg: rgba(22, 101, 52, 0.30);
+    --ok-text: #86efac;
+    --warn-bg: rgba(153, 27, 27, 0.24);
+    --warn-border: rgba(248, 113, 113, 0.35);
+    --warn-text: #fca5a5;
+    --amber-bg: rgba(146, 64, 14, 0.30);
+    --amber-text: #fcd34d;
+    --blue-bg: rgba(30, 64, 175, 0.30);
+    --blue-text: #93c5fd;
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell { max-width: 1320px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* Header */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-start; gap: 16px; margin-bottom: 18px;
+  }
+  .brand h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.87rem; color: var(--text-muted); margin-top: 4px; }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 13px; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; box-shadow: var(--shadow); transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+  /* Utility Bar */
+  .util-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .util-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .util-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .input-chip {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 9px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .input-chip input {
+    width: 64px; border: none; background: transparent; color: var(--text);
+    font-size: 0.84rem; font-weight: 700; text-align: right; outline: none;
+  }
+  .pill-toggle {
+    display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px;
+  }
+  .pill-toggle button {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .pill-toggle button.active { background: var(--accent); color: #fff; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 22px; border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid transparent; background: transparent;
+    color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+    padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface); color: var(--accent); border-color: var(--border); box-shadow: var(--shadow);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .kpi .k-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); }
+  .kpi .k-val { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .kpi .k-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  .kpi.accent .k-val { color: var(--accent); }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 10px; margin-bottom: 16px;
+  }
+  .card-head h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .card-head .sub { font-size: 0.8rem; color: var(--text-soft); }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius); padding: 14px 16px; font-size: 0.85rem; margin-bottom: 18px;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .callout.teal { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem;
+    font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .b-teal { background: var(--accent-soft); color: var(--accent-text); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-text); }
+  .b-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .b-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .b-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Progress Bar */
+  .progress-wrap { margin-top: 8px; }
+  .progress-track {
+    width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Timeline */
+  .timeline { display: grid; gap: 12px; }
+  .tl-item {
+    display: grid; grid-template-columns: 165px 1fr; gap: 14px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 16px;
+  }
+  .tl-item.closed { border-left-color: #94a3b8; opacity: 0.78; }
+  .tl-item.target { border-left-color: #0f766e; background: var(--surface); box-shadow: var(--shadow); }
+  .tl-date { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+  .tl-item.closed .tl-date { color: var(--text-soft); }
+  .tl-body h3 { font-size: 0.94rem; font-weight: 700; margin-bottom: 4px; }
+  .tl-body p { font-size: 0.83rem; color: var(--text-muted); }
+
+  /* Checklist */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filters select, .filters input {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: var(--radius-sm); padding: 7px 11px; font-size: 0.82rem; outline: none;
+  }
+  .check-list { display: flex; flex-direction: column; gap: 10px; }
+  .check-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 13px 15px; transition: all 0.15s;
+  }
+  .check-row.done { opacity: 0.65; }
+  .check-row.done .c-title { text-decoration: line-through; }
+  .check-row input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0;
+  }
+  .c-content { flex: 1; }
+  .c-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .c-title { font-size: 0.9rem; font-weight: 700; }
+  .c-desc { font-size: 0.82rem; color: var(--text-muted); }
+  .c-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 0.77rem; color: var(--text-soft); }
+  .c-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .c-meta a:hover { text-decoration: underline; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  thead th {
+    background: var(--surface-2); color: var(--text-muted); font-size: 0.73rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .center { text-align: center; }
+
+  /* Doc Cards & Simulator */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .doc-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .doc-card h3 { font-size: 0.95rem; font-weight: 700; }
+  .doc-card p { font-size: 0.82rem; color: var(--text-muted); }
+  .doc-link {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem;
+    font-weight: 600; color: var(--accent); text-decoration: none; margin-top: 2px;
+  }
+  .doc-link:hover { text-decoration: underline; }
+
+  .slider-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+  }
+  .slider-box input[type="range"] { width: 100%; accent-color: var(--accent); margin: 10px 0; cursor: pointer; }
+
+  .address-box {
+    background: var(--surface-2); border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm); padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem; margin-top: 8px;
+  }
+
+  footer { margin-top: 28px; text-align: center; font-size: 0.77rem; color: var(--text-soft); }
+  @media (max-width: 680px) {
+    .tl-item { grid-template-columns: 1fr; gap: 6px; }
+    .brand h1 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>🇵🇹 Plano UAb Portugal — Mudança de Par Instituição/Curso (2027/2028)</h1>
+      <p>Licenciatura em Engenharia Informática (180 ECTS) &bull; Sem equivalência acadêmica + Rota opcional de Creditação por Experiência Profissional</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="theme-btn" onclick="toggleTheme()">Modo Escuro</button>
+    </div>
+  </header>
+
+  <section class="util-bar">
+    <div class="util-group">
+      <span class="util-lbl">Câmbio Simulado</span>
+      <label class="input-chip">EUR → R$ <input type="number" id="fx-eur" step="0.05" min="1" value="6.50" oninput="updateFX()" /></label>
+      <label class="input-chip">Apostila SP R$ <input type="number" id="fx-apostila" step="1" min="50" value="164.14" oninput="updateFX()" /></label>
+    </div>
+    <div class="util-group">
+      <span class="util-lbl">Cenário de Propina</span>
+      <div class="pill-toggle">
+        <button id="prop-pub" class="active" onclick="setPropinaMode('pub')">Pública / PLOP (€ 697/ano)</button>
+        <button id="prop-ext" onclick="setPropinaMode('ext')">Exterior (€ 1.200/ano)</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs-nav"></nav>
+  <main id="view"></main>
+
+  <footer>
+    Dashboard 100% autônomo (HTML/CSS/JS puro, sem backend) &bull; Progresso do checklist salvo localmente no seu navegador &bull; Baseado nas regras da Universidade Aberta, Portaria n.º 181-D/2015 e Aviso n.º 20494/2021.
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY = "uab_plano_bruno_2027_v1";
+
+const STATE = {
+  tab: "overview",
+  eur: 6.50,
+  apostilaBRL: 164.14,
+  propinaMode: "pub", // 'pub' (697) or 'ext' (1200)
+  creditUCs: 6, // slider for professional experience simulator (0 to 10 UCs = 0 to 60 ECTS)
+  filterPhase: "all",
+  filterStatus: "all",
+  checked: loadChecked()
+};
+
+function loadChecked() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch (e) { return {}; }
+}
+function saveChecked() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.checked)); } catch (e) {}
+}
+
+const TIMELINE = [
+  {
+    period: "22 Out – 19 Nov 2026",
+    title: "2.ª Fase 2026/2027 (Início Março/2027)",
+    status: "closed",
+    badge: "Encerrada",
+    badgeClass: "b-neutral",
+    desc: "Janela de acesso sem provas para ingresso no 2.º semestre de 2026/2027 encerrou oficialmente em 19/11/2026. Foco total agora no Ano Letivo 2027/2028."
+  },
+  {
+    period: "Nov/2026 – Jan/2027",
+    title: "Fase 1 — Pedido da Declaração NARIC (DGES)",
+    status: "active",
+    badge: "Começar Agora",
+    badgeClass: "b-ok",
+    desc: "Solicitar on-line na DGES a 'Declaração de nível de curso e/ou instituição de ensino superior estrangeira' (gratuita; demora ~30 a 45 dias). Conferir validade do Passaporte."
+  },
+  {
+    period: "Fev – Abr/2027",
+    title: "Fase 2 — Documentação da Faculdade & Apostila de Haia",
+    status: "upcoming",
+    badge: "Preparação",
+    badgeClass: "b-blue",
+    desc: "Emitir a Declaração de Matrícula/Inscrição (Sistemas de Informação — bacharelado não concluído), baixar comprovante e-MEC e fazer a Apostila de Haia em cartório (Campinas/SP ou e-Apostil)."
+  },
+  {
+    period: "Abr/2027",
+    title: "Fase 3 — Montagem Prévia do Dossiê Profissional (Opcional)",
+    status: "upcoming",
+    badge: "Opcional",
+    badgeClass: "b-amber",
+    desc: "Se optar por creditar experiência de trabalho, levantar Extrato CNIS (Meu INSS), CTPS Digital, declarações de empregadores, certificações e redigir o CV Europass + Portefólio mapeado às UCs da LEI."
+  },
+  {
+    period: "Mai – Jun/2027",
+    title: "Fase 4 — Candidatura Oficial (Mudança de Par Instituição/Curso)",
+    status: "target",
+    badge: "Marco Crítico",
+    badgeClass: "b-teal",
+    desc: "Janela principal 2027/2028 (em 2026 foi de 12/05 a 16/06). Criar conta na plataforma de Candidaturas Online da UAb, subir todos os PDFs (sem prova presencial!) e pagar a taxa de € 40 via transferência IBAN/SWIFT."
+  },
+  {
+    period: "Jul – Ago/2027",
+    title: "Fase 5 — Resultado, Matrícula & Escolha Inteligente de UCs",
+    status: "upcoming",
+    badge: "Matrícula",
+    badgeClass: "b-blue",
+    desc: "Publicação dos colocados. Formalizar matrícula no Portal netP@, pagar taxa de matrícula (€ 80), seguro escolar (€ 2) e propina. Inscrever-se em até 30 ECTS priorizando matérias que NÃO serão pedidas na creditação."
+  },
+  {
+    period: "Set – Out/2027",
+    title: "Fase 6 — Início das Aulas & Identificação Estudantil",
+    status: "upcoming",
+    badge: "Início 2027",
+    badgeClass: "b-ok",
+    desc: "Recebimento de credenciais (@estudante.uab.pt, Microsoft 365 e Cartão do Estudante digital), módulo de ambientação on-line e início das disciplinas do 1.º semestre (provas 100% on-line via WISEflow)."
+  },
+  {
+    period: "Out – Nov/2027",
+    title: "Fase 7 — Pedido de Creditação de Experiência Profissional (Opcional)",
+    status: "upcoming",
+    badge: "Opcional",
+    badgeClass: "b-amber",
+    desc: "Somente após matriculado (em 2026 o prazo foi até 13/11). Submeter requerimento + dossiê on-line, pagar abertura (€ 30) e enviar originais/cópias autenticadas por correio para Lisboa. Emolumento de € 35 por UC deferida."
+  }
+];
+
+const CHECKLIST = [
+  // Fase 1
+  { id: "c1", phase: "1. Preparação Base", when: "Nov/2026 – Jan/2027", required: true,
+    title: "Conferir validade do Passaporte brasileiro",
+    desc: "Garantir que o passaporte estará válido durante toda a candidatura e matrícula em 2027. Preparar digitalização colorida frente e verso.",
+    where: "Polícia Federal (se precisar renovar)", url: "https://www.gov.br/pf/pt-br/assuntos/passaporte" },
+  { id: "c2", phase: "1. Preparação Base", when: "Nov/2026 – Jan/2027", required: true,
+    title: "Solicitar Declaração NARIC na DGES (Portugal)",
+    desc: "Preencher o formulário on-line escolhendo 'Declaração de nível de curso e/ou instituição de ensino superior estrangeira'. Informar Brasil, sua instituição e Bacharelado em Sistemas de Informação (curso não concluído). Gratuita; chega por e-mail em ~30–45 dias.",
+    where: "Portal DGES / Centro ENIC-NARIC Portugal", url: "https://www.dges.gov.pt/pt/pagina/declaracoes-naric" },
+  { id: "c3", phase: "1. Preparação Base", when: "Dez/2026 – Jan/2027", required: true,
+    title: "Configurar conta internacional em Euro (IBAN/SWIFT)",
+    desc: "Ter conta pronta (ex.: Wise ou Remessa Online) para efetuar pagamentos à UAb por transferência internacional, já que residentes no Brasil normalmente não possuem Multibanco português.",
+    where: "Wise / Remessa Online / Banco com SWIFT", url: "" },
+
+  // Fase 2
+  { id: "c4", phase: "2. Documentos Mudança de Par", when: "Fev – Mar/2027", required: true,
+    title: "Emitir Declaração de Matrícula/Vínculo na faculdade brasileira",
+    desc: "Pedir na secretaria documento oficial declarando matrícula/inscrição no curso de Bacharelado em Sistemas de Informação (em ano letivo anterior a 2027/2028) e informando que o curso não foi concluído. Não precisa trancar antes da aprovação.",
+    where: "Secretaria Acadêmica da sua faculdade atual", url: "" },
+  { id: "c5", phase: "2. Documentos Mudança de Par", when: "Fev – Mar/2027", required: false,
+    title: "Baixar comprovante de credenciamento da faculdade e curso no e-MEC",
+    desc: "Documento complementar gratuito que facilita a verificação da regularidade do curso superior no Brasil (junto à Declaração NARIC).",
+    where: "Portal e-MEC (Ministério da Educação)", url: "https://emec.mec.gov.br/" },
+  { id: "c6", phase: "2. Documentos Mudança de Par", when: "Mar – Abr/2027", required: true,
+    title: "Aplicar Apostila de Haia na Declaração de Matrícula",
+    desc: "Legalizar a declaração da faculdade em cartório habilitado (Campinas/SP) ou via e-Apostil (se tiver assinatura ICP-Brasil). Tabela SP 2026: R$ 164,14 por documento. Tradução NÃO é necessária.",
+    where: "Cartório de Notas (Campinas/SP) ou e-Apostil CNJ", url: "https://apostil.org.br/" },
+
+  // Fase 3
+  { id: "c7", phase: "3. Candidatura & Matrícula", when: "Mai – Jun/2027", required: true,
+    title: "Acompanhar publicação do Edital 2027/2028 da UAb",
+    desc: "Confirmar datas exatas de abertura da Fase Única de Mudança de Par Instituição/Curso e verificar a Tabela de Propinas e Emolumentos atualizada.",
+    where: "Portal de Candidaturas da Universidade Aberta", url: "https://portal.uab.pt/candidaturas-reingressos-e-mudancas-de-par-instituicaocurso/" },
+  { id: "c8", phase: "3. Candidatura & Matrícula", when: "Mai – Jun/2027", required: true,
+    title: "Submeter candidatura on-line e pagar taxa de € 40",
+    desc: "Criar registro na plataforma Candidaturas Online, escolher Licenciatura em Engenharia Informática (Mudança de Par), subir Passaporte traçado com consentimento, Declaração de Matrícula apostilada e Declaração NARIC. Se PDFs > 2 MB, enviar complemento para candidaturas@uab.pt.",
+    where: "Plataforma Candidaturas Online UAb", url: "https://portal.uab.pt/candidaturas/" },
+  { id: "c9", phase: "3. Candidatura & Matrícula", when: "Jul – Ago/2027", required: true,
+    title: "Efetuar Matrícula, pagar taxas iniciais e selecionar UCs (até 30 ECTS)",
+    desc: "Após colocação, matricular no netP@, pagar taxa de matrícula (€ 80), seguro escolar (€ 2) e 1.ª parcela/semestre da propina. IMPORTANTE: se for pedir creditação profissional, inscreva-se agora apenas em UCs que NÃO pedirá para creditar (ex.: Matemática/Física).",
+    where: "Portal Académico UAb (netP@)", url: "https://portal.uab.pt/matricula-e-inscricoes/" },
+  { id: "c10", phase: "3. Candidatura & Matrícula", when: "Set – Out/2027", required: true,
+    title: "Ativar e-mail @estudante.uab.pt, Cartão do Estudante e Microsoft 365",
+    desc: "Baixar o Cartão do Estudante digital e o certificado de matrícula no portal netP@, ativar o Office 365 Education e fazer o módulo de ambientação on-line.",
+    where: "Portal Académico UAb (netP@)", url: "https://portal.uab.pt/" },
+
+  // Fase 4 (Opcional: Creditação Experiência)
+  { id: "c11", phase: "4. Creditação Profissional (Opcional)", when: "Abr – Ago/2027", required: false,
+    title: "Emitir Extrato CNIS (Meu INSS) e PDF da CTPS Digital",
+    desc: "Comprovação oficial estatal do tempo de trabalho no Brasil (equivalente à declaração da Segurança Social portuguesa).",
+    where: "Meu INSS e Portal gov.br / App CTPS Digital", url: "https://meu.inss.gov.br/" },
+  { id: "c12", phase: "4. Creditação Profissional (Opcional)", when: "Abr – Set/2027", required: false,
+    title: "Obter Declarações das Entidades Empregadoras (Cartas de Experiência)",
+    desc: "Solicitar ao RH ou gestão direta cartas em papel timbrado especificando cargo, período e descrição técnica detalhada das atividades exercidas (SRE, Java, SQL, UNIX, observabilidade, liderança).",
+    where: "RH / Gestão da empresa atual e anteriores", url: "" },
+  { id: "c13", phase: "4. Creditação Profissional (Opcional)", when: "Ago – Out/2027", required: false,
+    title: "Montar CV Europass + Portefólio Reflexivo mapeado às UCs da LEI",
+    desc: "Elaborar o CV no padrão Europass e o Portefólio demonstrando como sua experiência cobre os objetivos das UCs técnicas da LEI (até 60 ECTS / 1/3 do curso). Anexar certificações de indústria.",
+    where: "Europass + Guia dos Cursos UAb (LEI)", url: "https://guiadoscursos.uab.pt/cursos/licenciatura-em-engenharia-informatica/" },
+  { id: "c14", phase: "4. Creditação Profissional (Opcional)", when: "Out – Nov/2027", required: false,
+    title: "Submeter pedido de Creditação on-line (€ 30) e enviar autenticados a Lisboa",
+    desc: "Preencher o Requerimento de Creditação na UAb após a matrícula (prazo costuma encerrar em meados de novembro), pagar € 30 de abertura e remeter originais/cópias autenticadas via correio internacional para Rua Almirante Barroso, 38, Lisboa.",
+    where: "Portal de Creditação de Competências UAb", url: "https://portal.uab.pt/equivalencias-e-creditacao-de-competencias/" }
+];
+
+const DOCS_ADMISSION = [
+  {
+    name: "Passaporte Brasileiro (cópia digitalizada)",
+    status: "Obrigatório",
+    badge: "b-warn",
+    where: "Documento pessoal (renovação na Polícia Federal se vencido)",
+    url: "https://www.gov.br/pf/pt-br/assuntos/passaporte",
+    apostila: "Não",
+    traducao: "Não",
+    cost: "R$ 0 (se já possui)",
+    tip: "A UAb recomenda traçar a cópia e escrever a finalidade ('Apenas para candidatura à Universidade Aberta') com assinatura/consentimento."
+  },
+  {
+    name: "Declaração NARIC (Nível de Curso/Instituição)",
+    status: "Obrigatório",
+    badge: "b-warn",
+    where: "DGES Portugal — Formulário on-line ENIC/NARIC (escolher 'Declaração de nível de curso e/ou instituição de ensino superior estrangeira')",
+    url: "https://www.dges.gov.pt/pt/pagina/declaracoes-naric",
+    apostila: "Não (documento português)",
+    traducao: "Não",
+    cost: "Gratuita",
+    tip: "Peça já em Nov–Jan! Costuma levar de 30 a 45 dias corridos e chega em PDF eletrônico por e-mail."
+  },
+  {
+    name: "Declaração/Certidão de Matrícula (Faculdade Brasil)",
+    status: "Obrigatório",
+    badge: "b-warn",
+    where: "Secretaria Acadêmica da sua faculdade atual no Brasil",
+    url: "",
+    apostila: "SIM (Cartório SP ou e-Apostil)",
+    traducao: "Não (já está em Português)",
+    cost: "R$ 164,14 (tabela SP 2026)",
+    tip: "Deve citar explicitamente o nome do curso (Bacharelado em Sistemas de Informação), matrícula em ano letivo anterior e que NÃO foi concluído."
+  },
+  {
+    name: "Extrato de Regulação do Curso no e-MEC",
+    status: "Recomendado",
+    badge: "b-teal",
+    where: "Portal oficial e-MEC (consulta pública da instituição e curso)",
+    url: "https://emec.mec.gov.br/",
+    apostila: "Não",
+    traducao: "Não",
+    cost: "Gratuito",
+    tip: "Excelente reforço documental para anexar na seção de 'Documentação adicional relevante' da candidatura."
+  },
+  {
+    name: "Histórico Escolar Parcial (Opcional sem equivalência)",
+    status: "Opcional",
+    badge: "b-neutral",
+    where: "Portal do Aluno / Secretaria da faculdade atual",
+    url: "",
+    apostila: "Opcional (se optar por anexar)",
+    traducao: "Não",
+    cost: "R$ 0 (ou +1 apostila se autenticar)",
+    tip: "Como você não pedirá equivalência de matérias, não precisa de ementas/programas. O histórico simples só serve de reforço de vínculo se desejar."
+  }
+];
+
+const DOCS_EXP = [
+  {
+    name: "Requerimento Oficial de Creditação (UAb)",
+    where: "Portal UAb — página de Equivalências e Creditação de Competências",
+    url: "https://portal.uab.pt/equivalencias-e-creditacao-de-competencias/",
+    desc: "Formulário formal indicando que solicita creditação de experiência profissional (e formação complementar, se aplicável) no âmbito da Licenciatura em Engenharia Informática."
+  },
+  {
+    name: "Portefólio / Dossiê Reflexivo de Competências",
+    where: "Elaboração própria (mapeando ao Plano de Estudos da LEI)",
+    url: "https://guiadoscursos.uab.pt/cursos/licenciatura-em-engenharia-informatica/",
+    desc: "Peça central da avaliação pelo júri científico. Descreva projetos, sistemas críticos, linguagens (Java/SQL/UNIX), arquiteturas, observabilidade e liderança, vinculando explicitamente às UCs-alvo."
+  },
+  {
+    name: "Curriculum Vitae — Padrão Europass",
+    where: "Plataforma oficial da União Europeia (Europass)",
+    url: "https://europass.europa.eu/pt",
+    desc: "Formato padronizado na Europa, destacando linha do tempo profissional, competências técnicas, entregas de alto impacto e certificações."
+  },
+  {
+    name: "Extrato Previdenciário CNIS + CTPS Digital",
+    where: "Portal Meu INSS e Aplicativo/Portal gov.br (Carteira de Trabalho Digital)",
+    url: "https://meu.inss.gov.br/",
+    desc: "Equivalente brasileiro à declaração da Segurança Social portuguesa: comprova oficialmente vínculos empregatícios, empregadores e anos de serviço."
+  },
+  {
+    name: "Declarações das Entidades Empregadoras",
+    where: "RH ou gestão direta da empresa atual e empregadores anteriores",
+    url: "",
+    desc: "Em papel timbrado, assinadas e datadas, confirmando cargo, datas de início/fim, regime de dedicação e descrição objetiva das funções técnicas/gestão executadas."
+  },
+  {
+    name: "Certificações Técnicas de Indústria & Formações",
+    where: "Portais emissores (AWS, Google Cloud, Linux, Java, ITRS, etc.)",
+    url: "",
+    desc: "Cópias dos certificados de certificações técnicas válidas e cursos livres relevantes (com carga horária e conteúdo programático quando disponível)."
+  }
+];
+
+const LEI_UCS_TARGET = [
+  { code: "21173", name: "Introdução à Programação", ects: 6, year: "1.º Ano", fit: "Muito Alta", note: "Fundamentos de programação e lógica aplicada." },
+  { code: "21174", name: "Sistemas Computacionais", ects: 4, year: "1.º Ano", fit: "Muito Alta", note: "Arquitetura de sistemas e ambiente computacional." },
+  { code: "21176", name: "Ética e Práticas de Engenharia", ects: 2, year: "1.º Ano", fit: "Muito Alta", note: "Prática profissional e governança em engenharia." },
+  { code: "21093", name: "Programação por Objectos", ects: 6, year: "2.º Ano", fit: "Muito Alta", note: "Diretamente alinhada à experiência prática em Java/OO." },
+  { code: "21053", name: "Fundamentos de Bases de Dados", ects: 6, year: "2.º Ano", fit: "Muito Alta", note: "Modelagem relacional e SQL em ambientes de produção." },
+  { code: "21111", name: "Sistemas Operativos", ects: 6, year: "2.º/3.º Ano", fit: "Muito Alta", note: "Experiência consolidada em ambientes UNIX/Linux." },
+  { code: "21106", name: "Sistemas em Rede", ects: 6, year: "2.º Ano", fit: "Alta", note: "Redes, protocolos, conectividade e sistemas distribuídos." },
+  { code: "21179", name: "Laboratório de Desenvolvimento de Software", ects: 6, year: "2.º Ano", fit: "Muito Alta", note: "Engenharia, debugging, ciclo de vida e arquitetura." },
+  { code: "21062", name: "Gestão de Projetos Informáticos", ects: 6, year: "3.º Ano", fit: "Muito Alta", note: "Liderança de equipe técnica (Tech Lead) e gestão de entregas." },
+  { code: "21046", name: "Estruturas de Dados e Algoritmos", ects: 6, year: "2.º Ano", fit: "Média/Alta", note: "Dependendo do detalhamento técnico no portefólio." }
+];
+
+function fmtBRL(v) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(v);
+}
+function fmtBRL2(v) {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+}
+function fmtEUR(v) {
+  return "€ " + new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+}
+function getAnnualPropina() { return STATE.propinaMode === "pub" ? 697.00 : 1200.00; }
+function getUcCostEUR() { return STATE.propinaMode === "pub" ? 69.66 : 120.00; }
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "Modo Claro" : "Modo Escuro";
+}
+
+function updateFX() {
+  const e = parseFloat(document.getElementById("fx-eur").value);
+  const a = parseFloat(document.getElementById("fx-apostila").value);
+  if (!isNaN(e) && e > 0) STATE.eur = e;
+  if (!isNaN(a) && a > 0) STATE.apostilaBRL = a;
+  render();
+}
+
+function setPropinaMode(mode) {
+  STATE.propinaMode = mode;
+  document.getElementById("prop-pub").classList.toggle("active", mode === "pub");
+  document.getElementById("prop-ext").classList.toggle("active", mode === "ext");
+  render();
+}
+
+function selectTab(t) {
+  STATE.tab = t;
+  renderTabs();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleCheck(id) {
+  STATE.checked[id] = !STATE.checked[id];
+  saveChecked();
+  render();
+}
+
+function resetChecks() {
+  if (confirm("Deseja desmarcar todos os itens do checklist?")) {
+    STATE.checked = {};
+    saveChecked();
+    render();
+  }
+}
+
+function getProgress() {
+  const reqItems = CHECKLIST.filter(i => i.required);
+  const reqDone = reqItems.filter(i => STATE.checked[i.id]).length;
+  const allDone = CHECKLIST.filter(i => STATE.checked[i.id]).length;
+  return { reqDone, reqTotal: reqItems.length, allDone, allTotal: CHECKLIST.length, pct: Math.round((allDone / CHECKLIST.length) * 100) };
+}
+
+function renderTabs() {
+  const tabs = [
+    { id: "overview", label: "📊 Visão Geral & Cronograma" },
+    { id: "checklist", label: "✅ Checklist Interativo" },
+    { id: "docs", label: "📄 Documentos (Mudança de Par)" },
+    { id: "exp", label: "💼 Creditação de Experiência" },
+    { id: "costs", label: "💶 Taxas, Custos & Simulador" }
+  ];
+  document.getElementById("tabs-nav").innerHTML = tabs.map(t =>
+    `<button class="tab-btn ${STATE.tab === t.id ? "active" : ""}" onclick="selectTab('${t.id}')">${t.label}</button>`
+  ).join("");
+}
+
+function render() {
+  const el = document.getElementById("view");
+  if (STATE.tab === "overview") el.innerHTML = viewOverview();
+  else if (STATE.tab === "checklist") el.innerHTML = viewChecklist();
+  else if (STATE.tab === "docs") el.innerHTML = viewDocs();
+  else if (STATE.tab === "exp") el.innerHTML = viewExp();
+  else el.innerHTML = viewCosts();
+}
+
+function viewOverview() {
+  const p = getProgress();
+  const propAnual = getAnnualPropina();
+  const initialEUR = 40 + 80 + 2 + (propAnual / 2); // Candidatura + Matrícula + Seguro + 1º Semestre
+  const initialBRL = initialEUR * STATE.eur + STATE.apostilaBRL;
+  const total3yEUR = 40 + 80 + (2 * 3) + (propAnual * 3);
+  const total3yBRL = total3yEUR * STATE.eur + STATE.apostilaBRL;
+
+  const tlHTML = TIMELINE.map(t => `
+    <div class="tl-item ${t.status}">
+      <div>
+        <div class="tl-date">${t.period}</div>
+        <div style="margin-top:6px;"><span class="badge ${t.badgeClass}">${t.badge}</span></div>
+      </div>
+      <div class="tl-body">
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+      </div>
+    </div>
+  `).join("");
+
+  return `
+    <div class="callout teal">
+      <strong>Resumo do Calendário (Ref. 21/11/2026):</strong> A 2.ª fase (para março/2027) encerrou em <strong>19/11/2026</strong>. A sua janela ideal agora é a <strong>Fase Única de Maio–Junho de 2027</strong>, para iniciar as aulas em <strong>Setembro/Outubro de 2027</strong> (Ano Letivo 2027/2028) — sem nenhuma prova presencial de ingresso ou durante o curso.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi accent">
+        <div class="k-lbl">Próxima Janela de Candidatura</div>
+        <div class="k-val">Mai – Jun/2027</div>
+        <div class="k-sub">Início das aulas: Set–Out/2027 (Ano 2027/28)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Desembolso Até 1.º Semestre</div>
+        <div class="k-val">${fmtBRL(initialBRL)}</div>
+        <div class="k-sub">${fmtEUR(initialEUR)} + 1 Apostila (${fmtBRL2(STATE.apostilaBRL)})</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Total Estimado (3 Anos / 180 ECTS)</div>
+        <div class="k-val">${fmtBRL(total3yBRL)}</div>
+        <div class="k-sub">${fmtEUR(total3yEUR)} + Apostila (sem creditação)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Progresso do Checklist</div>
+        <div class="k-val">${p.allDone} / ${p.allTotal}</div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${p.pct}%"></div></div>
+        </div>
+        <div class="k-sub">${p.reqDone}/${p.reqTotal} obrigatórios concluídos</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Cronograma Completo — Novembro/2026 a Novembro/2027</h2>
+          <div class="sub">Sequência recomendada para evitar gargalos (emissão da NARIC e apostilamento) e otimizar a 1.ª matrícula</div>
+        </div>
+        <button class="btn btn-primary" onclick="selectTab('checklist')">Abrir Checklist Interativo →</button>
+      </div>
+      <div class="timeline">${tlHTML}</div>
+    </div>
+  `;
+}
+
+function viewChecklist() {
+  const p = getProgress();
+  const phases = [...new Set(CHECKLIST.map(i => i.phase))];
+  const filtered = CHECKLIST.filter(item => {
+    const okPhase = STATE.filterPhase === "all" || item.phase === STATE.filterPhase;
+    const isDone = !!STATE.checked[item.id];
+    const okStatus = STATE.filterStatus === "all" || (STATE.filterStatus === "pending" && !isDone) || (STATE.filterStatus === "done" && isDone);
+    return okPhase && okStatus;
+  });
+
+  const rows = filtered.map(item => {
+    const isDone = !!STATE.checked[item.id];
+    return `
+      <div class="check-row ${isDone ? "done" : ""}">
+        <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck('${item.id}')" />
+        <div class="c-content">
+          <div class="c-head">
+            <span class="c-title">${item.title}</span>
+            <span class="badge ${item.required ? "b-teal" : "b-amber"}">${item.required ? "Obrigatório" : "Opcional / Reforço"}</span>
+            <span class="badge b-neutral">${item.phase}</span>
+            <span class="badge b-blue">${item.when}</span>
+          </div>
+          <div class="c-desc">${item.desc}</div>
+          <div class="c-meta">
+            <span><strong>Onde:</strong> ${item.where}</span>
+            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Acessar portal oficial ↗</a>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Checklist Interativo (${p.allDone}/${p.allTotal} concluídos — ${p.pct}%)</h2>
+          <div class="sub">Marque conforme avançar; o progresso fica salvo automaticamente neste navegador</div>
+        </div>
+        <button class="btn" onclick="resetChecks()">Limpar Marcações</button>
+      </div>
+      <div class="progress-wrap" style="margin-bottom:16px;">
+        <div class="progress-track"><div class="progress-fill" style="width:${p.pct}%"></div></div>
+      </div>
+
+      <div class="filters">
+        <select onchange="STATE.filterPhase=this.value; render();">
+          <option value="all" ${STATE.filterPhase==="all"?"selected":""}>Todas as fases</option>
+          ${phases.map(ph => `<option value="${ph}" ${STATE.filterPhase===ph?"selected":""}>${ph}</option>`).join("")}
+        </select>
+        <select onchange="STATE.filterStatus=this.value; render();">
+          <option value="all" ${STATE.filterStatus==="all"?"selected":""}>Todos os status</option>
+          <option value="pending" ${STATE.filterStatus==="pending"?"selected":""}>Somente pendentes</option>
+          <option value="done" ${STATE.filterStatus==="done"?"selected":""}>Somente concluídos</option>
+        </select>
+      </div>
+
+      <div class="check-list">${rows || '<p style="color:var(--text-soft);padding:12px;">Nenhum item corresponde a este filtro.</p>'}</div>
+    </div>
+  `;
+}
+
+function viewDocs() {
+  const cards = DOCS_ADMISSION.map(d => `
+    <div class="doc-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <h3>${d.name}</h3>
+        <span class="badge ${d.badge}">${d.status}</span>
+      </div>
+      <p><strong>Onde conseguir:</strong> ${d.where}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge b-neutral">Apostila de Haia: ${d.apostila}</span>
+        <span class="badge b-neutral">Tradução: ${d.traducao}</span>
+        <span class="badge b-blue">Custo: ${d.cost}</span>
+      </div>
+      <p><strong>Dica prática:</strong> ${d.tip}</p>
+      ${d.url ? `<a class="doc-link" href="${d.url}" target="_blank" rel="noopener">Abrir portal oficial ↗</a>` : ""}
+    </div>
+  `).join("");
+
+  return `
+    <div class="callout teal">
+      <strong>Vantagem do seu caminho:</strong> Como você vai por <strong>Mudança de Par Instituição/Curso</strong> (bacharelado em Sistemas de Informação) e <strong>sem pedir equivalência de matérias cursadas</strong>, você dispensa tradução juramentada, dispensa ementas/planos de ensino e só precisa apostilar a <strong>Declaração de Matrícula</strong> da faculdade brasileira.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Documentos para Candidatura — Mudança de Par Instituição/Curso</h2>
+          <div class="sub">Envio 100% digital na plataforma da UAb (se exceder 2 MB, complementar via candidaturas@uab.pt)</div>
+        </div>
+      </div>
+      <div class="grid-2">${cards}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Regras Legais Essenciais (Portaria n.º 181-D/2015)</h2>
+          <div class="sub">Pontos que garantem sua elegibilidade sem surpresas</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Regra</th><th>Como se aplica ao seu caso</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ano letivo anterior</strong></td><td>Não é permitido pedir mudança no mesmo ano letivo da 1.ª inscrição no ensino superior. Matriculado em 2026, você está apto para 2027/2028.</td></tr>
+            <tr><td><strong>Manutenção da faculdade no Brasil</strong></td><td>A mudança pode ocorrer com ou sem interrupção de matrícula na origem. Não tranque no Brasil antes do resultado oficial da UAb.</td></tr>
+            <tr><td><strong>Prova presencial de ingresso</strong></td><td><strong>Dispensada.</strong> Mudança de Par é modalidade de acesso sem provas na UAb.</td></tr>
+            <tr><td><strong>Língua dos documentos</strong></td><td>A UAb aceita documentos em português sem tradução juramentada; exige-se apenas a Apostila de Haia na documentação acadêmica brasileira.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewExp() {
+  const n = STATE.creditUCs;
+  const ects = n * 6;
+  const feeAbertura = n > 0 ? 30 : 0;
+  const feeUCs = n * 35;
+  const totalFeeEUR = feeAbertura + feeUCs;
+  const propinaPoupadaEUR = n * getUcCostEUR();
+  const saldoLiquidoEUR = propinaPoupadaEUR - totalFeeEUR;
+  const semestresEconomizados = (ects / 30).toFixed(1);
+
+  const docCards = DOCS_EXP.map(d => `
+    <div class="doc-card">
+      <h3>${d.name}</h3>
+      <p><strong>Onde conseguir:</strong> ${d.where}</p>
+      <p>${d.desc}</p>
+      ${d.url ? `<a class="doc-link" href="${d.url}" target="_blank" rel="noopener">Acessar referência ↗</a>` : ""}
+    </div>
+  `).join("");
+
+  const ucRows = LEI_UCS_TARGET.map(u => `
+    <tr>
+      <td><code>${u.code}</code></td>
+      <td><strong>${u.name}</strong></td>
+      <td class="center">${u.year}</td>
+      <td class="center"><span class="badge b-neutral">${u.ects} ECTS</span></td>
+      <td class="center"><span class="badge ${u.fit.includes("Muito") ? "b-ok" : "b-teal"}">${u.fit}</span></td>
+      <td style="color:var(--text-muted)">${u.note}</td>
+    </tr>
+  `).join("");
+
+  return `
+    <div class="callout warn">
+      <strong>Atenção à Ordem de Execução:</strong> A creditação de experiência profissional só pode ser pedida <strong>depois da matrícula efetivada</strong> (prazo costuma ir até meados de novembro). Além do upload digital, exige <strong>envio físico por correio</strong> dos originais ou cópias autenticadas para Lisboa.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Simulador de Creditação por Experiência Profissional (Teto legal: 60 ECTS / 1/3 do curso)</h2>
+          <div class="sub">Deslize para simular quantas Unidades Curriculares (6 ECTS cada) você conseguiria creditar</div>
+        </div>
+      </div>
+      <div class="slider-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>UCs simuladas para creditação: <span style="color:var(--accent)">${n} disciplinas (${ects} ECTS)</span></strong>
+          <span class="badge b-teal">Economia de tempo: ~${semestresEconomizados} semestre(s)</span>
+        </div>
+        <input type="range" min="0" max="10" step="1" value="${n}" oninput="STATE.creditUCs=parseInt(this.value,10); render();" />
+        <div class="kpi-grid" style="margin-bottom:0;margin-top:10px;">
+          <div class="kpi">
+            <div class="k-lbl">Taxas UAb da Creditação</div>
+            <div class="k-val">${fmtEUR(totalFeeEUR)}</div>
+            <div class="k-sub">${fmtBRL(totalFeeEUR * STATE.eur)} (€ 30 abertura + ${n} × € 35)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Propina Evitada nas UCs</div>
+            <div class="k-val">${fmtEUR(propinaPoupadaEUR)}</div>
+            <div class="k-sub">${fmtBRL(propinaPoupadaEUR * STATE.eur)} (${n} × ${fmtEUR(getUcCostEUR())})</div>
+          </div>
+          <div class="kpi accent">
+            <div class="k-lbl">Economia Líquida (Sem Correio)</div>
+            <div class="k-val">${saldoLiquidoEUR >= 0 ? "+" : ""}${fmtEUR(saldoLiquidoEUR)}</div>
+            <div class="k-sub">${fmtBRL(saldoLiquidoEUR * STATE.eur)} + até ${semestresEconomizados} sem. a menos</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:0.81rem;color:var(--text-muted)">
+        <strong>Regra do Regulamento (Aviso n.º 20494/2021):</strong> Atribui-se de 0,5 a 3 ECTS por ano de experiência relevante, até o limite de 1/3 do curso (60 ECTS). Disciplinas creditadas por experiência profissional não recebem nota numérica (constam como aprovadas sem alterar a média final).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Documentação Comprobatória (Caminho no Brasil)</h2>
+          <div class="sub">O que reunir para estruturar um pedido robusto perante o júri científico da UAb</div>
+        </div>
+      </div>
+      <div class="grid-2">${docCards}</div>
+      <div style="margin-top:16px;">
+        <strong style="font-size:0.84rem;">Endereço oficial para envio físico (originais ou cópias autenticadas após pedido on-line):</strong>
+        <div class="address-box">Universidade Aberta — Direção de Serviços Académicos<br>Rua Almirante Barroso, n.º 38<br>1000-013 Lisboa, Portugal</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>UCs da Engenharia Informática (LEI) Mais Aderentes à Experiência Prática</h2>
+          <div class="sub">Referência para mapear seu Portefólio e evitar se matricular nelas no 1.º semestre</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Unidade Curricular</th><th class="center">Ano</th><th class="center">ECTS</th><th class="center">Aderência</th><th>Por que mapear no Portefólio</th></tr></thead>
+          <tbody>${ucRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewCosts() {
+  const propAnual = getAnnualPropina();
+  const propSem = propAnual / 2;
+  const rows = [
+    { item: "Declaração NARIC (DGES Portugal)", eur: 0, brlFixed: 0, when: "Nov/2026 – Jan/2027", opt: false, note: "Solicitada on-line na DGES (gratuita)." },
+    { item: "Apostila de Haia (Declaração de Matrícula — Cartório SP)", eur: 0, brlFixed: STATE.apostilaBRL, when: "Mar – Abr/2027", opt: false, note: "1 documento apostilado em Campinas/SP ou e-Apostil." },
+    { item: "Taxa de Candidatura (Mudança de Par Instituição/Curso)", eur: 40.00, brlFixed: 0, when: "Mai – Jun/2027", opt: false, note: "Tabela UAb vigente (abril/2026). Pagamento via IBAN/SWIFT." },
+    { item: "Taxa de Matrícula (1.º Ciclo / Licenciaturas)", eur: 80.00, brlFixed: 0, when: "Jul – Ago/2027", opt: false, note: "Valor padrão 1.º ciclo (reservar até € 100 para confirmar tarifa exterior)." },
+    { item: "Seguro Escolar (anual — 3 anos)", eur: 6.00, brlFixed: 0, when: "Anual (€ 2/ano)", opt: false, note: "€ 2,00 por ano letivo na inscrição." },
+    { item: `Propina 1.º Semestre (30 ECTS — ${STATE.propinaMode === "pub" ? "Pública" : "Exterior"})`, eur: propSem, brlFixed: 0, when: "Ago – Set/2027", opt: false, note: "Parcelável ao longo do ano letivo (ou desconto de 10% no pagamento semestral integral, se mantido em edital)." },
+    { item: `Propina Completa do Curso (180 ECTS / 3 anos)`, eur: propAnual * 3, brlFixed: 0, when: "2027 – 2030", opt: false, note: `${fmtEUR(propAnual)}/ano × 3 anos (sem considerar eventuais créditos abatidos).` },
+    { item: "Opcional: Abertura de Processo de Creditação Profissional", eur: 30.00, brlFixed: 0, when: "Out – Nov/2027", opt: true, note: "Taxa única para abertura do requerimento após matrícula." },
+    { item: `Opcional: Emolumento por UCs Creditadas (${STATE.creditUCs} UCs simuladas)`, eur: STATE.creditUCs * 35.00, brlFixed: 0, when: "Após deferimento", opt: true, note: "€ 35,00 por cada UC concedida (paga-se apenas pelas deferidas)." },
+    { item: "Opcional: Envio físico (Correios EMS / Courier para Lisboa)", eur: 0, brlFixed: 220.00, when: "Out – Nov/2027", opt: true, note: "Estimativa para envio de cópias autenticadas à Rua Almirante Barroso, 38." }
+  ];
+
+  const baseTotalEUR = 40 + 80 + 6 + (propAnual * 3);
+  const baseTotalBRL = baseTotalEUR * STATE.eur + STATE.apostilaBRL;
+
+  const netWithCredEUR = baseTotalEUR + (STATE.creditUCs > 0 ? 30 : 0) + (STATE.creditUCs * 35) - (STATE.creditUCs * getUcCostEUR());
+  const netWithCredBRL = netWithCredEUR * STATE.eur + STATE.apostilaBRL + (STATE.creditUCs > 0 ? 220 : 0);
+
+  const trs = rows.map(r => {
+    const brl = r.eur * STATE.eur + r.brlFixed;
+    return `
+      <tr style="${r.opt ? 'opacity:0.9;' : ''}">
+        <td><strong>${r.item}</strong> ${r.opt ? '<span class="badge b-amber">Opcional</span>' : '<span class="badge b-teal">Base</span>'}</td>
+        <td>${r.when}</td>
+        <td class="num">${r.eur > 0 ? fmtEUR(r.eur) : "—"}</td>
+        <td class="num"><strong>${fmtBRL2(brl)}</strong></td>
+        <td style="font-size:0.8rem;color:var(--text-muted)">${r.note}</td>
+      </tr>
+    `;
+  }).join("");
+
+  return `
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-lbl">Custo Até Candidatura (Mai/2027)</div>
+        <div class="k-val">${fmtBRL(40 * STATE.eur + STATE.apostilaBRL)}</div>
+        <div class="k-sub">€ 40 taxa UAb + 1 Apostila de Haia</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Curso Completo (Sem Creditação)</div>
+        <div class="k-val">${fmtBRL(baseTotalBRL)}</div>
+        <div class="k-sub">${fmtEUR(baseTotalEUR)} + Apostila (180 ECTS)</div>
+      </div>
+      <div class="kpi accent">
+        <div class="k-lbl">Curso Completo (Com ${STATE.creditUCs} UCs Creditadas)</div>
+        <div class="k-val">${fmtBRL(netWithCredBRL)}</div>
+        <div class="k-sub">${fmtEUR(netWithCredEUR)} + Apostila + Correio</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Tabela Completa de Taxas, Emolumentos e Custos</h2>
+          <div class="sub">Altere o câmbio EUR ou o cenário de propina na barra superior para recalcular em tempo real</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item / Taxa</th><th>Momento</th><th class="num">Valor (€)</th><th class="num">Estimativa (R$)</th><th>Observações</th></tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Dica financeira sobre remessas:</strong> Ao gerar a referência de pagamento na UAb (que em Portugal usa Entidade/Referência Multibanco), solicite ou consulte nas instruções da plataforma os dados <strong>IBAN e SWIFT/BIC da Universidade Aberta</strong> para transferências do exterior — e sempre inclua seu <strong>número de candidato/estudante</strong> na descrição da transferência, enviando o comprovante por e-mail ao setor financeiro/candidaturas conforme orientação do edital.
+    </div>
+  `;
+}
+
+renderTabs();
+render();
+</script>
+</body>
+</html>
