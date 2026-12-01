@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de Benefícios Estudantis — Brasil & Portugal (2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --green-bg: #ecfdf5;
+      --green-text: #047857;
+      --green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --red-bg: #fef2f2;
+      --red-text: #b91c1c;
+      --red-border: #fecaca;
+      --purple-bg: #f5f3ff;
+      --purple-text: #6d28d9;
+      --purple-border: #ddd6fe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-text: #34d399;
+      --green-border: rgba(52, 211, 153, 0.3);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #fbbf24;
+      --amber-border: rgba(251, 191, 36, 0.3);
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-text: #f87171;
+      --red-border: rgba(248, 113, 113, 0.3);
+      --purple-bg: rgba(139, 92, 246, 0.15);
+      --purple-text: #c4b5fd;
+      --purple-border: rgba(196, 181, 253, 0.3);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      font-size: 1.75rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .title-block p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 760px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-theme {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    /* Search & Filters */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    #globalSearch {
+      width: 100%;
+      padding: 13px 44px 13px 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    #globalSearch:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+
+    .clear-search:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-soft);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Results meta */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .cross-tab-hint {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .company-name {
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .company-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-partial {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-free-all {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
+
+    .badge-none {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    /* Country Availability Row */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .geo-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .geo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .geo-status-yes { color: var(--green-text); }
+    .geo-status-partial { color: var(--amber-text); }
+    .geo-status-no { color: var(--red-text); }
+
+    .geo-note {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    /* Sections inside Card */
+    .section-block h3 {
+      font-size: 0.78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .benefits-list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .benefits-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .how-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .alert-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .alert-box.danger {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    .official-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .official-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-soft);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Radar de Benefícios Estudantis — Brasil & Portugal</h1>
+        <p>Levantamento detalhado das 31 empresas selecionadas (Seções 1, 2, 3 e extras), com status real de elegibilidade, disponibilidade regional e passo a passo de ativação.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-theme" id="themeToggle" type="button">Alternar tema</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="controls-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="globalSearch"
+          placeholder="Busca geral: pesquise por empresa, produto, benefício ou método (ex: SheerID, GitHub Pack, Copilot, GPU, domínio, Portugal)..."
+          autocomplete="off"
+        />
+        <button class="clear-search" id="clearSearch" type="button" title="Limpar busca">✕</button>
+      </div>
+
+      <div class="filters-row" id="filterChips">
+        <span class="filter-label">Filtros rápidos:</span>
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="br_yes">Disponível no Brasil</button>
+        <button class="chip" data-filter="pt_yes">Disponível em Portugal</button>
+        <button class="chip" data-filter="github_pack">Via GitHub Student Pack</button>
+        <button class="chip" data-filter="sheerid">Via SheerID</button>
+        <button class="chip" data-filter="active_only">Benefício Estudantil Ativo</button>
+        <button class="chip" data-filter="alerts">Encerrados / Sem Plano Estudantil</button>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" id="tabsBar"></nav>
+
+    <div class="results-meta">
+      <span id="resultsCount"></span>
+      <button class="cross-tab-hint" id="crossTabBtn" style="display:none;" type="button"></button>
+    </div>
+
+    <main class="cards-grid" id="cardsGrid"></main>
+
+    <footer>
+      <span>Referência de verificação: Dezembro de 2026. Condições comerciais, cotas e janelas promocionais podem variar conforme a instituição de ensino.</span>
+      <span>Dica: priorize ativar primeiro o GitHub Student Developer Pack e validar sua matrícula na SheerID e UNiDAYS.</span>
+    </footer>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "Visão Geral (Todos)" },
+      { id: "bigtech", label: "1. Big Tech & Hardware" },
+      { id: "cloud", label: "2. Cloud, Hospedagem & Domínios" },
+      { id: "ai", label: "3. Inteligência Artificial" },
+      { id: "devops", label: "4. DevOps & Código" },
+      { id: "edu_prod", label: "5. Produtividade, Dados & Cursos" },
+      { id: "payments", label: "6. Pagamentos" }
+    ];
+
+    const ITEMS = [
+      // ==================== SEÇÃO 1: BIG TECH & HARDWARE ====================
+      {
+        company: "Google (Alphabet)",
+        subtitle: "Gemini (Google AI Plus / Pro), Google Cloud Skills & GDG on Campus",
+        category: "bigtech",
+        status: "active",
+        statusLabel: "Ativo",
+        br: { status: "yes", label: "Sim", note: "Oferta Google AI Plus/Pro via SheerID + Cloud Skills ativos no Brasil." },
+        pt: { status: "yes", label: "Sim", note: "Elegível na UE/Portugal via SheerID + Google Cloud for Education." },
+        benefits: [
+          "Google AI Plus para Estudantes (12 meses grátis): limites maiores no Gemini, 400 GB no Google One, Study Notebooks e geração de vídeo/recursos avançados.",
+          "Pacotes com desconto do Google AI Pro (e bundles com YouTube Premium em mercados elegíveis).",
+          "Google Cloud for Education: 200 créditos gratuitos no Google Skills (válidos por 1 ano) para laboratórios práticos e skill badges, além do Google Skills Arcade.",
+          "Google Developer Groups on Campus (antigo GDSC): eventos, mentorias, desafios de badges e brindes (swags) em campanhas sazonais."
+        ],
+        howToGet: "Para o Gemini, acesse one.google.com/ai-student logado em uma conta Gmail pessoal (não institucional), tenha 18+ anos com idade verificada e valide a matrícula via SheerID (cartão de pagamento exigido para ativar o período gratuito). Para Cloud, cadastre-se em cloud.google.com/edu/students.",
+        verification: ["SheerID", "Conta Pessoal", "E-mail Institucional"],
+        alert: "Atenção: a oferta do Gemini exige conta Gmail pessoal (@gmail.com) — contas universitárias Workspace não são aceitas no fluxo do Google One. A elegibilidade é revalidada anualmente.",
+        alertType: "warn",
+        url: "https://one.google.com/ai-student"
+      },
+      {
+        company: "Microsoft",
+        subtitle: "Azure for Students, Microsoft 365 Education & Microsoft Learn",
+        category: "bigtech",
+        status: "active",
+        statusLabel: "Ativo",
+        br: { status: "yes", label: "Sim", note: "Totalmente disponível para universitários brasileiros." },
+        pt: { status: "yes", label: "Sim", note: "Totalmente disponível para universitários portugueses." },
+        benefits: [
+          "Azure for Students: US$ 100 em créditos de nuvem válidos por 12 meses (renováveis enquanto for estudante) + acesso a 25+ serviços sempre gratuitos, sem precisar de cartão de crédito.",
+          "Microsoft 365 Education: Word, Excel, PowerPoint, OneNote e Teams na web gratuitamente (e apps desktop/1 TB caso a universidade tenha convênio A3/A5; também há oferta estudantil via GitHub Pack).",
+          "Microsoft Learn Student Challenges & Ambassadors: trilhas gratuitas, laboratórios sandbox e descontos/vouchers ocasionais para exames de certificação (ex.: AZ-900)."
+        ],
+        howToGet: "Para o Azure, crie conta em azure.microsoft.com/free/students usando seu e-mail institucional ou ative diretamente pelo GitHub Student Developer Pack (caminho mais fácil se o domínio da faculdade não for reconhecido). Para o Office, verifique elegibilidade em microsoft.com/education.",
+        verification: ["GitHub Student Pack", "E-mail Institucional"],
+        alert: "Se o e-mail da sua faculdade não for aceito diretamente no portal do Azure, valide primeiro o GitHub Student Pack e resgate o Azure por lá.",
+        alertType: "warn",
+        url: "https://azure.microsoft.com/free/students/"
+      },
+      {
+        company: "Amazon",
+        subtitle: "AWS Educate, AWS Student Rewards & Amazon Prime Student",
+        category: "bigtech",
+        status: "partial",
+        statusLabel: "Parcial (AWS Sim / Prime Restrito)",
+        br: { status: "partial", label: "Parcial", note: "AWS Educate e AWS Student Rewards funcionam. Amazon Prime Student NÃO existe no Brasil." },
+        pt: { status: "partial", label: "Parcial", note: "AWS funciona. Prime Student via Amazon.es possui restrições frequentes para universidades portuguesas." },
+        benefits: [
+          "AWS Educate: centenas de horas de treinamento prático em nuvem, laboratórios guiados e badges digitais gratuitos (13+, sem cartão de crédito).",
+          "AWS Student Rewards (2026): estudantes universitários verificados (18+) recebem 12 meses de AWS Skill Builder premium (900+ cursos), até US$ 30 em créditos AWS e voucher de US$ 100 para certificação Foundational ao completar 21 badges no AWS Builder Center.",
+          "Amazon Prime Student: 50% de desconto na assinatura Prime + período de teste estendido (90 dias a 6 meses), porém apenas em países elegíveis (EUA, Espanha, França, Alemanha, Reino Unido, etc.)."
+        ],
+        howToGet: "Para AWS Educate, crie conta gratuita em aws.amazon.com/education/awseducate (qualquer e-mail). Para AWS Student Rewards, valide seu status universitário no AWS Builder Center. Para Prime Student em Portugal, verifique elegibilidade na Amazon.es (pode exigir documento de matrícula aceito pela região ibérica ou faixa 18–24 anos).",
+        verification: ["Cadastro Direto", "Verificação Universitária"],
+        alert: "No Brasil, a Amazon não oferece plano Prime Student — apenas a assinatura padrão do Amazon Prime.",
+        alertType: "warn",
+        url: "https://aws.amazon.com/education/awseducate/"
+      },
+      {
+        company: "Apple",
+        subtitle: "Apple Store Educação, Campanha Volta às Aulas & Apple Music Estudante",
+        category: "bigtech",
+        status: "active",
+        statusLabel: "Ativo",
+        br: { status: "yes", label: "Sim", note: "Loja Educação ativa o ano todo; Volta às Aulas ocorre de janeiro a março." },
+        pt: { status: "yes", label: "Sim", note: "Loja Educação ativa (via UNiDAYS); Volta às Aulas ocorre de agosto a outubro." },
+        benefits: [
+          "Apple Store para Educação: descontos permanentes em MacBooks, iMac, Mac mini, iPads e acessórios selecionados.",
+          "Campanha Volta às Aulas (Back to School): na compra de Mac ou iPad elegível, inclui desconto equivalente a AirPods / acessórios (Brasil) ou Apple Gift Card / produto promocional (Portugal).",
+          "Apple Music Estudante: cerca de 50% de desconto na mensalidade por até 48 meses, incluindo acesso ao Apple TV+ sem custo adicional."
+        ],
+        howToGet: "Acesse a Apple Store Educação do país (apple.com/br-edu/store ou apple.com/pt-edu/shop). Em Portugal a verificação online usa UNiDAYS; no Brasil pode exigir comprovante de matrícula/carteirinha ou compra via UNiDAYS/atendimento. Para Apple Music, selecione o plano 'Aluno' no app e valide via UNiDAYS.",
+        verification: ["UNiDAYS", "Comprovante de Matrícula"],
+        alert: "Nota sobre 'EarPods grátis': a campanha atual não distribui mais EarPods com fio; os brindes/descontos atuais envolvem AirPods, Apple Pencil, Magic Keyboard/Mouse ou Gift Card, somente durante a janela anual de Volta às Aulas.",
+        alertType: "warn",
+        url: "https://www.apple.com/br-edu/store"
+      },
+      {
+        company: "Meta",
+        subtitle: "Meta Blueprint (Cursos e Certificações)",
+        category: "bigtech",
+        status: "free_all",
+        statusLabel: "Cursos Grátis / Exame Pago",
+        br: { status: "yes", label: "Sim", note: "Cursos 100% gratuitos em português; exames pagos em dólar." },
+        pt: { status: "yes", label: "Sim", note: "Cursos 100% gratuitos; exames oficiais pagos via Pearson VUE." },
+        benefits: [
+          "Mais de 100 minicursos e trilhas de aprendizado gratuitos sobre Meta Ads (Facebook, Instagram, WhatsApp Business), mensuração e estratégia criativa.",
+          "Guias de estudo e simulados gratuitos para preparação das certificações oficiais (Digital Marketing Associate, Media Buying, Marketing Science, etc.).",
+          "Exames oficiais de certificação (Pearson VUE) custam entre US$ 99 e US$ 150 — não há desconto estudantil universal automático."
+        ],
+        howToGet: "Basta fazer login com uma conta Facebook ou Meta em facebookblueprint.com para acessar todos os cursos gratuitamente. Vouchers de desconto/isenção para o exame só surgem esporadicamente por meio de bolsas, ONGs parceiras ou eventos da Meta.",
+        verification: ["Aberto a Todos"],
+        alert: "Cuidado com listas que prometem 'certificação Meta gratuita': o treinamento é grátis, mas a prova oficial com credencial emitida pela Pearson VUE é paga.",
+        alertType: "warn",
+        url: "https://www.facebookblueprint.com/"
+      },
+      {
+        company: "Samsung",
+        subtitle: "Samsung Estudantes (BR) / Loja Samsung Educação (PT)",
+        category: "bigtech",
+        status: "active",
+        statusLabel: "Ativo",
+        br: { status: "yes", label: "Sim", note: "Loja oficial Samsung Estudantes BR com até 30% OFF." },
+        pt: { status: "yes", label: "Sim", note: "Loja Samsung Educação PT ativa com descontos exclusivos." },
+        benefits: [
+          "Descontos exclusivos (frequentemente de 10% a 30% OFF) em smartphones Galaxy, tablets Galaxy Tab, notebooks Galaxy Book, monitores e wearables.",
+          "Condições acumuláveis em campanhas sazonais com parcelamento, trade-in (Troca Smart) e brindes em lançamentos."
+        ],
+        howToGet: "No Brasil, acesse samsung.com/br/students-offers/ e faça login validando seu e-mail institucional ou conta UNiDAYS. Em Portugal, acesse samsung.com/pt/offer/student-discounts/ e valide via UNiDAYS, Student Beans ou e-mail acadêmico.",
+        verification: ["UNiDAYS", "Student Beans", "E-mail Institucional"],
+        alert: "Compare sempre o preço da loja estudantil com grandes varejistas em datas promocionais (como Black Friday), pois às vezes o varejo tradicional iguala ou supera o desconto.",
+        alertType: "warn",
+        url: "https://www.samsung.com/br/students-offers/"
+      },
+      {
+        company: "IBM",
+        subtitle: "IBM SkillsBuild (Universitários)",
+        category: "bigtech",
+        status: "active",
+        statusLabel: "Ativo (100% Gratuito)",
+        br: { status: "yes", label: "Sim", note: "Portal completo em português (PT-BR) e gratuito." },
+        pt: { status: "yes", label: "Sim", note: "Acesso total gratuito para estudantes em Portugal." },
+        benefits: [
+          "Plataforma 100% gratuita com cursos estruturados em IA generativa, Ciência de Dados, Cibersegurança, Cloud Computing e habilidades profissionais.",
+          "Credenciais digitais (badges verificáveis via Credly) sem custo ao concluir trilhas e avaliações.",
+          "Para alunos de universidades parceiras: acesso gratuito a recursos da IBM Cloud, IBM SPSS Modeler, ILOG e ferramentas acadêmicas."
+        ],
+        howToGet: "Cadastre-se gratuitamente em skillsbuild.org/pt-br/university/students com seu e-mail universitário (ou pessoal, na trilha Adult Learners). Recursos de software corporativo exigem que o domínio da instituição conste na lista acadêmica da IBM.",
+        verification: ["E-mail Institucional", "Aberto a Todos"],
+        alert: "",
+        alertType: "",
+        url: "https://skillsbuild.org/pt-br/university/students"
+      },
+      {
+        company: "Oracle",
+        subtitle: "Oracle Cloud Free Tier (OCI) & Oracle Academy",
+        category: "bigtech",
+        status: "free_all",
+        statusLabel: "Gratuito Geral + Academy",
+        br: { status: "yes", label: "Sim", note: "Regiões São Paulo e Vinhedo disponíveis no Free Tier." },
+        pt: { status: "yes", label: "Sim", note: "Regiões europeias disponíveis no Free Tier." },
+        benefits: [
+          "Oracle Cloud Always Free (para todos, inclusive estudantes): 2 VMs AMD Micro + instâncias ARM Ampere A1 de alta capacidade (até 4 OCPUs e 24 GB RAM combinados ou cota equivalente mensal), 2 Autonomous Databases, 200 GB Block Volume e 10 TB/mês de saída.",
+          "Trial inicial de US$ 300 em créditos válidos por 30 dias para testar serviços pagos (Kubernetes OKE, Data Science, OCI AI).",
+          "Oracle Academy: currículo gratuito, labs e descontos em certificações Oracle caso sua universidade seja instituição membro."
+        ],
+        howToGet: "Crie conta em oracle.com/cloud/free/ (exige cartão de crédito internacional apenas para verificação antifraude — sem cobrança automática se não fizer upgrade). Para Oracle Academy, verifique se sua faculdade possui convênio institucional.",
+        verification: ["Cartão p/ Verificação", "Instituição Parceira (Academy)"],
+        alert: "O Oracle Cloud Free Tier não exige status de estudante, mas é rigoroso na verificação antifraude de endereço/cartão e pode reclamar instâncias ociosas se não houver uso mínimo.",
+        alertType: "warn",
+        url: "https://www.oracle.com/cloud/free/"
+      },
+      {
+        company: "Intel",
+        subtitle: "Intel Developer Zone, Tiber AI Cloud & Student Ambassador",
+        category: "bigtech",
+        status: "free_all",
+        statusLabel: "Acesso Gratuito + Programas",
+        br: { status: "yes", label: "Sim", note: "SDKs, documentação e programas globais acessíveis." },
+        pt: { status: "yes", label: "Sim", note: "SDKs, documentação e programas globais acessíveis." },
+        benefits: [
+          "Intel Developer Zone: acesso gratuito a compiladores, bibliotecas de otimização (oneAPI), OpenVINO Toolkit (inferência de IA em CPU/edge) e documentação técnica.",
+          "Intel Tiber AI Cloud (antigo DevCloud): acesso gratuito de nível introdutório/sandbox para testar códigos em hardware Intel (Xeon/Gaudi) na nuvem.",
+          "Intel Student Ambassador Program: acesso antecipado a treinamentos, mentorias e recursos para projetos de IA/IoT (mediante candidatura selecionada)."
+        ],
+        howToGet: "Crie uma conta gratuita de desenvolvedor em intel.com/developer. Para o programa de embaixadores ou parcerias acadêmicas (AI for Future Workforce), é necessário aplicar via formulário oficial ou vínculo universitário.",
+        verification: ["Cadastro Direto", "Candidatura (Embaixador)"],
+        alert: "",
+        alertType: "",
+        url: "https://www.intel.com/content/www/us/en/developer/overview.html"
+      },
+      {
+        company: "NVIDIA",
+        subtitle: "Deep Learning Institute (DLI) & Recursos Acadêmicos",
+        category: "bigtech",
+        status: "partial",
+        statusLabel: "Parcial (Via Professor/Eventos)",
+        br: { status: "partial", label: "Parcial", note: "Cursos gratuitos introdutórios abertos; workshops pagos dependem de professor embaixador." },
+        pt: { status: "partial", label: "Parcial", note: "Mesmo modelo global: cursos básicos grátis e workshops pagos via universidade." },
+        benefits: [
+          "NVIDIA Deep Learning Institute (DLI): seleção de cursos self-paced introdutórios gratuitos (IA generativa, CUDA, RAPIDS, Jetson) acessíveis a qualquer aluno.",
+          "DLI University Ambassador Program: estudantes recebem acesso gratuito a workshops práticos com GPU na nuvem e certificados pagos quando ministrados por um professor certificado pela NVIDIA na universidade.",
+          "Descontos estudantis ocasionais em treinamentos e exames de certificação durante eventos como o NVIDIA GTC."
+        ],
+        howToGet: "Crie conta gratuita no NVIDIA Developer Program (developer.nvidia.com) e acesse os cursos gratuitos em nvidia.com/training. Para liberar laboratórios pagos gratuitamente, um docente da universidade deve solicitar o kit acadêmico/embaixador da NVIDIA.",
+        verification: ["Cadastro Direto", "Instituição/Professor"],
+        alert: "A NVIDIA não distribui créditos gratuitos automáticos de GPU em nuvem para estudantes individuais mediante simples verificação de e-mail.",
+        alertType: "warn",
+        url: "https://www.nvidia.com/en-us/training/"
+      },
+
+      // ==================== SEÇÃO 2: CLOUD, HOSPEDAGEM & DOMÍNIOS ====================
+      {
+        company: "DigitalOcean",
+        subtitle: "Droplets & App Platform (Créditos Estudantis)",
+        category: "cloud",
+        status: "none",
+        statusLabel: "Encerrado (Jul/2026)",
+        br: { status: "no", label: "Encerrado", note: "Parceria com GitHub Student Pack finalizada em 31/07/2026." },
+        pt: { status: "no", label: "Encerrado", note: "Parceria com GitHub Student Pack finalizada em 31/07/2026." },
+        benefits: [
+          "Anteriormente oferecia US$ 200 em créditos válidos por 1 ano para Droplets, bancos gerenciados e App Platform pelo GitHub Student Developer Pack.",
+          "Em 31 de julho de 2026, a DigitalOcean descontinuou o programa de créditos do GitHub Student Pack.",
+          "O que permanece disponível: apenas o crédito comercial padrão para novos clientes (US$ 200 válidos por 60 dias, exigindo cartão de crédito/PayPal)."
+        ],
+        howToGet: "Não há mais resgate estudantil dedicado. Se quiser testar a plataforma, use o link promocional padrão de 60 dias na página inicial da DigitalOcean (lembrando de desligar os recursos antes do fim dos 60 dias).",
+        verification: ["Sem Programa Estudantil"],
+        alert: "Programa descontinuado: créditos antigos do GitHub Pack expiraram em 31/07/2026 e o benefício foi removido das ofertas ativas do pacote.",
+        alertType: "danger",
+        url: "https://www.digitalocean.com/"
+      },
+      {
+        company: "Heroku (Salesforce)",
+        subtitle: "PaaS para Deploy de Aplicações Web",
+        category: "cloud",
+        status: "active",
+        statusLabel: "Ativo (Via GitHub Pack)",
+        br: { status: "yes", label: "Sim", note: "Disponível globalmente via GitHub Student Pack." },
+        pt: { status: "yes", label: "Sim", note: "Disponível globalmente via GitHub Student Pack." },
+        benefits: [
+          "US$ 13 USD por mês em créditos de plataforma durante 24 meses consecutivos (até US$ 312 no total).",
+          "Cobre planos Eco/Basic Dynos, Heroku Postgres Mini/Basic e add-ons selecionados para manter projetos acadêmicos e portfólios online."
+        ],
+        howToGet: "1) Aprove sua conta no GitHub Student Developer Pack. 2) Acesse heroku.com/github-students, conecte sua conta GitHub verificada e adicione um cartão de crédito válido para ativação da conta (os créditos abatem automaticamente até US$ 13/mês).",
+        verification: ["GitHub Student Pack", "Cartão p/ Verificação"],
+        alert: "Atenção ao teto mensal: o crédito não acumula de um mês para o outro e qualquer uso acima de US$ 13/mês será cobrado no cartão cadastrado.",
+        alertType: "warn",
+        url: "https://www.heroku.com/github-students"
+      },
+      {
+        company: "Vercel",
+        subtitle: "Hospedagem Front-end, Next.js & Serverless",
+        category: "cloud",
+        status: "none",
+        statusLabel: "Sem Plano Estudantil Pro",
+        br: { status: "no", label: "Só Free Tier", note: "Não há Vercel Pro grátis ou com desconto para estudantes." },
+        pt: { status: "no", label: "Só Free Tier", note: "Não há Vercel Pro grátis ou com desconto para estudantes." },
+        benefits: [
+          "Não existe desconto estudantil oficial nem upgrade gratuito para o plano Vercel Pro.",
+          "Estudantes podem usar livremente o plano Hobby (gratuito para qualquer pessoa): deploys ilimitados via Git, domínios customizados com SSL automático, funções serverless e 100 GB de transferência/mês (somente uso pessoal/não comercial)."
+        ],
+        howToGet: "Basta criar conta gratuita em vercel.com conectando seu GitHub. Créditos Pro só aparecem esporadicamente como prêmio/patrocínio em hackathons específicos.",
+        verification: ["Aberto a Todos (Hobby)"],
+        alert: "Muitas listas virais citam 'Vercel Pro features' incorretamente — o recurso gratuito real é o plano Hobby padrão.",
+        alertType: "warn",
+        url: "https://vercel.com/pricing"
+      },
+      {
+        company: "Netlify",
+        subtitle: "Hospedagem Web, Jamstack & Funções Serverless",
+        category: "cloud",
+        status: "none",
+        statusLabel: "Sem Plano Estudantil",
+        br: { status: "no", label: "Só Free Tier", note: "Sem plano estudantil com limites aumentados." },
+        pt: { status: "no", label: "Só Free Tier", note: "Sem plano estudantil com limites aumentados." },
+        benefits: [
+          "Não oferece plano estudantil oficial nem limites ampliados exclusivos para alunos.",
+          "Disponibiliza o plano Free padrão aberto a qualquer desenvolvedor: deploy contínuo via Git, previews de Pull Requests, HTTPS automático e cota mensal gratuita de bandwidth e build minutes."
+        ],
+        howToGet: "Crie uma conta gratuita em netlify.com com seu GitHub. Projetos open-source sem fins lucrativos podem se candidatar separadamente ao Netlify Open Source Plan.",
+        verification: ["Aberto a Todos (Free)"],
+        alert: "Assim como a Vercel, o benefício 'enhanced limits' citado em listas genéricas não existe como programa estudantil oficial em 2026.",
+        alertType: "warn",
+        url: "https://www.netlify.com/pricing/"
+      },
+      {
+        company: "Railway",
+        subtitle: "Infraestrutura Cloud para Back-end, Containers & Bancos",
+        category: "cloud",
+        status: "none",
+        statusLabel: "Sem Desconto Estudantil",
+        br: { status: "no", label: "Sem Desconto", note: "Sem plano estudantil oficial (apenas Free/Trial padrão)." },
+        pt: { status: "no", label: "Sem Desconto", note: "Sem plano estudantil oficial (apenas Free/Trial padrão)." },
+        benefits: [
+          "Não possui desconto estudantil oficial nem parceria ativa no GitHub Student Pack.",
+          "Oferece plano Trial/Free padrão para novos usuários testarem deploys de Node, Python, Docker e PostgreSQL (com créditos iniciais/limites restritos antes do plano Hobby de US$ 5/mês)."
+        ],
+        howToGet: "Cadastre-se com conta GitHub em railway.com. Para projetos estudantis gratuitos de back-end com mais folga, prefira os créditos do Heroku (US$ 13/mês) ou Azure for Students (US$ 100).",
+        verification: ["Aberto a Todos (Free/Trial)"],
+        alert: "Não há desconto estudantil oficial confirmado pela Railway; listas que citam 'Railway student discount' geralmente se referem a cupons temporários de hackathons.",
+        alertType: "warn",
+        url: "https://railway.com/pricing"
+      },
+      {
+        company: "Cloudflare",
+        subtitle: "Cloudflare for Students (Workers Paid) & Plano Free",
+        category: "cloud",
+        status: "partial",
+        statusLabel: "Restrito aos EUA",
+        br: { status: "no", label: "Não (Só EUA)", note: "Oferta estudantil exclusiva para e-mail .edu dos EUA. Plano Free geral funciona no BR." },
+        pt: { status: "no", label: "Não (Só EUA)", note: "Oferta estudantil exclusiva para e-mail .edu dos EUA. Plano Free geral funciona em PT." },
+        benefits: [
+          "Cloudflare for Students: isenta por 12 meses a taxa de US$ 5/mês do plano Cloudflare Workers Paid (10 milhões de requisições/mês, 500 scripts, 6.000 minutos de build) — não inclui o plano Cloudflare Pro (WAF/CDN pago).",
+          "Plano Cloudflare Free (disponível para todos no BR e PT): DNS rápido, CDN global, proteção DDoS básica, certificados SSL universais gratuitos e Cloudflare Pages/Tunnels."
+        ],
+        howToGet: "O benefício estudantil oficial (cloudflare.com/students) exige atualmente e-mail .edu de instituição nos EUA + cartão na aba Billing. Estudantes do Brasil e Portugal podem preencher o formulário na mesma página solicitando a inclusão futura da sua universidade e usar o plano Free imediatamente.",
+        verification: ["E-mail .edu (EUA)", "Aberto a Todos (Free)"],
+        alert: "Duas correções importantes: o benefício é para Workers Paid (não Cloudflare Pro) e atualmente não está liberado para instituições fora dos EUA.",
+        alertType: "danger",
+        url: "https://www.cloudflare.com/students/"
+      },
+      {
+        company: "Namecheap",
+        subtitle: "Domínio .me Grátis + Certificado SSL",
+        category: "cloud",
+        status: "active",
+        statusLabel: "Ativo (Via GitHub Pack)",
+        br: { status: "yes", label: "Sim", note: "Resgate global liberado via GitHub Student Pack." },
+        pt: { status: "yes", label: "Sim", note: "Resgate global liberado via GitHub Student Pack." },
+        benefits: [
+          "1 ano gratuito de registro de domínio com extensão .me (excelente para portfólio pessoal ou projeto próprio).",
+          "1 ano gratuito de certificado SSL (PositiveSSL) para o domínio registrado.",
+          "Dica bônus no mesmo GitHub Pack: Name.com também oferece domínio grátis (.dev, .app, .live, .studio, etc.) e a .TECH oferece 1 ano grátis de domínio .tech."
+        ],
+        howToGet: "Após aprovar o GitHub Student Developer Pack, acesse nc.me, conecte sua conta GitHub para validar o status de estudante, escolha o domínio .me disponível e finalize o resgate na Namecheap.",
+        verification: ["GitHub Student Pack"],
+        alert: "A renovação após 12 meses é cobrada pelo preço cheio da extensão .me (geralmente ~US$ 20/ano). Desative o auto-renew se não quiser renovar.",
+        alertType: "warn",
+        url: "https://nc.me/"
+      },
+
+      // ==================== SEÇÃO 3: INTELIGÊNCIA ARTIFICIAL ====================
+      {
+        company: "OpenAI",
+        subtitle: "API Credits & ChatGPT para Estudantes",
+        category: "ai",
+        status: "none",
+        statusLabel: "Sem Créditos Abertos BR/PT",
+        br: { status: "no", label: "Não", note: "Sem créditos gratuitos de API para alunos; promoções ChatGPT foram restritas aos EUA." },
+        pt: { status: "no", label: "Não", note: "Sem créditos gratuitos de API para alunos; acesso só via convênio universitário/pesquisa." },
+        benefits: [
+          "Não existe programa aberto que distribua créditos gratuitos da OpenAI API para estudantes individuais.",
+          "A promoção estudantil 'ChatGPT Back to School 2026' (4 meses grátis de ChatGPT Plus) foi exclusiva para universidades dos EUA e encerrou em 31/10/2026.",
+          "Alternativas legítimas: OpenAI Researcher Access Program (grants de API para pesquisadores acadêmicos com projeto formal) ou ChatGPT Edu (se contratado diretamente pela universidade)."
+        ],
+        howToGet: "Para pesquisa acadêmica formal (TCC/mestrado/doutorado com orientador), submeta proposta no Researcher Access Program em openai.com. Para uso individual estudantil no BR/PT, não há cupom de API ativo.",
+        verification: ["Pesquisa Acadêmica", "Convênio Universitário"],
+        alert: "Desconfie de anúncios prometendo créditos gratuitos de API da OpenAI com e-mail universitário — hoje a API exige saldo pré-pago.",
+        alertType: "danger",
+        url: "https://openai.com/researcher-access-program/"
+      },
+      {
+        company: "Perplexity AI",
+        subtitle: "Perplexity Education Pro",
+        category: "ai",
+        status: "active",
+        statusLabel: "Ativo (Via SheerID)",
+        br: { status: "yes", label: "Sim", note: "Verificação estudantil via SheerID ativa no Brasil." },
+        pt: { status: "yes", label: "Sim", note: "Verificação estudantil via SheerID ativa em Portugal." },
+        benefits: [
+          "Plano Education Pro com preço reduzido exclusivo para estudantes universitários (acesso a pesquisas Pro avançadas, modelos múltiplos de IA e upload de arquivos/PDFs).",
+          "Acesso a campanhas estudantis específicas (como acesso antecipado/benefícios no navegador Comet e meses promocionais via indicações estudantis)."
+        ],
+        howToGet: "Crie conta em perplexity.ai (pode usar e-mail pessoal ou acadêmico), clique em 'Upgrade' no canto inferior esquerdo, alterne para o plano 'Education' e clique em 'Verify as student' para completar a validação via SheerID. A verificação é renovada anualmente.",
+        verification: ["SheerID"],
+        alert: "O benefício fica vinculado ao e-mail verificado e não pode ser transferido para outra conta sem nova validação na SheerID.",
+        alertType: "warn",
+        url: "https://www.perplexity.ai/"
+      },
+      {
+        company: "Anysphere (Cursor)",
+        subtitle: "Cursor Pro (IDE com IA)",
+        category: "ai",
+        status: "none",
+        statusLabel: "Encerrado (Jun/2026)",
+        br: { status: "no", label: "Encerrado", note: "Ano gratuito para novos estudantes encerrado em 25/06/2026." },
+        pt: { status: "no", label: "Encerrado", note: "Ano gratuito para novos estudantes encerrado em 25/06/2026." },
+        benefits: [
+          "O famoso benefício de 12 meses gratuitos de Cursor Pro (economia de US$ 240) foi encerrado para novos usuários em 25 de junho de 2026.",
+          "Quem ativou antes dessa data mantém o acesso até completar os 12 meses originais.",
+          "Canais restantes: créditos pontuais distribuídos em hackathons/eventos parceiros ou solicitações individuais voltadas a ensino e pesquisa acadêmica."
+        ],
+        howToGet: "Novos alunos não conseguem mais ativar 1 ano grátis via SheerID. Como alternativa gratuita imediata para programar com IA, combine o GitHub Copilot Student (grátis no VS Code) com o plano gratuito Hobby do próprio Cursor.",
+        verification: ["Eventos/Hackathons", "Pesquisa Acadêmica"],
+        alert: "Programa legado descontinuado em 25/06/2026. Vídeos e guias antigos indicando cursor.com/students para 1 ano grátis estão desatualizados.",
+        alertType: "danger",
+        url: "https://cursor.com/"
+      },
+
+      // ==================== SEÇÃO 4: DEVOPS & CÓDIGO ====================
+      {
+        company: "GitHub (Microsoft)",
+        subtitle: "GitHub Student Developer Pack, GitHub Pro & Copilot Student",
+        category: "devops",
+        status: "active",
+        statusLabel: "Ativo (Essencial)",
+        br: { status: "yes", label: "Sim", note: "Totalmente suportado para universidades brasileiras." },
+        pt: { status: "yes", label: "Sim", note: "Totalmente suportado para universidades portuguesas." },
+        benefits: [
+          "GitHub Pro gratuito enquanto mantiver o vínculo estudantil: repositórios privados avançados, 3.000 minutos/mês de GitHub Actions, 180 horas/mês de GitHub Codespaces e 2 GB em Packages.",
+          "GitHub Copilot Student gratuito: autocompletar de código ilimitado + cota mensal de créditos de IA para chat e recursos de agente.",
+          "Chave mestra para dezenas de parceiros do Pack: Azure ($100), Heroku ($13/mês), Namecheap (.me + SSL), JetBrains IDEs, GitKraken, Educative, Stripe, Notion, 1Password (2 anos) e muito mais."
+        ],
+        howToGet: "Acesse education.github.com/pack com sua conta pessoal do GitHub (ative 2FA antes), adicione seu e-mail universitário nas configurações da conta e clique em 'Start an application'. Caso o domínio da instituição não seja aprovado automaticamente, envie foto do comprovante de matrícula datado com seu nome completo e nome da faculdade (use o mesmo nome no perfil do GitHub).",
+        verification: ["GitHub Education", "E-mail Institucional / Matrícula"],
+        alert: "Este é o benefício número 1 para ativar primeiro — ele desbloqueia sozinho vários outros itens desta lista sem precisar provar matrícula várias vezes.",
+        alertType: "warn",
+        url: "https://education.github.com/pack"
+      },
+      {
+        company: "Red Hat (IBM)",
+        subtitle: "Red Hat Developer Subscription & Red Hat Academy",
+        category: "devops",
+        status: "free_all",
+        statusLabel: "Gratuito Geral + Academy",
+        br: { status: "yes", label: "Sim", note: "Developer Subscription grátis para todos + diversas universidades parceiras." },
+        pt: { status: "yes", label: "Sim", note: "Developer Subscription grátis para todos + universidades parceiras em PT." },
+        benefits: [
+          "Red Hat Developer Subscription for Individuals (gratuito para qualquer desenvolvedor ou estudante): licença legítima para até 16 instâncias de Red Hat Enterprise Linux (RHEL) para estudo, desenvolvimento e laboratório pessoal.",
+          "Acesso ao Developer Sandbox for Red Hat OpenShift (ambiente gratuito na nuvem para treinar Kubernetes/OpenShift).",
+          "Red Hat Academy: se a sua universidade for parceira, libera cursos oficiais, laboratórios na nuvem e descontos expressivos em exames de certificação (RHCSA, RHCE, OpenShift)."
+        ],
+        howToGet: "Para a Developer Subscription e Sandbox do OpenShift, basta criar conta gratuita em developers.redhat.com (não exige e-mail universitário; renovação gratuita anual). Para o Red Hat Academy, consulte a coordenação do curso.",
+        verification: ["Aberto a Todos", "Instituição Parceira (Academy)"],
+        alert: "",
+        alertType: "",
+        url: "https://developers.redhat.com/"
+      },
+      {
+        company: "GitKraken",
+        subtitle: "GitKraken Student Plan (Desktop, GitLens Pro & CLI)",
+        category: "devops",
+        status: "active",
+        statusLabel: "Ativo (Via GitHub Pack)",
+        br: { status: "yes", label: "Sim", note: "Globalmente disponível via GitHub Student Pack." },
+        pt: { status: "yes", label: "Sim", note: "Globalmente disponível via GitHub Student Pack." },
+        benefits: [
+          "6 meses gratuitos do GitKraken Student Plan (equivalente ao Pro individual).",
+          "Inclui GitKraken Desktop (interface gráfica para Git), GitLens Pro para VS Code e Cursor, GitKraken CLI, extensão de navegador e 25.000 tokens de GitKraken AI por semana.",
+          "Após os 6 meses iniciais: 75% a 80% de desconto contínuo no plano Pro enquanto permanecer verificado como estudante."
+        ],
+        howToGet: "Com o GitHub Student Developer Pack aprovado, acesse gitkraken.com/github-student-developer-pack-bundle e faça login ou conecte sua conta GitKraken à sua conta GitHub.",
+        verification: ["GitHub Student Pack"],
+        alert: "Ao final dos 6 meses gratuitos, você recebe aviso por e-mail para escolher entre continuar com o desconto de 75–80% ou cancelar.",
+        alertType: "warn",
+        url: "https://www.gitkraken.com/github-student-developer-pack-bundle"
+      },
+
+      // ==================== SEÇÃO 5: PRODUTIVIDADE, DADOS & CURSOS ====================
+      {
+        company: "Superhuman (Grammarly)",
+        subtitle: "Grammarly Pro Estudantil & Grammarly for Education",
+        category: "edu_prod",
+        status: "active",
+        statusLabel: "Ativo (50% OFF ou Institucional)",
+        br: { status: "yes", label: "Sim", note: "50% de desconto anual via SheerID ou grátis via faculdade conveniada." },
+        pt: { status: "yes", label: "Sim", note: "50% de desconto anual via SheerID ou grátis via universidade conveniada." },
+        benefits: [
+          "Desconto estudantil individual: 50% OFF no primeiro ano do plano anual Grammarly Pro (economia de até US$ 72 sobre o preço padrão de US$ 144/ano).",
+          "Inclui reescrita completa de frases em inglês, verificação de plágio, detecção de IA, consistência de citações e recursos avançados de tom.",
+          "Se a instituição possuir licença 'Grammarly for Education', o acesso Pro é 100% gratuito."
+        ],
+        howToGet: "Primeiro teste se sua universidade tem convênio criando conta com o e-mail acadêmico. Caso contrário, solicite o desconto individual de 50% validando sua matrícula pela SheerID na página de oferta estudantil do Grammarly.",
+        verification: ["SheerID", "E-mail Institucional"],
+        alert: "O desconto de 50% vale apenas para o plano anual e somente no primeiro ciclo de cobrança — depois renova pelo preço integral (US$ 144/ano) se não for cancelado.",
+        alertType: "warn",
+        url: "https://www.grammarly.com/students"
+      },
+      {
+        company: "Loom (Atlassian)",
+        subtitle: "Loom Education Discount",
+        category: "edu_prod",
+        status: "partial",
+        statusLabel: "Mudou (Até 75% OFF)",
+        br: { status: "yes", label: "Sim", note: "Desconto educacional de até 75% via Goodstack." },
+        pt: { status: "yes", label: "Sim", note: "Desconto educacional de até 75% via Goodstack." },
+        benefits: [
+          "O antigo plano gratuito ilimitado para educação foi encerrado; agora estudantes (16+) e educadores verificados recebem até 75% de desconto nos planos pagos (Business e Business + AI).",
+          "Nos planos com desconto: gravações sem limite de 5 minutos, vídeo em HD, ferramentas completas de edição, transcrições e recursos de IA (no plano Business + AI)."
+        ],
+        howToGet: "1) Crie uma conta gratuita no Loom usando obrigatoriamente seu e-mail institucional. 2) Preencha o formulário de solicitação de licença educacional da Atlassian/Loom. 3) Aguarde a validação pela plataforma Goodstack (geralmente alguns dias úteis).",
+        verification: ["Goodstack", "E-mail Institucional"],
+        alert: "Não é mais 100% gratuito: para gravações curtas esporádicas (até 5 min e limite de 25 vídeos), o plano Starter gratuito padrão continua disponível.",
+        alertType: "warn",
+        url: "https://support.atlassian.com/loom/docs/loom-education-discount-verification/"
+      },
+      {
+        company: "Kaggle (Google)",
+        subtitle: "Notebooks com GPU/TPU, Datasets & Cursos",
+        category: "edu_prod",
+        status: "free_all",
+        statusLabel: "100% Gratuito Geral",
+        br: { status: "yes", label: "Sim", note: "Acesso total gratuito (basta validar telefone para liberar GPU)." },
+        pt: { status: "yes", label: "Sim", note: "Acesso total gratuito (basta validar telefone para liberar GPU)." },
+        benefits: [
+          "Computação gratuita em nuvem via Kaggle Notebooks com cotas semanais generosas de GPUs (ex.: Tesla P100 / T4 x2 — até ~30 horas/semana) e TPUs (~20 horas/semana).",
+          "Acesso ilimitado a centenas de milhares de datasets públicos, modelos open-source (Kaggle Models) e competições de Ciência de Dados/ML.",
+          "Cursos práticos curtos (Python, Pandas, SQL, Machine Learning, Deep Learning) 100% gratuitos com certificado de conclusão."
+        ],
+        howToGet: "Crie conta gratuita em kaggle.com (não precisa de comprovação estudantil) e faça a verificação de número de celular nas configurações da conta para habilitar acesso a internet e aceleradores GPU/TPU nos notebooks.",
+        verification: ["Aberto a Todos", "SMS p/ GPU"],
+        alert: "",
+        alertType: "",
+        url: "https://www.kaggle.com/"
+      },
+      {
+        company: "Coursera",
+        subtitle: "Financial Aid (Auxílio Financeiro) & Coursera for Campus",
+        category: "edu_prod",
+        status: "active",
+        statusLabel: "Ativo (Até 75–90%+ OFF)",
+        br: { status: "yes", label: "Sim", note: "Financial Aid disponível por curso individual no Brasil." },
+        pt: { status: "yes", label: "Sim", note: "Financial Aid disponível por curso individual em Portugal." },
+        benefits: [
+          "Financial Aid: oferece descontos substanciais (comumente de 75% a 90% OFF, podendo chegar a 100% em cursos/regiões elegíveis) liberando atividades avaliadas e certificado verificado.",
+          "Coursera for Campus: acesso gratuito a catálogos selecionados caso sua universidade possua parceria institucional."
+        ],
+        howToGet: "Na página de cada curso individual (não na página da especialização completa), clique em 'Auxílio financeiro disponível', preencha sua situação financeira/estudantil e escreva as respostas solicitadas (mínimo de 150 palavras). A aprovação leva cerca de 16 dias corridos.",
+        verification: ["Formulário Financial Aid", "Instituição (Campus)"],
+        alert: "Não inicie o teste grátis de 7 dias enquanto o pedido de Financial Aid estiver em análise, pois isso cancela automaticamente a solicitação. Além disso, o Coursera passou a conceder com mais frequência descontos parciais (75%–90%) em vez de 100%.",
+        alertType: "warn",
+        url: "https://www.coursera.org/"
+      },
+      {
+        company: "edX (2U)",
+        subtitle: "Free Course Audits & Financial Assistance",
+        category: "edu_prod",
+        status: "free_all",
+        statusLabel: "Audit Grátis + Assistência",
+        br: { status: "yes", label: "Sim", note: "Modo Audit gratuito + Financial Assistance ativos no Brasil." },
+        pt: { status: "yes", label: "Sim", note: "Modo Audit gratuito + Financial Assistance ativos em Portugal." },
+        benefits: [
+          "Audit Track (Ouvinte Gratuito): acesso sem custo às videoaulas, leituras e fóruns da maioria dos cursos de universidades como Harvard, MIT, Berkeley e Stanford (como o famoso CS50).",
+          "Financial Assistance: programa que concede até 90% de desconto na taxa de certificação verificada (Verified Track) para alunos que não podem arcar com o valor integral."
+        ],
+        howToGet: "Crie conta gratuita em edx.org, abra o curso desejado e selecione 'Audit this course' (sem certificado). Para solicitar desconto no certificado verificado, inscreva-se no modo audit e envie o formulário de Financial Assistance na Central de Ajuda do edX.",
+        verification: ["Aberto a Todos (Audit)", "Formulário Assistência"],
+        alert: "No modo Audit gratuito, o acesso ao conteúdo geralmente tem prazo limitado à duração estimada do curso e não inclui provas avaliadas nem certificado.",
+        alertType: "warn",
+        url: "https://www.edx.org/"
+      },
+      {
+        company: "Educative",
+        subtitle: "Cursos Interativos de Programação & System Design",
+        category: "edu_prod",
+        status: "active",
+        statusLabel: "Ativo (Via GitHub Pack)",
+        br: { status: "yes", label: "Sim", note: "Globalmente disponível via GitHub Student Pack." },
+        pt: { status: "yes", label: "Sim", note: "Globalmente disponível via GitHub Student Pack." },
+        benefits: [
+          "6 meses gratuitos de acesso a mais de 70 cursos interativos selecionados (Web Dev, Python, Java, Estruturas de Dados, Cloud, entrevistas técnicas), rodando código direto no navegador sem vídeos longos.",
+          "30% de desconto em qualquer assinatura completa da plataforma (incluindo as trilhas avançadas de System Design e Grokking)."
+        ],
+        howToGet: "Com o GitHub Student Developer Pack aprovado, acesse educative.io/github-students e faça login usando sua conta GitHub verificada para liberar os 6 meses automaticamente.",
+        verification: ["GitHub Student Pack"],
+        alert: "Os 6 meses grátis cobrem uma curadoria de 70+ cursos — alguns cursos premium mais recentes (como certas trilhas completas de System Design) exigem a assinatura paga com os 30% de desconto.",
+        alertType: "warn",
+        url: "https://www.educative.io/github-students"
+      },
+
+      // ==================== SEÇÃO 6: PAGAMENTOS ====================
+      {
+        company: "Stripe",
+        subtitle: "Sandbox Gratuito + Créditos de Taxas (GitHub Pack)",
+        category: "payments",
+        status: "active",
+        statusLabel: "Ativo (Sandbox + GitHub Pack)",
+        br: { status: "yes", label: "Sim", note: "Stripe opera oficialmente no Brasil; benefício GitHub Pack elegível." },
+        pt: { status: "yes", label: "Sim", note: "Stripe opera oficialmente em Portugal; benefício GitHub Pack elegível." },
+        benefits: [
+          "Modo de Testes (Test Mode / Sandbox) 100% gratuito e ilimitado para qualquer desenvolvedor testar checkouts, assinaturas, webhooks e APIs sem movimentar dinheiro real.",
+          "Via GitHub Student Developer Pack: US$ 25 em créditos para abater taxas de processamento em vendas reais quando você lançar seu projeto/SaaS."
+        ],
+        howToGet: "Para testar APIs, crie conta gratuita em stripe.com e ative o 'Test Mode'. Para resgatar os créditos de taxas em produção, acesse a oferta da Stripe pelo painel do GitHub Student Developer Pack e vincule sua conta Stripe.",
+        verification: ["GitHub Student Pack", "Aberto a Todos (Sandbox)"],
+        alert: "Em listas antigas constava 'isenção de taxas nos primeiros US$ 1.000'; no catálogo atual do GitHub Pack (2026) o valor especificado é de US$ 25 em créditos de taxas.",
+        alertType: "warn",
+        url: "https://stripe.com/"
+      },
+      {
+        company: "PayPal",
+        subtitle: "PayPal Developer Sandbox",
+        category: "payments",
+        status: "free_all",
+        statusLabel: "Gratuito Geral (Sandbox)",
+        br: { status: "yes", label: "Sim", note: "Ambiente de testes Developer Sandbox totalmente liberado no Brasil." },
+        pt: { status: "yes", label: "Sim", note: "Ambiente de testes Developer Sandbox totalmente liberado em Portugal." },
+        benefits: [
+          "Ambiente Developer Sandbox 100% gratuito e ilimitado para simular compradores, vendedores, saldos fictícios, cartões de teste, webhooks e APIs de checkout/assinatura.",
+          "Não existe um programa estudantil com dinheiro real ou isenção de taxas de produção exclusiva para estudantes."
+        ],
+        howToGet: "Faça login em developer.paypal.com com uma conta PayPal gratuita e gere contas fictícias (Personal e Business) dentro do painel 'Testing Tools > Sandbox Accounts'.",
+        verification: ["Aberto a Todos (Sandbox)"],
+        alert: "Os 'créditos sandbox' são dinheiro fictício apenas para testes de software — não têm valor financeiro real.",
+        alertType: "warn",
+        url: "https://developer.paypal.com/"
+      }
+    ];
+
+    // State
+    let activeTab = "all";
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const kpiGrid = document.getElementById("kpiGrid");
+    const tabsBar = document.getElementById("tabsBar");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("globalSearch");
+    const clearSearchBtn = document.getElementById("clearSearch");
+    const resultsCount = document.getElementById("resultsCount");
+    const crossTabBtn = document.getElementById("crossTabBtn");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Theme handling
+    const savedTheme = localStorage.getItem("student_dash_theme") || "light";
+    if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    updateThemeBtn();
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("student_dash_theme", next);
+      updateThemeBtn();
+    });
+
+    function updateThemeBtn() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    }
+
+    function normalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function matchesSearch(item, query) {
+      if (!query.trim()) return true;
+      const q = normalize(query);
+      const haystack = normalize([
+        item.company,
+        item.subtitle,
+        item.statusLabel,
+        item.br.label,
+        item.br.note,
+        item.pt.label,
+        item.pt.note,
+        item.benefits.join(" "),
+        item.howToGet,
+        item.verification.join(" "),
+        item.alert
+      ].join(" "));
+      return q.split(/\s+/).every(token => haystack.includes(token));
+    }
+
+    function matchesFilter(item, filter) {
+      switch (filter) {
+        case "br_yes":
+          return item.br.status === "yes" || item.br.status === "partial";
+        case "pt_yes":
+          return item.pt.status === "yes" || item.pt.status === "partial";
+        case "github_pack":
+          return item.verification.some(v => normalize(v).includes("github"));
+        case "sheerid":
+          return item.verification.some(v => normalize(v).includes("sheerid"));
+        case "active_only":
+          return item.status === "active";
+        case "alerts":
+          return item.status === "none" || item.status === "partial";
+        default:
+          return true;
+      }
+    }
+
+    function renderKPIs() {
+      const total = ITEMS.length;
+      const brAvail = ITEMS.filter(i => i.br.status === "yes" || i.br.status === "partial").length;
+      const ptAvail = ITEMS.filter(i => i.pt.status === "yes" || i.pt.status === "partial").length;
+      const ghPack = ITEMS.filter(i => i.verification.some(v => normalize(v).includes("github"))).length;
+      const caveats = ITEMS.filter(i => i.status === "none").length;
+
+      const kpis = [
+        { label: "Empresas Analisadas", value: total, sub: "Seções 1, 2, 3 + 11 extras" },
+        { label: "Disponíveis no Brasil", value: `${brAvail}/${total}`, sub: "Ativos, parciais ou free geral" },
+        { label: "Disponíveis em Portugal", value: `${ptAvail}/${total}`, sub: "Ativos, parciais ou free geral" },
+        { label: "Via GitHub Student Pack", value: ghPack, sub: "Desbloqueados em 1 validação" },
+        { label: "Encerrados / Sem Plano", value: caveats, sub: "Cursor, DO, Vercel, Netlify, etc." }
+      ];
+
+      kpiGrid.innerHTML = kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs(globalMatches) {
+      tabsBar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "all"
+          ? globalMatches.length
+          : globalMatches.filter(i => i.category === cat.id).length;
+        return `
+          <button class="tab-btn ${activeTab === cat.id ? "active" : ""}" data-tab="${cat.id}" type="button">
+            <span>${cat.label}</span>
+            <span class="tab-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      tabsBar.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          render();
+        });
+      });
+    }
+
+    function statusBadgeClass(status) {
+      if (status === "active") return "badge-active";
+      if (status === "free_all") return "badge-free-all";
+      if (status === "partial") return "badge-partial";
+      return "badge-none";
+    }
+
+    function geoClass(status) {
+      if (status === "yes") return "geo-status-yes";
+      if (status === "partial") return "geo-status-partial";
+      return "geo-status-no";
+    }
+
+    function renderCards(itemsToShow, globalMatches) {
+      const catObj = CATEGORIES.find(c => c.id === activeTab);
+      resultsCount.textContent = `Exibindo ${itemsToShow.length} de ${ITEMS.length} empresas — Aba: ${catObj.label}`;
+
+      if (activeTab !== "all" && globalMatches.length > itemsToShow.length && (searchQuery.trim() || activeFilter !== "all")) {
+        crossTabBtn.style.display = "inline-block";
+        crossTabBtn.textContent = `Ver todos os ${globalMatches.length} resultados em todas as abas`;
+      } else {
+        crossTabBtn.style.display = "none";
+      }
+
+      if (itemsToShow.length === 0) {
+        cardsGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum resultado encontrado nesta aba</h3>
+            <p>Tente limpar o filtro, buscar por outro termo ou clicar em "Visão Geral (Todos)".</p>
+          </div>
+        `;
+        return;
+      }
+
+      cardsGrid.innerHTML = itemsToShow.map(item => `
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="company-name">${item.company}</div>
+              <div class="company-sub">${item.subtitle}</div>
+            </div>
+            <span class="badge ${statusBadgeClass(item.status)}">${item.statusLabel}</span>
+          </div>
+
+          <div class="geo-grid">
+            <div class="geo-box">
+              <div class="geo-top">
+                <span>🇧🇷 Brasil</span>
+                <span class="${geoClass(item.br.status)}">${item.br.label}</span>
+              </div>
+              <div class="geo-note">${item.br.note}</div>
+            </div>
+            <div class="geo-box">
+              <div class="geo-top">
+                <span>🇵🇹 Portugal</span>
+                <span class="${geoClass(item.pt.status)}">${item.pt.label}</span>
+              </div>
+              <div class="geo-note">${item.pt.note}</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3>Benefícios para Estudantes</h3>
+            <ul class="benefits-list">
+              ${item.benefits.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h3>Como Conseguir</h3>
+            <div class="how-box">${item.howToGet}</div>
+          </div>
+
+          ${item.alert ? `
+            <div class="alert-box ${item.alertType === "danger" ? "danger" : ""}">
+              <strong>Nota:</strong> ${item.alert}
+            </div>
+          ` : ""}
+
+          <div class="card-footer">
+            <div class="tags-wrap">
+              ${item.verification.map(v => `<span class="mini-tag">${v}</span>`).join("")}
+            </div>
+            <a class="official-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
+              Site oficial ↗
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function render() {
+      const globalMatches = ITEMS.filter(item =>
+        matchesSearch(item, searchQuery) && matchesFilter(item, activeFilter)
+      );
+
+      renderTabs(globalMatches);
+
+      const itemsToShow = activeTab === "all"
+        ? globalMatches
+        : globalMatches.filter(i => i.category === activeTab);
+
+      renderCards(itemsToShow, globalMatches);
+    }
+
+    // Event listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.style.display = searchQuery ? "block" : "none";
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.style.display = "none";
+      searchInput.focus();
+      render();
+    });
+
+    document.getElementById("filterChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      activeFilter = chip.dataset.filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      render();
+    });
+
+    crossTabBtn.addEventListener("click", () => {
+      activeTab = "all";
+      render();
+    });
+
+    // Init
+    renderKPIs();
+    render();
+  </script>
+</body>
+</html>
