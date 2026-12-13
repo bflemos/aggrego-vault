@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Problem Solving, Part 3: Restore, Thinking Traps and a Worked Example</title>
+<meta name="claude:search" content="A narrated training video in English for production support engineers, played in the browser with speech, captions and chapter controls. Topic: Restore service safely, fix the cause separately, recognise common thinking traps, and see the full method applied to a real-style incident. It works like an animated slide deck or explainer video.">
+<style>
+  html, body { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; background: #F4F4F4; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  #stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; display: block; }
+  #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 34, 86, 0.55); z-index: 10; padding: 16px; box-sizing: border-box; }
+  #overlay.hidden { display: none; }
+  .card { background: #FFFFFF; border-radius: 18px; max-width: 560px; width: 100%; padding: 32px 28px; box-shadow: 0 18px 50px rgba(0, 34, 86, 0.35); text-align: center; box-sizing: border-box; }
+  .card .kicker { color: #056DAE; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .card h1 { color: #002D72; font-size: clamp(22px, 4vw, 30px); margin: 0 0 10px; line-height: 1.2; }
+  .card p { color: #555555; margin: 6px 0; font-size: 15px; line-height: 1.45; }
+  .card .meta { color: #002256; font-weight: 600; margin: 14px 0 22px; }
+  .bigbtn { background: #002D72; color: #FFFFFF; border: 0; border-radius: 999px; padding: 14px 30px; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .bigbtn:hover, .bigbtn:focus-visible { background: #056DAE; outline: none; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #002256; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; box-sizing: border-box; z-index: 5; }
+  #bar button, #bar select { background: #0A3A80; color: #FFFFFF; border: 1px solid #3A66A8; border-radius: 8px; height: 36px; min-width: 38px; font-size: 15px; cursor: pointer; padding: 0 8px; }
+  #bar button:hover, #bar button:focus-visible, #bar select:focus-visible { border-color: #056DAE; outline: none; }
+  #bar button[aria-pressed="true"] { background: #056DAE; border-color: #056DAE; }
+  #bar select { max-width: 190px; }
+  #bar select:disabled { opacity: .6; cursor: default; }
+  #progressWrap { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; min-width: 160px; }
+  #segments { flex: 1; display: flex; gap: 3px; height: 10px; }
+  .seg { flex: 1; background: #2B4F86; border-radius: 4px; overflow: hidden; cursor: pointer; }
+  .seg > i { display: block; height: 100%; width: 0; background: #056DAE; }
+  #sceneLabel { font-size: 13px; white-space: nowrap; color: #D8E6F3; min-width: 78px; text-align: right; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 520px) { #bar select { max-width: 120px; font-size: 13px; } #progressWrap { flex-basis: 100%; order: 10; } }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Training animation"></canvas>
+<div id="overlay">
+  <div class="card" id="startCard">
+    <div class="kicker">Training module</div>
+    <h1 id="ovTitle"></h1>
+    <p id="ovSub"></p>
+    <p class="meta" id="ovMeta"></p>
+    <button class="bigbtn" id="startBtn" aria-label="Play training module">&#9654; Play Training Module</button>
+    <p style="font-size:13px;margin-top:16px">Turn your sound on. Best in a desktop browser such as Edge or Chrome.</p>
+  </div>
+</div>
+<div id="bar" role="toolbar" aria-label="Player controls">
+  <button id="btnPlay" aria-label="Play">&#9654;</button>
+  <button id="btnPrev" aria-label="Previous scene">&#9198;</button>
+  <button id="btnRestart" aria-label="Restart module">&#8634;</button>
+  <button id="btnNext" aria-label="Next scene">&#9197;</button>
+  <button id="btnCC" aria-label="Captions" aria-pressed="true">CC</button>
+  <label class="sr" for="selVoice">Voice</label>
+  <select id="selVoice" aria-label="Voice"></select>
+  <label class="sr" for="selSpeed">Speed</label>
+  <select id="selSpeed" aria-label="Speed">
+    <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option>
+    <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+  </select>
+  <div id="progressWrap"><div id="segments"></div><span id="sceneLabel" aria-live="polite">Scene 1 / 1</span></div>
+</div>
+<script>
+const MODULE = {"slug":"problem_solving_restore_traps_example","short":"Structured Problem Solving · Part 3","part":"Part 3 of 3","source":"Structured Problem Solving: Reference Guide","title":"Structured Problem Solving, Part 3: Restore, Thinking Traps and a Worked Example","objective":"Restore service safely, fix the cause separately, recognise common thinking traps, and see the full method applied to a real-style incident.","audience":"Production support engineers who handle incidents under pressure. Tone: calm, honest and story-driven.","scenes":[{"title":"Welcome","kind":"title","tag":"Structured Problem Solving · Part 3 of 3","heading":"Restore, Thinking Traps and a Worked Example","sub":"Recover safely, think clearly, learn from a real case.","narration":["Welcome to the final part of structured problem solving.","We cover how to restore service safely, and the thinking traps that slow us down.","Then we walk through a complete example."]},{"title":"Two goals, two clocks","kind":"compare","vsText":"THEN","left":{"t":"Restore service","tone":"blue","items":["Stop the business impact now.","Minutes.","Rollback, restart, failover, rerun.","Recorded as an incident."]},"right":{"t":"Fix the cause","items":["Make sure it never happens again.","Days or weeks.","Code, config, automation, monitoring.","Problem record and change."]},"narration":["Restoring service and fixing the cause are two different goals with two different clocks.","Restoring stops the business impact now, often with a rollback, restart or rerun.","Fixing the cause can take days or weeks, through a problem record and a change."]},{"title":"Before and after a restoring action","kind":"cards","cols":2,"items":[{"t":"Before: preserve evidence","d":"A restart erases the state you need."},{"t":"Before: check the risk","d":"Duplicates, data loss or downstream impact?"},{"t":"After: confirm with data","d":"Monitoring green, backlog cleared, consumers confirmed."},{"t":"After: follow up","d":"Final update, problem record, runbook."}],"narration":["Before you restore, preserve the evidence and check the risk of duplicates or data loss.","Emergency changes still need approval and a record.","Afterwards, confirm recovery with data, not hope.","Then send the final update, raise a problem if needed, and update the runbook."]},{"title":"The most common mistake","kind":"quote","text":"If you don't know why it broke, it will break again.","sub":"Never close with \"issue resolved itself\" or \"restarted, now working\".","narration":["The most common mistake is closing an incident after a restart, with no cause.","Notes like restarted, now working teach nobody anything.","If you do not know why it broke, it will break again."]},{"title":"Thinking traps","kind":"table","widths":[1.2,2],"head":["Trap","Antidote"],"rows":[["Jumping to conclusions","Write the hypothesis down and test it"],["Confirmation bias","Look for evidence that proves you wrong"],["Anchoring","Re-read the problem statement after each test"],["Recency bias","Check it quickly, then follow the evidence"],["Correlation as cause","Could both be effects of something else?"],["Shotgun fixing","One change at a time, with a prediction"],["Tunnel vision","Time box; step back every 30 minutes"],["Stopping at human error","Ask why the process allowed it"]],"narration":["Everyone falls into thinking traps under pressure, and naming them helps.","Jumping to conclusions, confirmation bias and anchoring keep us on the wrong idea.","Recency bias and treating correlation as cause send us after false leads.","Shotgun fixing, tunnel vision, and stopping at human error hide the real cause.","Before acting, ask what else could explain this, and what you would see if you were wrong."]},{"title":"Worked example: define and gather facts","kind":"bullets","items":[{"t":"06:10 UTC alert","d":"Daily instrument file not delivered to 5 consumers.","tone":"red"},{"t":"IS / IS NOT","d":"Instrument file fails; client and entity files do not. Today, not yesterday."},{"t":"Log","d":"ORA-01652: unable to extend temp segment, at 05:47."},{"t":"What changed?","d":"2.1 million rows versus 1.2 million. A new exchange was onboarded."}],"narration":["At 06:10 UTC, an alert shows the daily instrument file was not delivered.","Only the instrument file fails, and only today.","The log shows a temporary space error at 05:47, and there was no release in seventy two hours.","But the source table has 2.1 million rows instead of 1.2 million, after a new exchange was onboarded."]},{"title":"Worked example: narrow, test, restore","kind":"timeline","events":[{"time":"Narrow","t":"Network and transfer fine. Fault in the database step."},{"time":"Test 1","t":"Database down? Rejected."},{"time":"Test 2","t":"Temp space too small? Confirmed, needs 1.6x."},{"time":"06:40","t":"Space added under emergency change; rerun."},{"time":"06:58","t":"File delivered; consumers confirm.","tone":"good"}],"narration":["Other files were delivered, so the fault is in the database step of this extract.","Other extracts on the same database ran fine, so the database is not down.","A check during a rerun confirms the sort needs about 1.6 times the available temporary space.","Space is added under an emergency change, the job reruns at 06:40, and the file arrives at 06:58."]},{"title":"Worked example: fix the cause","kind":"checklist","items":["Raise a problem record.","Tune the extract query.","Add a volume alert on the source table.","Add new exchange onboarding to the capacity checklist."],"narration":["The permanent fix goes through a problem record.","The team tunes the query and adds a volume alert.","They also add new exchange onboarding to the capacity checklist, with the business.","What made it fast was a precise IS NOT, the first error, and asking what changed beyond IT."]},{"title":"Key takeaways","kind":"checklist","items":["Restore service first, fix the cause second.","Preserve evidence and check risk before restoring.","Confirm recovery with data.","Never close with \"restarted, now working\".","Name the thinking traps to catch them.","Ask what changed, beyond IT changes."],"narration":["Let us recap the whole method.","Restore first, but preserve evidence and check the risk.","Confirm recovery with data, and never stop at a restart.","Watch for thinking traps, and always ask what changed."]}]};
+</script>
+<script>
+(function () {
+  "use strict";
+  // ---------- theme ----------
+  const C = { navy: "#002D72", blue: "#056DAE", white: "#FFFFFF", bg: "#F4F4F4", tint: "#EEF4F9", deep: "#002256", slate: "#555555", red: "#EE1C25", line: "#DDDDDD", green: "#006E0A" };
+  const FONT = '"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif';
+  const W = 1280, H = 720;
+  const scenes = MODULE.scenes;
+
+  // ---------- state ----------
+  const st = {
+    si: 0, sj: 0, playing: false, started: false, ended: false,
+    token: 0, speed: 1, cc: true, useTimer: false, uttStarted: false,
+    voices: [], voice: null, caption: "", sceneT: 0, lastTs: 0,
+    timers: [], epoch: 0
+  };
+  const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  if (!synth) st.useTimer = true;
+
+  // ---------- storage ----------
+  function sGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("stage"), ctx = canvas.getContext("2d");
+  const bar = $("bar"), overlay = $("overlay");
+  const btnPlay = $("btnPlay"), btnPrev = $("btnPrev"), btnNext = $("btnNext"), btnRestart = $("btnRestart"), btnCC = $("btnCC");
+  const selVoice = $("selVoice"), selSpeed = $("selSpeed"), segWrap = $("segments"), sceneLabel = $("sceneLabel");
+
+  // ---------- duration ----------
+  function words(s) { return s.trim().split(/\s+/).length; }
+  const totalWords = scenes.reduce((a, s) => a + s.narration.reduce((b, n) => b + words(n), 0), 0);
+  const estMin = Math.max(1, Math.round(totalWords / 150));
+  $("ovTitle").textContent = MODULE.title;
+  $("ovSub").textContent = MODULE.objective || "";
+  $("ovMeta").textContent = scenes.length + " scenes · about " + estMin + " min";
+
+  // ---------- segments ----------
+  const segFills = scenes.map((s, i) => {
+    const d = document.createElement("div"); d.className = "seg"; d.title = (i + 1) + ". " + s.title;
+    const f = document.createElement("i"); d.appendChild(f); segWrap.appendChild(d);
+    d.addEventListener("click", () => { start(); goScene(i, true); });
+    return f;
+  });
+  function updateProgress() {
+    scenes.forEach((s, i) => {
+      let p = 0;
+      if (i < st.si || st.ended) p = 1; else if (i === st.si) p = st.sj / s.narration.length;
+      segFills[i].style.width = (p * 100).toFixed(1) + "%";
+    });
+    sceneLabel.textContent = "Scene " + (st.si + 1) + " / " + scenes.length;
+    btnPlay.innerHTML = st.playing ? "&#10074;&#10074;" : "&#9654;";
+    btnPlay.setAttribute("aria-label", st.playing ? "Pause" : "Play");
+  }
+
+  // ---------- voices ----------
+  function voiceRank(v) {
+    const n = v.name || "", l = (v.lang || "").replace("_", "-");
+    const isEn = /^en/i.test(l), isUS = /^en-US/i.test(l), isGB = /^en-GB/i.test(l);
+    if (isUS && /Natural/i.test(n)) return 1;
+    if (/Google US English/i.test(n)) return 2;
+    if (isEn && /Natural/i.test(n)) return 3;
+    if (/Google UK English/i.test(n)) return 4;
+    if (isUS) return 5;
+    if (isGB) return 6;
+    if (isEn) return 7;
+    return 9;
+  }
+  function loadVoices() {
+    if (!synth) { selVoice.innerHTML = "<option>No voice (captions only)</option>"; selVoice.disabled = true; return; }
+    const all = synth.getVoices() || [];
+    if (!all.length) {
+      if (!selVoice.options.length) { selVoice.innerHTML = "<option value=''>Default voice</option>"; }
+      return;
+    }
+    let list = all.filter((v) => /^en/i.test(v.lang || ""));
+    if (!list.length) list = all.slice();
+    list.sort((a, b) => voiceRank(a) - voiceRank(b) || a.name.localeCompare(b.name));
+    st.voices = list;
+    selVoice.innerHTML = "";
+    list.forEach((v, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = v.name + " (" + v.lang + ")"; selVoice.appendChild(o); });
+    const saved = sGet("tv_voice");
+    let idx = 0;
+    if (saved) { const k = list.findIndex((v) => v.name === saved); if (k >= 0) idx = k; }
+    selVoice.value = String(idx); st.voice = list[idx]; selVoice.disabled = false;
+  }
+  loadVoices();
+  if (synth) { try { synth.addEventListener("voiceschanged", loadVoices); } catch (e) { synth.onvoiceschanged = loadVoices; } }
+
+  const savedSpeed = parseFloat(sGet("tv_speed"));
+  if ([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].indexOf(savedSpeed) >= 0) { st.speed = savedSpeed; selSpeed.value = String(savedSpeed); }
+
+  // ---------- timers ----------
+  function later(fn, ms) { const id = setTimeout(fn, ms); st.timers.push(id); return id; }
+  function clearTimers() { st.timers.forEach(clearTimeout); st.timers = []; }
+  function stopSpeech() { clearTimers(); if (synth && (synth.speaking || synth.pending)) { try { synth.cancel(); } catch (e) { /* ignore */ } } }
+
+  // ---------- narration engine ----------
+  function speakCurrent() {
+    const tok = ++st.token;
+    stopSpeech();
+    if (!st.playing) return;
+    const text = scenes[st.si].narration[st.sj];
+    st.caption = text;
+    updateProgress();
+    const est = words(text) * 420 / st.speed;
+    if (st.useTimer || !synth) { later(() => { if (tok === st.token) advance(); }, est); return; }
+    let u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { st.useTimer = true; later(() => { if (tok === st.token) advance(); }, est); return; }
+    if (st.voice) u.voice = st.voice;
+    u.lang = (st.voice && st.voice.lang) ? st.voice.lang : "en-US";
+    u.rate = 0.96 * st.speed; u.pitch = 1.0;
+    let started = false;
+    u.onstart = () => {
+      if (tok !== st.token) return; started = true;
+      later(() => { if (tok === st.token) { try { synth.cancel(); } catch (e) { /* ignore */ } advance(); } }, est * 2 + 2000);
+    };
+    u.onend = () => { if (tok === st.token) advance(); };
+    u.onerror = (ev) => {
+      if (tok !== st.token) return;
+      const er = ev && ev.error;
+      if (er === "interrupted" || er === "canceled") return;
+      st.useTimer = true; later(() => { if (tok === st.token) advance(); }, est);
+    };
+    synth.speak(u);
+    later(() => {
+      if (tok === st.token && !started) {
+        st.useTimer = true;
+        try { synth.cancel(); } catch (e) { /* ignore */ }
+        later(() => { if (tok === st.token) advance(); }, est);
+      }
+    }, 1500);
+  }
+  function advance() {
+    const tok = ++st.token;
+    clearTimers();
+    st.sj++;
+    updateProgress();
+    if (st.sj < scenes[st.si].narration.length) {
+      later(() => { if (tok === st.token && st.playing) speakCurrent(); }, 160 / st.speed);
+    } else {
+      later(() => { if (tok === st.token && st.playing) nextScene(); }, 450 / st.speed);
+    }
+  }
+  function nextScene() { if (st.si < scenes.length - 1) goScene(st.si + 1, true); else finish(); }
+  function goScene(i, play) {
+    st.token++; stopSpeech();
+    st.epoch++; st.ended = false; st.si = Math.max(0, Math.min(scenes.length - 1, i)); st.sj = 0; st.sceneT = 0;
+    st.caption = "";
+    if (play) st.playing = true;
+    updateProgress();
+    if (st.playing) speakCurrent();
+  }
+  function finish() {
+    st.token++; stopSpeech(); st.playing = false; st.ended = true; st.caption = "";
+    updateProgress(); showEnd();
+  }
+  function pause() { st.playing = false; st.token++; stopSpeech(); updateProgress(); }
+  function resume() {
+    if (st.ended) { restart(); return; }
+    st.playing = true;
+    if (st.sj >= scenes[st.si].narration.length) st.sj = scenes[st.si].narration.length - 1;
+    speakCurrent();
+  }
+  function restart() { hideOverlay(); goScene(0, true); }
+  function start() { if (!st.started) { st.started = true; hideOverlay(); } }
+
+  // ---------- overlay ----------
+  function hideOverlay() { overlay.classList.add("hidden"); }
+  function showEnd() {
+    const card = $("startCard");
+    card.innerHTML = '<div class="kicker">Module complete</div><h1></h1><p>Well done. You can replay the whole module or jump to any scene with the progress bar.</p><p class="meta"></p><button class="bigbtn" id="replayBtn" aria-label="Replay module">&#8634; Replay Module</button>';
+    card.querySelector("h1").textContent = MODULE.title;
+    card.querySelector(".meta").textContent = scenes.length + " scenes reviewed";
+    overlay.classList.remove("hidden");
+    $("replayBtn").addEventListener("click", () => { restart(); });
+    $("replayBtn").focus();
+  }
+
+  // ---------- controls ----------
+  $("startBtn").addEventListener("click", () => { start(); st.playing = true; goScene(0, true); });
+  btnPlay.addEventListener("click", () => { if (!st.started) { start(); goScene(0, true); return; } if (st.playing) pause(); else resume(); });
+  btnPrev.addEventListener("click", () => { start(); hideOverlay(); goScene(st.si > 0 ? st.si - 1 : 0, true); });
+  btnNext.addEventListener("click", () => { start(); if (st.si < scenes.length - 1) { hideOverlay(); goScene(st.si + 1, true); } else finish(); });
+  btnRestart.addEventListener("click", () => { start(); restart(); });
+  btnCC.addEventListener("click", () => { st.cc = !st.cc; btnCC.setAttribute("aria-pressed", st.cc ? "true" : "false"); });
+  selVoice.addEventListener("change", () => {
+    const v = st.voices[parseInt(selVoice.value, 10)];
+    if (v) { st.voice = v; sSet("tv_voice", v.name); }
+    if (st.playing) speakCurrent();
+  });
+  selSpeed.addEventListener("change", () => {
+    const v = parseFloat(selSpeed.value); if (!isNaN(v)) { st.speed = v; sSet("tv_speed", String(v)); }
+    if (st.playing) speakCurrent();
+  });
+  function isSelectFocused() { const a = document.activeElement; return !!(a && a.tagName && a.tagName.toUpperCase() === "SELECT"); }
+  document.addEventListener("keydown", (e) => {
+    if (isSelectFocused()) return;
+    const k = e.key;
+    if (k === " " || k === "Spacebar" || e.code === "Space") { e.preventDefault(); btnPlay.click(); }
+    else if (k === "ArrowRight") { e.preventDefault(); btnNext.click(); }
+    else if (k === "ArrowLeft") { e.preventDefault(); btnPrev.click(); }
+  });
+  document.addEventListener("keyup", (e) => { if (!isSelectFocused() && (e.key === " " || e.code === "Space")) e.preventDefault(); });
+
+  // ---------- layout ----------
+  let dpr = 1, scale = 1, offX = 0, offY = 0, cw = 0, ch = 0;
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    cw = window.innerWidth; ch = window.innerHeight;
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    canvas.style.width = cw + "px"; canvas.style.height = ch + "px";
+    const availH = Math.max(120, ch - bar.offsetHeight);
+    scale = Math.min(cw / W, availH / H);
+    offX = (cw - W * scale) / 2; offY = (availH - H * scale) / 2;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // ---------- drawing helpers ----------
+  const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    r = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function font(size, weight) { ctx.font = (weight || 400) + " " + size + "px " + FONT; }
+  function wrap(text, maxW) {
+    const out = []; String(text).split("\n").forEach((para) => {
+      const ws = para.split(" "); let line = "";
+      ws.forEach((w) => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+      out.push(line);
+    }); return out;
+  }
+  function textBlock(text, x, y, maxW, size, weight, color, lh, align, maxLines) {
+    font(size, weight); ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.textBaseline = "top";
+    let lines = wrap(text, maxW);
+    if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] += "…"; }
+    lines.forEach((l, i) => ctx.fillText(l, x, y + i * size * (lh || 1.25)));
+    return lines.length * size * (lh || 1.25);
+  }
+  function shadowCard(x, y, w, h, r, fill, stroke) {
+    ctx.save(); ctx.shadowColor = "rgba(0,34,86,0.12)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    rr(x, y, w, h, r); ctx.fillStyle = fill || C.white; ctx.fill(); ctx.restore();
+    if (stroke) { rr(x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+  }
+  function tone(t) { return t === "red" ? C.red : t === "good" ? C.green : t === "blue" ? C.blue : t === "slate" ? C.slate : C.navy; }
+  function appear(t, delay, dur) { return ease((t - delay) / (dur || 0.6)); }
+  function arrow(x1, y1, x2, y2, color, p) {
+    const xe = x1 + (x2 - x1) * p, ye = y1 + (y2 - y1) * p;
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(xe, ye); ctx.stroke();
+    if (p > 0.95) { const a = Math.atan2(y2 - y1, x2 - x1); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 12 * Math.cos(a - 0.45), y2 - 12 * Math.sin(a - 0.45)); ctx.lineTo(x2 - 12 * Math.cos(a + 0.45), y2 - 12 * Math.sin(a + 0.45)); ctx.closePath(); ctx.fill(); }
+  }
+  function checkMark(x, y, s, color, p) {
+    ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath();
+    const pts = [[x, y + s * 0.5], [x + s * 0.38, y + s * 0.85], [x + s, y + s * 0.1]];
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    if (p < 0.5) { const q = p / 0.5; ctx.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * q, pts[0][1] + (pts[1][1] - pts[0][1]) * q); }
+    else { ctx.lineTo(pts[1][0], pts[1][1]); const q = (p - 0.5) / 0.5; ctx.lineTo(pts[1][0] + (pts[2][0] - pts[1][0]) * q, pts[1][1] + (pts[2][1] - pts[1][1]) * q); }
+    ctx.stroke(); ctx.lineCap = "butt";
+  }
+  // reveal: item i appears either at sentence index item.at, or staggered in time
+  function revealT(t, i, item, step) {
+    if (item && typeof item.at === "number") {
+      if (st.sj > item.at || st.ended) return 1;
+      if (st.sj < item.at) return 0;
+      return 1; // current sentence
+    }
+    return appear(t, 0.5 + i * (step || 0.7));
+  }
+  function revealP(t, i, item, step) {
+    if (item && typeof item.at === "number") {
+      if (!st.started) return 1;
+      if (st.si !== curSceneIdx) return 1;
+      if (st.sj > item.at) return 1;
+      if (st.sj < item.at) return 0;
+      const key = st.si + ":" + st.sj + ":" + st.epoch;
+      if (item._k !== key) { item._t0 = t; item._k = key; }
+      return appear(t, item._t0, 0.6);
+    }
+    return appear(t, 0.5 + i * (step || 0.7));
+  }
+  let curSceneIdx = 0;
+
+  // ---------- background & frame ----------
+  function background(t) {
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = 0.5;
+    const blobs = [[1180, 90, 140], [90, 640, 110], [1220, 640, 70]];
+    blobs.forEach((b, i) => { ctx.fillStyle = i === 1 ? C.tint : "#E7EEF5"; ctx.beginPath(); ctx.arc(b[0] + Math.sin(t * 0.5 + i) * 10, b[1] + Math.cos(t * 0.4 + i) * 8, b[2], 0, Math.PI * 2); ctx.fill(); });
+    ctx.restore();
+  }
+  function header(s, t, idx) {
+    const p = appear(t, 0, 0.6);
+    ctx.save(); ctx.globalAlpha = p;
+    ctx.fillStyle = C.blue; rr(60, 46, 8, 46, 4); ctx.fill();
+    font(15, 700); ctx.fillStyle = C.blue; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(("SCENE " + (idx + 1) + "  ·  " + (MODULE.short || "")).toUpperCase(), 84, 44);
+    textBlock(s.title, 84 - (1 - p) * 20, 64, 1000, 34, 700, C.navy, 1.15, "left", 1);
+    ctx.restore();
+  }
+  function caption() {
+    if (!st.cc || !st.caption) return;
+    font(24, 500);
+    const lines = wrap(st.caption, 1060).slice(0, 2);
+    const h = lines.length * 31 + 22, y = H - h - 14;
+    ctx.save(); ctx.globalAlpha = 0.9; rr(90, y, 1100, h, 12); ctx.fillStyle = C.deep; ctx.fill(); ctx.restore();
+    ctx.fillStyle = C.white; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, y + 11 + i * 31));
+  }
+
+  // ---------- scene renderers ----------
+  const R = {};
+  const TOP = 130, BOTTOM = 590; // content area
+
+  R.title = function (s, t) {
+    const p = appear(t, 0.1, 0.9);
+    ctx.save(); ctx.globalAlpha = p;
+    shadowCard(170, 150 + (1 - p) * 30, 940, 380, 26);
+    ctx.fillStyle = C.navy; rr(170, 150 + (1 - p) * 30, 940, 14, 7); ctx.fill();
+    const y0 = 200 + (1 - p) * 30;
+    if (s.tag) { font(16, 700); ctx.fillStyle = C.blue; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(s.tag.toUpperCase(), W / 2, y0); }
+    const h = textBlock(s.heading || MODULE.title, W / 2, y0 + 36, 820, 50, 700, C.navy, 1.15, "center", 3);
+    textBlock(s.sub || "", W / 2, y0 + 56 + h, 780, 24, 400, C.slate, 1.35, "center", 3);
+    ctx.restore();
+    for (let i = 0; i < 5; i++) {
+      const a = appear(t, 0.6 + i * 0.15);
+      ctx.save(); ctx.globalAlpha = a * 0.9; ctx.fillStyle = i === 2 ? C.blue : C.navy;
+      ctx.beginPath(); ctx.arc(W / 2 - 80 + i * 40, 498 + Math.sin(t * 2 + i) * 4, 7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+  };
+
+  R.bullets = function (s, t) {
+    const items = s.items, n = items.length;
+    const gap = 14, h = Math.min(86, (BOTTOM - TOP - gap * (n - 1)) / n);
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step);
+      if (p <= 0) return;
+      const y = TOP + 6 + i * (h + gap), x = 120 + (1 - p) * -40;
+      ctx.save(); ctx.globalAlpha = p;
+      shadowCard(x, y, 1040, h, 14);
+      ctx.fillStyle = tone(it.tone); rr(x, y, 10, h, 5); ctx.fill();
+      ctx.fillStyle = it.tone === "red" ? C.red : C.tint; ctx.beginPath(); ctx.arc(x + 52, y + h / 2, 22, 0, Math.PI * 2); ctx.fill();
+      font(20, 700); ctx.fillStyle = it.tone === "red" ? C.white : C.navy; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(it.icon || String(i + 1), x + 52, y + h / 2 + 1);
+      const th = it.d ? 25 : 0;
+      const tY = y + h / 2 - (it.d ? 26 : 13);
+      textBlock(it.t, x + 92, tY, 920, 24, 700, C.deep, 1.1, "left", 1);
+      if (it.d) textBlock(it.d, x + 92, tY + th + 4, 920, 19, 400, C.slate, 1.2, "left", 1);
+      ctx.restore();
+    });
+  };
+
+  R.flow = function (s, t) {
+    const steps = s.steps, n = steps.length;
+    const gap = 34, w = Math.min(230, (1120 - gap * (n - 1)) / n), total = n * w + (n - 1) * gap;
+    const x0 = (W - total) / 2, y = s.y || 230, h = s.h || 230;
+    steps.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.8);
+      const x = x0 + i * (w + gap);
+      if (i > 0) { const pa = revealP(t, i, it, s.step || 0.8); if (pa > 0) arrow(x - gap + 4, y + h / 2, x - 6, y + h / 2, C.blue, pa); }
+      if (p <= 0) return;
+      ctx.save(); ctx.globalAlpha = p;
+      const yy = y + (1 - p) * 24 + Math.sin(t * 1.5 + i) * 2;
+      shadowCard(x, yy, w, h, 16, C.white, it.tone === "red" ? C.red : null);
+      ctx.fillStyle = it.tone === "red" ? C.red : C.navy; rr(x, yy, w, 54, 16); ctx.fill(); ctx.fillRect(x, yy + 30, w, 24);
+      font(16, 700); ctx.fillStyle = C.white; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(String(i + 1).padStart(2, "0"), x + 16, yy + 27);
+      textBlock(it.t, x + w / 2, yy + 70, w - 24, w < 170 ? 19 : 22, 700, C.navy, 1.15, "center", 3);
+      if (it.d) textBlock(it.d, x + w / 2, yy + 70 + (wrapCount(it.t, w - 24, w < 170 ? 19 : 22, 700) * (w < 170 ? 22 : 25)) + 10, w - 24, w < 170 ? 15 : 17, 400, C.slate, 1.25, "center", 5);
+      ctx.restore();
+    });
+    if (s.note) { const p = appear(t, 0.5 + n * (s.step || 0.8)); ctx.save(); ctx.globalAlpha = p; textBlock(s.note, W / 2, y + h + 34, 1000, 22, 600, C.blue, 1.3, "center", 2); ctx.restore(); }
+  };
+  function wrapCount(text, maxW, size, weight) { font(size, weight); return Math.min(3, wrap(text, maxW).length); }
+
+  R.cards = function (s, t) {
+    const items = s.items, n = items.length, cols = s.cols || Math.min(3, n), rows = Math.ceil(n / cols);
+    const gap = 22, w = (1100 - gap * (cols - 1)) / cols, h = Math.min(220, (BOTTOM - TOP + 20 - gap * (rows - 1)) / rows);
+    const x0 = (W - (cols * w + (cols - 1) * gap)) / 2;
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.6); if (p <= 0) return;
+      const c = i % cols, r = Math.floor(i / cols), x = x0 + c * (w + gap), y = TOP + 4 + r * (h + gap) + (1 - p) * 20;
+      ctx.save(); ctx.globalAlpha = p;
+      shadowCard(x, y, w, h, 16, C.white, it.tone === "red" ? C.red : null);
+      ctx.fillStyle = tone(it.tone); rr(x + 20, y + 20, 44, 6, 3); ctx.fill();
+      const th = textBlock(it.t, x + 20, y + 38, w - 40, rows > 2 ? 21 : 23, 700, C.navy, 1.15, "left", 2);
+      if (it.d) textBlock(it.d, x + 20, y + 46 + th, w - 40, rows > 2 ? 16 : 18, 400, C.slate, 1.3, "left", rows > 2 ? 3 : 5);
+      ctx.restore();
+    });
+  };
+
+  R.compare = function (s, t) {
+    const sides = [s.left, s.right];
+    sides.forEach((side, k) => {
+      const p = appear(t, 0.4 + k * 1.2, 0.7); if (p <= 0) return;
+      const x = k === 0 ? 110 : 660, y = TOP + 6, w = 510, h = 440;
+      ctx.save(); ctx.globalAlpha = p;
+      shadowCard(x, y + (1 - p) * 20, w, h, 18);
+      const col = side.tone === "red" ? C.red : side.tone === "good" ? C.green : side.tone === "slate" ? C.slate : C.navy;
+      ctx.fillStyle = col; rr(x, y + (1 - p) * 20, w, 64, 18); ctx.fill(); ctx.fillRect(x, y + 40 + (1 - p) * 20, w, 24);
+      textBlock(side.t, x + w / 2, y + 18 + (1 - p) * 20, w - 40, 26, 700, C.white, 1.1, "center", 1);
+      let yy = y + 88 + (1 - p) * 20;
+      side.items.forEach((it, i) => {
+        const q = appear(t, 0.8 + k * 1.2 + i * 0.35, 0.5); ctx.globalAlpha = p * q;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 32, yy + 13, 6, 0, Math.PI * 2); ctx.fill();
+        const hh = textBlock(it, x + 52, yy, w - 76, 20, 400, C.deep, 1.3, "left", 3);
+        yy += hh + 16;
+      });
+      ctx.restore();
+    });
+    if (s.vs !== false) { const p = appear(t, 1.4); ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(640, TOP + 226, 30, 0, Math.PI * 2); ctx.fill(); font(18, 700); ctx.fillStyle = C.white; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s.vsText || "VS", 640, TOP + 227); ctx.restore(); }
+  };
+
+  R.timeline = function (s, t) {
+    const ev = s.events, n = ev.length, x0 = 120, x1 = 1160, y = 330;
+    const lp = appear(t, 0.2, 1.4);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * lp, y); ctx.stroke(); ctx.lineCap = "butt";
+    ev.forEach((e, i) => {
+      const p = revealP(t, i, e, s.step || 0.6); if (p <= 0) return;
+      const x = n === 1 ? (x0 + x1) / 2 : x0 + i * (x1 - x0) / (n - 1), up = i % 2 === 0;
+      ctx.save(); ctx.globalAlpha = p;
+      const col = tone(e.tone);
+      ctx.fillStyle = C.white; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 6 * p, 0, Math.PI * 2); ctx.fill();
+      const bw = Math.min(200, (x1 - x0) / Math.max(1, n - 1) * 1.7), by = up ? y - 170 : y + 34;
+      ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, up ? y - 16 : y + 16); ctx.lineTo(x, up ? by + 128 : by); ctx.stroke();
+      shadowCard(x - bw / 2, by, bw, 128, 12, C.white, e.tone === "red" ? C.red : null);
+      textBlock(e.time, x, by + 12, bw - 16, 20, 700, col, 1.1, "center", 1);
+      textBlock(e.t, x, by + 40, bw - 18, 16, 400, C.deep, 1.25, "center", 4);
+      ctx.restore();
+    });
+  };
+
+  R.code = function (s, t) {
+    const x = 150, y = TOP + 6, w = 980, h = 450;
+    const p = appear(t, 0.2, 0.6);
+    ctx.save(); ctx.globalAlpha = p;
+    shadowCard(x, y, w, h, 16, C.deep);
+    ctx.fillStyle = "#0A3A80"; rr(x, y, w, 44, 16); ctx.fill(); ctx.fillRect(x, y + 24, w, 20);
+    [C.red, "#F5B700", C.green].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 26 + i * 22, y + 22, 7, 0, Math.PI * 2); ctx.fill(); });
+    font(16, 600); ctx.fillStyle = "#D8E6F3"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(s.label || "terminal", x + 100, y + 23);
+    const lines = s.lines, totalChars = lines.reduce((a, l) => a + l.length, 0);
+    const shown = Math.floor((t - 0.6) * 38);
+    let used = 0; ctx.font = "19px Consolas, 'Courier New', monospace"; ctx.textBaseline = "top";
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i]; const rem = Math.max(0, shown - used); const part = l.slice(0, rem); used += l.length;
+      const isC = /^\s*(#|\/\/)/.test(l);
+      ctx.fillStyle = isC ? "#8DBCE3" : C.white;
+      ctx.fillText(part, x + 28, y + 66 + i * 28);
+      if (rem < l.length) { if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = C.blue; ctx.fillRect(x + 28 + ctx.measureText(part).width + 2, y + 66 + i * 28, 10, 20); } break; }
+    }
+    if (shown >= totalChars && Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = C.blue; ctx.fillRect(x + 28, y + 66 + lines.length * 28, 10, 20); }
+    ctx.restore();
+  };
+
+  R.stats = function (s, t) {
+    const items = s.items, n = items.length, gap = 24, w = (1100 - gap * (n - 1)) / n, x0 = (W - (n * w + (n - 1) * gap)) / 2;
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.7); if (p <= 0) return;
+      const x = x0 + i * (w + gap), y = TOP + 50 + (1 - p) * 26;
+      ctx.save(); ctx.globalAlpha = p;
+      shadowCard(x, y, w, 300, 18, C.white, it.tone === "red" ? C.red : null);
+      const sz = it.v.length > 7 ? 40 : 56;
+      textBlock(it.v, x + w / 2, y + 50, w - 30, sz, 800, it.tone === "red" ? C.red : C.navy, 1.05, "center", 2);
+      ctx.fillStyle = C.blue; rr(x + w / 2 - 24, y + 150, 48, 5, 3); ctx.fill();
+      textBlock(it.l, x + w / 2, y + 174, w - 34, 19, 500, C.slate, 1.3, "center", 4);
+      ctx.restore();
+    });
+    if (s.note) { const p = appear(t, 0.6 + n * (s.step || 0.7)); ctx.save(); ctx.globalAlpha = p; textBlock(s.note, W / 2, TOP + 380, 1040, 22, 600, C.blue, 1.3, "center", 2); ctx.restore(); }
+  };
+
+  R.quote = function (s, t) {
+    const p = appear(t, 0.2, 0.9);
+    ctx.save(); ctx.globalAlpha = p;
+    shadowCard(170, TOP + 40 + (1 - p) * 20, 940, 360, 24, C.navy);
+    font(140, 800); ctx.fillStyle = "rgba(255,255,255,0.15)"; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText("“", 200, TOP + 40);
+    const h = textBlock(s.text, W / 2, TOP + 120 + (1 - p) * 20, 800, 38, 700, C.white, 1.25, "center", 4);
+    if (s.sub) textBlock(s.sub, W / 2, TOP + 150 + h + (1 - p) * 20, 800, 21, 400, "#D8E6F3", 1.35, "center", 3);
+    ctx.restore();
+  };
+
+  R.table = function (s, t) {
+    const head = s.head, rows = s.rows, cols = head.length;
+    const widths = s.widths || head.map(() => 1), sum = widths.reduce((a, b) => a + b, 0);
+    const tw = 1100, x0 = (W - tw) / 2, rowH = Math.min(70, (BOTTOM - TOP - 52) / rows.length);
+    const fs = rowH < 52 ? 16 : 18;
+    const hp = appear(t, 0.2);
+    ctx.save(); ctx.globalAlpha = hp;
+    shadowCard(x0, TOP + 4, tw, 52 + rows.length * rowH, 14);
+    ctx.fillStyle = C.navy; rr(x0, TOP + 4, tw, 52, 14); ctx.fill(); ctx.fillRect(x0, TOP + 30, tw, 26);
+    let x = x0; head.forEach((hd, c) => { const cw2 = tw * widths[c] / sum; textBlock(hd, x + 16, TOP + 20, cw2 - 24, 18, 700, C.white, 1.1, "left", 1); x += cw2; });
+    ctx.restore();
+    rows.forEach((r, i) => {
+      const it = { at: s.rowAt ? s.rowAt[i] : undefined };
+      const p = revealP(t, i, it, s.step || 0.5); if (p <= 0) return;
+      const y = TOP + 56 + i * rowH;
+      ctx.save(); ctx.globalAlpha = p;
+      if (i % 2 === 1) { ctx.fillStyle = C.tint; ctx.fillRect(x0, y, tw, rowH); }
+      const hl = s.highlight === i;
+      if (hl) { ctx.strokeStyle = C.red; ctx.lineWidth = 3; ctx.strokeRect(x0 + 2, y + 2, tw - 4, rowH - 4); }
+      let xx = x0; r.forEach((cell, c) => { const cw2 = tw * widths[c] / sum; textBlock(cell, xx + 16, y + 8, cw2 - 24, fs, c === 0 ? 700 : 400, c === 0 ? C.navy : C.deep, 1.2, "left", Math.max(1, Math.floor((rowH - 10) / (fs * 1.2)))); xx += cw2; });
+      ctx.restore();
+    });
+  };
+
+  R.checklist = function (s, t) {
+    const items = s.items, n = items.length, cols = n > 6 ? 2 : 1;
+    const per = Math.ceil(n / cols), gap = 12, h = Math.min(70, (BOTTOM - TOP - gap * (per - 1)) / per), w = cols === 2 ? 530 : 900;
+    const x0 = cols === 2 ? 100 : 190;
+    items.forEach((it, i) => {
+      const item = typeof it === "string" ? { t: it } : it;
+      const p = revealP(t, i, item, s.step || 0.55); if (p <= 0) return;
+      const c = Math.floor(i / per), r = i % per, x = x0 + c * (w + 20), y = TOP + 6 + r * (h + gap);
+      ctx.save(); ctx.globalAlpha = Math.min(1, p * 1.5);
+      shadowCard(x, y, w, h, 12);
+      rr(x + 18, y + h / 2 - 16, 32, 32, 8); ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5; ctx.stroke();
+      checkMark(x + 24, y + h / 2 - 11, 20, C.green, p);
+      textBlock(item.t, x + 66, y + h / 2 - (wrapCount(item.t, w - 86, 19, 500) > 1 ? 22 : 11), w - 86, 19, 500, C.deep, 1.2, "left", 2);
+      ctx.restore();
+    });
+  };
+
+  R.funnel = function (s, t) {
+    const items = s.items, n = items.length, maxW = 1000, h = Math.min(88, (BOTTOM - TOP - 16 * (n - 1)) / n);
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.9); if (p <= 0) return;
+      const w = maxW * (1 - i * (0.62 / Math.max(1, n - 1))) * ease(p), x = (W - w) / 2, y = TOP + 10 + i * (h + 16);
+      ctx.save(); ctx.globalAlpha = p;
+      rr(x, y, w, h, 14); ctx.fillStyle = i === n - 1 ? C.blue : i === 0 ? C.navy : "#1D5A9C"; ctx.fill();
+      font(34, 800); ctx.fillStyle = C.white; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(it.v, x + 24, y + h / 2);
+      const vw = ctx.measureText(it.v).width;
+      textBlock(it.l, x + 40 + vw, y + h / 2 - 11, Math.max(60, w - vw - 60), 19, 500, C.white, 1.2, "left", 2);
+      ctx.restore();
+    });
+  };
+
+  R.layers = function (s, t) {
+    const items = s.items, n = items.length, gap = 10, h = Math.min(66, (BOTTOM - TOP - gap * (n - 1)) / n);
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.5); if (p <= 0) return;
+      const inset = s.pyramid ? i * 40 : 0, x = 170 + inset, w = 940 - inset * 2, y = TOP + 6 + i * (h + gap) + (1 - p) * -16;
+      ctx.save(); ctx.globalAlpha = p;
+      const shade = ["#002256", "#012D63", "#01376F", "#02427C", "#034D88", "#045895", "#0462A1", "#056DAE"];
+      rr(x, y, w, h, 12); ctx.fillStyle = it.tone === "red" ? C.red : shade[Math.min(i, shade.length - 1)]; ctx.fill();
+      textBlock(it.t, x + 24, y + h / 2 - 12, w * 0.38, 22, 700, C.white, 1.1, "left", 1);
+      if (it.d) textBlock(it.d, x + w * 0.42, y + h / 2 - 10, w * 0.56, 18, 400, "#EEF4F9", 1.2, "left", 2);
+      ctx.restore();
+    });
+  };
+
+  R.cycle = function (s, t) {
+    const items = s.items, n = items.length, cx = W / 2, cy = 365, rad = 190;
+    const lp = appear(t, 0.2, 1.2);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lp); ctx.stroke();
+    if (s.center) { const p = appear(t, 0.4); ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = C.navy; ctx.beginPath(); ctx.arc(cx, cy, 82, 0, Math.PI * 2); ctx.fill(); textBlock(s.center, cx, cy - 26, 140, 21, 700, C.white, 1.2, "center", 3); ctx.restore(); }
+    items.forEach((it, i) => {
+      const p = revealP(t, i, it, s.step || 0.6); if (p <= 0) return;
+      const a = -Math.PI / 2 + i * Math.PI * 2 / n, x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      ctx.save(); ctx.globalAlpha = p;
+      const bw = 210, bh = 66;
+      shadowCard(x - bw / 2, y - bh / 2, bw, bh, 33, C.white, it.tone === "red" ? C.red : C.blue);
+      textBlock((i + 1) + ". " + it.t, x, y - (wrapCount((i + 1) + ". " + it.t, bw - 24, 18, 700) > 1 ? 22 : 11), bw - 24, 18, 700, C.navy, 1.2, "center", 2);
+      ctx.restore();
+    });
+  };
+
+  // ---------- main loop ----------
+  function frame(ts) {
+    const dt = st.lastTs ? Math.min(0.1, (ts - st.lastTs) / 1000) : 0; st.lastTs = ts;
+    if (st.playing) st.sceneT += dt * st.speed;
+    if (st.si !== curSceneIdx) { curSceneIdx = st.si; }
+    const s = scenes[st.si];
+    const t = st.started ? st.sceneT : 99;
+    const idle = ts / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cw, ch);
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offX, dpr * offY);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    background(idle);
+    if (s.kind !== "title") header(s, t, st.si);
+    (R[s.kind] || R.bullets)(s, t);
+    caption();
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+  updateProgress();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
